@@ -338,18 +338,20 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
   animation: landing-wallpaper-glow 19s ease-in-out infinite alternate;
 }
 .page-stage .landing-page .landing-how > * { position: relative; z-index: 1; }
-.page-stage .landing-page .landing-how .landing-how__switch {
+.page-stage .landing-page .landing-how__switch {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
   width: min(100%, 430px);
-  margin: 0 auto clamp(26px, 3vw, 40px);
+  margin: clamp(8px, 1.2vw, 18px) auto clamp(20px, 2.6vw, 34px);
   padding: 5px;
   border-radius: 999px;
-  background: #edf1f5e8;
-  box-shadow: 0 16px 38px #0109145c, inset 0 1px 0 #fff;
+  background: #eceff3;
+  box-shadow: 0 14px 30px #0a1a2b1f, inset 0 1px 0 #fff;
 }
-.page-stage .landing-page .landing-how .landing-how__switch button {
+.page-stage .landing-page .landing-how__switch button {
   min-height: 52px;
   padding: 0 22px;
   border: 0;
@@ -362,13 +364,13 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
   cursor: pointer;
   transition: background-color .28s ease, color .28s ease, box-shadow .28s ease;
 }
-.page-stage .landing-page .landing-how .landing-how__switch button[aria-pressed='true'] {
+.page-stage .landing-page .landing-how__switch button[aria-pressed='true'] {
   background: #fff;
   color: #0c151f;
   font-weight: 750;
   box-shadow: 0 8px 20px #0a1a2b2e, 0 1px 2px #0a1a2b1f;
 }
-.page-stage .landing-page .landing-how .landing-how__switch button:focus-visible {
+.page-stage .landing-page .landing-how__switch button:focus-visible {
   outline: 2px solid #4fc3ff;
   outline-offset: 2px;
 }
@@ -392,6 +394,6 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 }
 @media (max-width: 760px) {
   .page-stage .landing-page .landing-wrap > section.landing-how { border-radius: 18px; }
-  .page-stage .landing-page .landing-how .landing-how__switch { width: 100%; }
-  .page-stage .landing-page .landing-how .landing-how__switch button { min-height: 48px; padding: 0 12px; font-size: 14px; }
+  .page-stage .landing-page .landing-how__switch { width: 100%; }
+  .page-stage .landing-page .landing-how__switch button { min-height: 48px; padding: 0 12px; font-size: 14px; }
 }
