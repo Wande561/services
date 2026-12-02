@@ -305,45 +305,35 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-connections__panel-brand { font-family: 'Michroma', sans-serif; font-size: .94em; font-weight: 400; letter-spacing: .035em; }
 .landing-page .landing-connections__panel-word { font-family: 'Manrope', 'Source Sans 3', system-ui, sans-serif; font-size: .92em; font-weight: 700; letter-spacing: -.01em; }
 
-/* How-it-works section on the neural wallpaper. */
+/* How-it-works: image on the left, copy and steps on the right. */
 .page-stage .landing-page .landing-wrap > section.landing-how {
-  position: relative;
-  padding: clamp(48px, 5.5vw, 82px) clamp(24px, 3.4vw, 52px) clamp(58px, 6vw, 92px);
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(28px, 4vw, 58px);
+  align-items: center;
+  padding: clamp(6px, 1vw, 12px) 0 clamp(58px, 6vw, 92px);
   border-top: 0;
-  border-radius: 26px;
-  overflow: hidden;
   background: transparent !important;
 }
-.page-stage .landing-page .landing-wrap > section.landing-how::before {
-  content: '';
-  position: absolute;
-  inset: -4%;
-  z-index: 0;
-  background: url('/neural-wallpaper.jpg') center 42% / cover no-repeat;
-  transform-origin: center;
-  animation: landing-wallpaper-drift 24s ease-in-out infinite alternate;
-  will-change: transform;
+.page-stage .landing-page .landing-how__media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #120e12;
+  box-shadow: 0 30px 70px #2a10151f;
 }
-.page-stage .landing-page .landing-wrap > section.landing-how::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(38% 55% at 24% 30%, #35e6ff33, transparent 72%),
-    radial-gradient(42% 60% at 76% 68%, #5b8cff33, transparent 74%);
-  background-size: 165% 165%, 175% 175%;
-  mix-blend-mode: screen;
-  animation: landing-wallpaper-glow 19s ease-in-out infinite alternate;
+.page-stage .landing-page .landing-how__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.page-stage .landing-page .landing-how > * { position: relative; z-index: 1; }
+.page-stage .landing-page .landing-how__content { min-width: 0; }
 .page-stage .landing-page .landing-how__switch-row {
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: flex-end;
-  padding: 0 clamp(24px, 3.4vw, 52px);
 }
 .page-stage .landing-page .landing-how__switch {
   display: grid;
@@ -380,26 +370,91 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
   outline: 2px solid #4fc3ff;
   outline-offset: 2px;
 }
-.page-stage .landing-page .landing-how .landing-eyebrow { color: #bfeaff !important; text-shadow: 0 1px 3px #000a; }
-.page-stage .landing-page .landing-how .landing-heading h2 { color: #fff !important; text-shadow: 0 2px 5px #000a, 0 14px 44px #0007; }
-.page-stage .landing-page .landing-how .landing-heading > p { color: #e0edf8 !important; text-shadow: 0 1px 3px #000a; }
-.page-stage .landing-page .landing-how .landing-step { border-color: #ffffff26 !important; box-shadow: 0 18px 46px #0109144d !important; }
-@keyframes landing-wallpaper-drift {
-  0% { transform: scale(1.06) translate3d(-1.5%, -1.2%, 0); }
-  55% { transform: scale(1.1) translate3d(1.4%, 1.2%, 0); }
-  100% { transform: scale(1.07) translate3d(-.8%, 1.6%, 0); }
+.page-stage .landing-page .landing-how .landing-heading {
+  display: block;
+  margin-bottom: clamp(22px, 2.6vw, 32px);
 }
-@keyframes landing-wallpaper-glow {
-  0% { background-position: 0% 15%, 100% 85%; opacity: .5; }
-  50% { opacity: .95; }
-  100% { background-position: 70% 85%, 25% 20%; opacity: .6; }
+.page-stage .landing-page .landing-how .landing-eyebrow {
+  color: #7d2033 !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  .page-stage .landing-page .landing-wrap > section.landing-how::before { animation: none; transform: scale(1.03); }
-  .page-stage .landing-page .landing-wrap > section.landing-how::after { animation: none; }
+.page-stage .landing-page .landing-how .landing-heading h2 {
+  margin-top: 12px;
+  color: #14161a !important;
+  font-size: clamp(2.6rem, 3.8vw, 4.2rem);
+  line-height: .98;
+}
+.page-stage .landing-page .landing-how .landing-heading > p {
+  max-width: 470px;
+  margin-top: 16px;
+  color: #5e6a75 !important;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.page-stage .landing-page .landing-how .landing-steps {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.page-stage .landing-page .landing-how .landing-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon title num"
+    "icon text num";
+  gap: 2px 18px;
+  align-items: center;
+  min-height: 0;
+  padding: 17px 20px;
+  border: 1px solid #e8e2dd !important;
+  border-radius: 16px;
+  background: #fbf8f6 !important;
+  box-shadow: 0 10px 24px #2a10150a !important;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.page-stage .landing-page .landing-how .landing-step:hover {
+  transform: translateY(-2px);
+  border-color: #d9cec7 !important;
+  box-shadow: 0 16px 32px #2a101514 !important;
+}
+.page-stage .landing-page .landing-how .landing-step__top { display: contents; }
+.page-stage .landing-page .landing-how .landing-step__top > span {
+  grid-area: icon;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #17151a !important;
+  color: #f5e9e2 !important;
+}
+.page-stage .landing-page .landing-how .landing-step__top > span svg { color: #f5e9e2 !important; }
+.page-stage .landing-page .landing-how .landing-step__top small {
+  grid-area: num;
+  align-self: start;
+  color: #9a918a !important;
+}
+.page-stage .landing-page .landing-how .landing-step h3 {
+  grid-area: title;
+  margin: 0;
+  color: #171717 !important;
+  font-size: 21px;
+  line-height: 1.15;
+}
+.page-stage .landing-page .landing-how .landing-step p {
+  grid-area: text;
+  margin: 5px 0 0;
+  color: #5f6a73 !important;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+@media (max-width: 980px) {
+  .page-stage .landing-page .landing-wrap > section.landing-how {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .page-stage .landing-page .landing-how__media { aspect-ratio: 16 / 10; }
 }
 @media (max-width: 760px) {
-  .page-stage .landing-page .landing-wrap > section.landing-how { border-radius: 18px; }
+  .page-stage .landing-page .landing-how__media { border-radius: 18px; aspect-ratio: 4 / 3; }
   .page-stage .landing-page .landing-how__switch { width: 100%; }
   .page-stage .landing-page .landing-how__switch button { min-height: 48px; padding: 0 12px; font-size: 14px; }
+  .page-stage .landing-page .landing-how .landing-step { padding: 15px 16px; gap: 2px 14px; }
+  .page-stage .landing-page .landing-how .landing-step h3 { font-size: 19px; }
 }
