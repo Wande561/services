@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, CalendarCheck, ChevronDown, ChevronRight, MessageCircle, Search, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronRight, Users } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
@@ -9,9 +9,9 @@ import { ServiceCategoryIcon } from '../components/ServiceCategoryIcon';
 import { AccountsIcon, AiAgentIcon, BookingsIcon, ConnectionCheckIcon, MessagingIcon, PaymentsIcon, ProvidersIcon, VerificationIcon } from '../components/LandingIcons';
 
 const steps = [
-  { icon: Search, number: '01', title: 'Find a service', text: 'Browse services from providers in your area.' },
-  { icon: MessageCircle, number: '02', title: 'Request a quote', text: 'Request a quotation, share the details and chat directly with your provider.' },
-  { icon: CalendarCheck, number: '03', title: 'Arrange your booking', text: 'Agree on a time and confirm your booking.' },
+  { number: '01', title: 'Find a service', text: 'Browse services from providers in your area.' },
+  { number: '02', title: 'Request a quote', text: 'Request a quotation, share the details and chat directly with your provider.' },
+  { number: '03', title: 'Arrange your booking', text: 'Agree on a time and confirm your booking.' },
 ];
 const connectionDots = [
   { key: 'upper-left', motion: 'up-left', className: 'landing-connections__dot--teal', style: { top: '21.1%', left: '15%' } },
@@ -82,7 +82,7 @@ export default function Home() {
       <div className="landing-connections__panel"><h2 className="landing-connections__panel-title"><span className="landing-connections__panel-brand">ATLASVELD</span><span className="landing-connections__panel-word">ECOSYSTEM</span></h2><div className="landing-connections__features">{[{ icon: MessagingIcon, title: 'Customer Support', text: 'Help when you need it.', tone: 'red' }, { icon: AccountsIcon, title: 'Community', text: 'Local clients and providers.', tone: 'terracotta' }, { icon: AiAgentIcon, title: 'AI Agent', text: 'Smarter assistance.', tone: 'lime' }, { icon: VerificationIcon, title: 'Verification', text: 'Trusted accounts and badges.', tone: 'plum' }].map(({ icon: Icon, title, text, tone }) => <div key={title} className={`landing-connections__feature landing-connections__feature--${tone}`}><Icon /><h3>{title}</h3><p>{text}</p></div>)}</div></div>
     </section>
     <div className="landing-how__switch-row"><div className="landing-how__switch" role="group" aria-label="Choose how to use ATLASVELD"><button type="button" aria-pressed={howAudience === 'hiring'} onClick={() => setHowAudience('hiring')}>For hiring</button><button type="button" aria-pressed={howAudience === 'work'} onClick={() => setHowAudience('work')}>For finding work</button></div></div>
-    <section className="landing-how" aria-labelledby="how-title"><div className="landing-how__media"><img src="/how-service-panels.jpg" alt="" /></div><div className="landing-how__content"><div className="landing-heading"><div><p className="landing-eyebrow">HOW IT WORKS</p><h2 id="how-title">How to book a service</h2></div><p>Browse services, request a quote and agree on a booking.</p></div><div className="landing-steps">{steps.map(({ icon: Icon, number, title, text }) => <article className="landing-step" key={number}><div className="landing-step__top"><span><Icon size={20} /></span><small>{number} / 03</small></div><h3>{title}</h3><p>{text}</p></article>)}</div></div></section>
+    <section className="landing-how" aria-labelledby="how-title"><div className="landing-how__content"><p className="landing-eyebrow">HOW IT WORKS</p><h2 id="how-title">How to book a service</h2><p className="landing-how__intro">Browse services, request a quote and agree on a booking.</p><ul className="landing-how__list">{steps.map(({ number, title, text }) => <li key={number}><span className="landing-how__check"><Check size={13} strokeWidth={3} aria-hidden="true" /></span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ul><Link className="landing-how__cta" to="/signin?role=client">Get started <ArrowRight size={15} aria-hidden="true" /></Link></div><figure className="landing-how__media"><img src="/how-service-panels.jpg" alt="" /><figcaption><strong>Trusted local providers</strong><span>Verified profiles and reviews</span></figcaption></figure></section>
     <section id="providers" className="landing-provider"><div className="landing-provider__icon"><Users size={27} /></div><div><p className="landing-eyebrow">FOR SERVICE PROVIDERS</p><h2>Offer your services<br /><em>to local clients.</em></h2><p>List your services, respond to requests and manage bookings.</p></div><Link className="landing-primary" to="/signin?role=provider">Join as a provider <ArrowUpRight size={17} /></Link></section>
     <section className="landing-end"><p className="landing-eyebrow">GET STARTED</p><h2>Find the service you need.</h2><p>Create an account to browse services and request quotes.</p><Link className="landing-primary" to="/signin?role=client">Get started <ArrowRight size={17} /></Link></section>
   </main><footer className="landing-footer"><span>ATLASVELD</span><p>Find and offer local services.</p><a href="#how-title">How it works <ArrowUpRight size={14} /></a></footer></div>;
