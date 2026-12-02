@@ -256,3 +256,4 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-connections__features p { margin: 0; font-size: 14px; line-height: 1.5; }
 @media (max-width: 760px) { .landing-page .landing-connections { grid-template-columns: 1fr; gap: 20px; padding-top: 10px; } .landing-page .landing-connections__services { grid-template-columns: repeat(2, minmax(0, 1fr)); } .landing-page .landing-connections__middle { display: none; } .landing-page .landing-connections__panel { padding: 28px 24px; } }
 @media (max-width: 420px) { .landing-page .landing-connections__services { grid-template-columns: 1fr; } .landing-page .landing-connections__features { gap: 28px 16px; } }
+.landing-page .landing-connections__features svg { width: 24px; height: 24px; flex: none; }
