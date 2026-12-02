@@ -263,16 +263,19 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-connections__dot--blue { background: #4169e1; color: #4169e1; }
 .landing-page .landing-connections__dot--teal { background: #0f9494; color: #0f9494; }
 .landing-page .landing-connections__dot--green { background: #5aa86b; color: #5aa86b; }
-.landing-page .landing-connections__dot { animation: landing-dot-drift var(--duration, 5s) ease-in-out infinite; will-change: transform; }
-.landing-page .landing-connections__dot[data-motion='up-left'] { --dx: 10px; --dy: 16px; --duration: 5.6s; animation-delay: -0.6s; }
-.landing-page .landing-connections__dot[data-motion='up-right'] { --dx: -10px; --dy: 16px; --duration: 6.2s; animation-delay: -2.1s; }
-.landing-page .landing-connections__dot[data-motion='left'] { --dx: 14px; --dy: 0px; --duration: 4.8s; animation-delay: -1.2s; }
-.landing-page .landing-connections__dot[data-motion='down-left'] { --dx: 10px; --dy: -16px; --duration: 5.9s; animation-delay: -3s; }
-.landing-page .landing-connections__dot[data-motion='down-right'] { --dx: -10px; --dy: -16px; --duration: 5.2s; animation-delay: -0.2s; }
-@keyframes landing-dot-drift {
-  0%, 100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); box-shadow: 0 0 0 3px #fff; }
-  50% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.18); box-shadow: 0 0 0 3px #fff, 0 0 0 6px color-mix(in srgb, currentColor 12%, transparent); }
+.landing-page .landing-connections__dot { animation: landing-dot-into-logo var(--duration, 5s) ease-in-out infinite; will-change: left, top, transform, opacity; }
+.landing-page .landing-connections__dot[data-motion='up-left'] { --start-x: 15%; --start-y: 21.1%; --duration: 5.6s; animation-delay: -1.2s; }
+.landing-page .landing-connections__dot[data-motion='up-right'] { --start-x: 85%; --start-y: 21.1%; --duration: 6.2s; animation-delay: -3.4s; }
+.landing-page .landing-connections__dot[data-motion='left'] { --start-x: 12%; --start-y: 50%; --duration: 4.8s; animation-delay: -0.4s; }
+.landing-page .landing-connections__dot[data-motion='down-left'] { --start-x: 15%; --start-y: 64.5%; --duration: 5.9s; animation-delay: -4.2s; }
+.landing-page .landing-connections__dot[data-motion='down-right'] { --start-x: 85%; --start-y: 64.5%; --duration: 5.2s; animation-delay: -2.2s; }
+@keyframes landing-dot-into-logo {
+  0%, 12% { left: var(--start-x); top: var(--start-y); opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+  18% { opacity: 1; }
+  66% { left: 50%; top: 50%; opacity: 1; transform: translate(-50%, -50%) scale(0.9); box-shadow: 0 0 0 3px #fff, 0 0 0 7px color-mix(in srgb, currentColor 16%, transparent); }
+  80%, 100% { left: 50%; top: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
 }
+.landing-page .landing-connections__mark { z-index: 3; }
 @media (prefers-reduced-motion: reduce) {
   .landing-page .landing-connections__dot { animation: none; }
 }
