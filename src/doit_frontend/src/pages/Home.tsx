@@ -69,7 +69,7 @@ export default function Home() {
         </div>}
       </nav></header><main className="landing-wrap">
     <section className="landing-hero">
-      <div className="landing-hero__copy"><h1 className="landing-hero__headline">The right person is<br />already nearby.</h1><p className="landing-lead"><span className="landing-inline-brand">ATLASVELD</span> helps you find them before your weekend disappears.</p><div className="landing-actions"><div className="landing-role-toggle" role="group" aria-label="Choose how to use ATLASVELD"><Link to="/signin?role=client">Find a service</Link><Link to="/signin?role=provider">Offer your services</Link></div></div></div>
+      <div className="landing-hero__copy"><div className="landing-actions"><div className="landing-role-toggle" role="group" aria-label="Choose how to use ATLASVELD"><Link to="/signin?role=client">Find a service</Link><Link to="/signin?role=provider">Offer your services</Link></div></div><h1 className="landing-hero__headline">The right person is<br />already nearby.</h1><p className="landing-lead"><span className="landing-inline-brand">ATLASVELD</span> helps you find them before your weekend disappears.</p></div>
 
     </section>
     <div className="landing-photo" ref={photoContainer}><img src="/landing-handshake.jpg" alt="A handshake through a laptop" /></div>

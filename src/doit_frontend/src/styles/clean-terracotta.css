@@ -209,7 +209,7 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-hero__copy { width: 100%; max-width: 1040px; }
 .landing-page .landing-hero__headline { margin: 0; font-size: clamp(2.8rem, 6.5vw, 6rem); font-weight: 700; line-height: 1.03; letter-spacing: -.045em; }
 .landing-page .landing-hero .landing-lead { max-width: none; margin: 24px auto 0; font-size: clamp(1rem, 1.5vw, 1.2rem); }
-.landing-page .landing-hero .landing-actions { justify-content: center; }
+.landing-page .landing-hero .landing-actions { justify-content: center; margin: 0 auto 24px; }
 .landing-page .landing-wrap::before {
   background: radial-gradient(circle 27px at 3% 11%, #4169e1 98%, transparent),
               radial-gradient(circle 19px at 94% 19%, #4169e1 98%, transparent),
