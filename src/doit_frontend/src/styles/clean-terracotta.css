@@ -258,8 +258,21 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 @media (max-width: 420px) { .landing-page .landing-connections__services { grid-template-columns: 1fr; } .landing-page .landing-connections__features { gap: 28px 16px; } }
 .landing-page .landing-connections__features svg { width: 28px; height: 28px; flex: none; }
 .landing-page .landing-connections__dot { position: absolute; z-index: 2; width: 7px; height: 7px; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff; }
-.landing-page .landing-connections__dot--amber { background: #e6a23c; }
-.landing-page .landing-connections__dot--magenta { background: #d45b9a; }
-.landing-page .landing-connections__dot--blue { background: #4169e1; }
-.landing-page .landing-connections__dot--teal { background: #0f9494; }
-.landing-page .landing-connections__dot--green { background: #5aa86b; }
+.landing-page .landing-connections__dot--amber { background: #e6a23c; color: #e6a23c; }
+.landing-page .landing-connections__dot--magenta { background: #d45b9a; color: #d45b9a; }
+.landing-page .landing-connections__dot--blue { background: #4169e1; color: #4169e1; }
+.landing-page .landing-connections__dot--teal { background: #0f9494; color: #0f9494; }
+.landing-page .landing-connections__dot--green { background: #5aa86b; color: #5aa86b; }
+.landing-page .landing-connections__dot { animation: landing-dot-drift var(--duration, 5s) ease-in-out infinite; will-change: transform; }
+.landing-page .landing-connections__dot[data-motion='up-left'] { --dx: 10px; --dy: 16px; --duration: 5.6s; animation-delay: -0.6s; }
+.landing-page .landing-connections__dot[data-motion='up-right'] { --dx: -10px; --dy: 16px; --duration: 6.2s; animation-delay: -2.1s; }
+.landing-page .landing-connections__dot[data-motion='left'] { --dx: 14px; --dy: 0px; --duration: 4.8s; animation-delay: -1.2s; }
+.landing-page .landing-connections__dot[data-motion='down-left'] { --dx: 10px; --dy: -16px; --duration: 5.9s; animation-delay: -3s; }
+.landing-page .landing-connections__dot[data-motion='down-right'] { --dx: -10px; --dy: -16px; --duration: 5.2s; animation-delay: -0.2s; }
+@keyframes landing-dot-drift {
+  0%, 100% { transform: translate(-50%, -50%) translate(0, 0) scale(1); box-shadow: 0 0 0 3px #fff; }
+  50% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1.18); box-shadow: 0 0 0 3px #fff, 0 0 0 6px color-mix(in srgb, currentColor 12%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .landing-connections__dot { animation: none; }
+}
