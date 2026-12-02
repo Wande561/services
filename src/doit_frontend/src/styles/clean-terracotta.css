@@ -307,20 +307,91 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 
 /* How-it-works section on the neural wallpaper. */
 .page-stage .landing-page .landing-wrap > section.landing-how {
+  position: relative;
   padding: clamp(48px, 5.5vw, 82px) clamp(24px, 3.4vw, 52px) clamp(58px, 6vw, 92px);
   border-top: 0;
   border-radius: 26px;
   overflow: hidden;
-  background-color: #071523 !important;
-  background-image: linear-gradient(180deg, #020b16c9 0%, #03101fd9 58%, #020b16e6 100%), url('/neural-wallpaper.jpg') !important;
-  background-size: cover !important;
-  background-position: center 44% !important;
-  background-repeat: no-repeat !important;
+  background: transparent !important;
 }
-.page-stage .landing-page .landing-how .landing-eyebrow { color: #8ed8ff !important; }
-.page-stage .landing-page .landing-how .landing-heading h2 { color: #fff !important; }
-.page-stage .landing-page .landing-how .landing-heading > p { color: #c9dced !important; }
+.page-stage .landing-page .landing-wrap > section.landing-how::before {
+  content: '';
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  background: url('/neural-wallpaper.jpg') center 42% / cover no-repeat;
+  transform-origin: center;
+  animation: landing-wallpaper-drift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.page-stage .landing-page .landing-wrap > section.landing-how::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 55% at 24% 30%, #35e6ff33, transparent 72%),
+    radial-gradient(42% 60% at 76% 68%, #5b8cff33, transparent 74%);
+  background-size: 165% 165%, 175% 175%;
+  mix-blend-mode: screen;
+  animation: landing-wallpaper-glow 19s ease-in-out infinite alternate;
+}
+.page-stage .landing-page .landing-how > * { position: relative; z-index: 1; }
+.page-stage .landing-page .landing-how .landing-how__switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: min(100%, 430px);
+  margin: 0 auto clamp(26px, 3vw, 40px);
+  padding: 5px;
+  border-radius: 999px;
+  background: #edf1f5e8;
+  box-shadow: 0 16px 38px #0109145c, inset 0 1px 0 #fff;
+}
+.page-stage .landing-page .landing-how .landing-how__switch button {
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #5b6877;
+  font-family: 'Manrope', 'Source Sans 3', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .28s ease, color .28s ease, box-shadow .28s ease;
+}
+.page-stage .landing-page .landing-how .landing-how__switch button[aria-pressed='true'] {
+  background: #fff;
+  color: #0c151f;
+  font-weight: 750;
+  box-shadow: 0 8px 20px #0a1a2b2e, 0 1px 2px #0a1a2b1f;
+}
+.page-stage .landing-page .landing-how .landing-how__switch button:focus-visible {
+  outline: 2px solid #4fc3ff;
+  outline-offset: 2px;
+}
+.page-stage .landing-page .landing-how .landing-eyebrow { color: #bfeaff !important; text-shadow: 0 1px 3px #000a; }
+.page-stage .landing-page .landing-how .landing-heading h2 { color: #fff !important; text-shadow: 0 2px 5px #000a, 0 14px 44px #0007; }
+.page-stage .landing-page .landing-how .landing-heading > p { color: #e0edf8 !important; text-shadow: 0 1px 3px #000a; }
 .page-stage .landing-page .landing-how .landing-step { border-color: #ffffff26 !important; box-shadow: 0 18px 46px #0109144d !important; }
+@keyframes landing-wallpaper-drift {
+  0% { transform: scale(1.06) translate3d(-1.5%, -1.2%, 0); }
+  55% { transform: scale(1.1) translate3d(1.4%, 1.2%, 0); }
+  100% { transform: scale(1.07) translate3d(-.8%, 1.6%, 0); }
+}
+@keyframes landing-wallpaper-glow {
+  0% { background-position: 0% 15%, 100% 85%; opacity: .5; }
+  50% { opacity: .95; }
+  100% { background-position: 70% 85%, 25% 20%; opacity: .6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-stage .landing-page .landing-wrap > section.landing-how::before { animation: none; transform: scale(1.03); }
+  .page-stage .landing-page .landing-wrap > section.landing-how::after { animation: none; }
+}
 @media (max-width: 760px) {
-  .page-stage .landing-page .landing-wrap > section.landing-how { border-radius: 18px; background-position: center !important; }
+  .page-stage .landing-page .landing-wrap > section.landing-how { border-radius: 18px; }
+  .page-stage .landing-page .landing-how .landing-how__switch { width: 100%; }
+  .page-stage .landing-page .landing-how .landing-how__switch button { min-height: 48px; padding: 0 12px; font-size: 14px; }
 }
