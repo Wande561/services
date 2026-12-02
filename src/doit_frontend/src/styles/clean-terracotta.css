@@ -223,8 +223,9 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-hero .landing-actions { flex-direction: column; gap: 14px; }
 .landing-role-toggle { display: inline-flex; max-width: 100%; padding: 5px; border: 1px solid #b9ccd2; border-radius: 999px; background: #f0f5f5; }
 .landing-role-toggle :is(button, a) { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border: 2px solid transparent; border-radius: 999px; color: #171717; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.landing-role-toggle a:first-child, .landing-role-toggle button[aria-pressed='true'] { border-color: #087f80; background: #fff; box-shadow: 0 2px 7px #12333b24; }
+.landing-role-toggle button[aria-pressed='true'] { border-color: #087f80; background: #fff; box-shadow: 0 2px 7px #12333b24; }
 .landing-role-toggle :is(button, a):hover { border-color: #b9ccd2; background: #fff; }
+.landing-role-toggle button[aria-pressed='true']:hover { border-color: #087f80; }
 .landing-role-toggle :is(button, a):focus-visible { outline: 2px solid #087f80; outline-offset: 3px; }
 @media (max-width: 400px) { .landing-role-toggle :is(button, a) { padding: 9px 11px; font-size: 12px; } }
 .landing-page .landing-nav__brand > span,
