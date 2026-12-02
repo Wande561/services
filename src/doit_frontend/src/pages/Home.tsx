@@ -13,6 +13,14 @@ const steps = [
   { icon: MessageCircle, number: '02', title: 'Request a quote', text: 'Request a quotation, share the details and chat directly with your provider.' },
   { icon: CalendarCheck, number: '03', title: 'Arrange your booking', text: 'Agree on a time and confirm your booking.' },
 ];
+const connectionDots = [
+  { key: 'upper-left', className: 'landing-connections__dot--teal', style: { top: '21.1%', left: '15%' } },
+  { key: 'upper-right', className: 'landing-connections__dot--amber', style: { top: '21.1%', right: '15%' } },
+  { key: 'mid-left', className: 'landing-connections__dot--magenta', style: { top: '50%', left: '12%' } },
+  { key: 'lower-left', className: 'landing-connections__dot--blue', style: { top: '64.5%', left: '15%' } },
+  { key: 'lower-right', className: 'landing-connections__dot--green', style: { top: '64.5%', right: '15%' } },
+];
+
 const landingCategoryReplacements: Partial<Record<ServiceCategoryEnum, string>> = {
   [ServiceCategoryEnum.Tutoring]: 'Moving',
   [ServiceCategoryEnum.Construction]: 'Painting',
@@ -69,7 +77,7 @@ export default function Home() {
     <section className="landing-categories" aria-label="Service categories">{Object.values(ServiceCategoryEnum).map(item => { const replacement = landingCategoryReplacements[item]; const params = new URLSearchParams({ role: 'client' }); params.set(replacement ? 'search' : 'category', replacement ?? item); return <Link key={item} className="landing-category" to={`/signin?${params}`}><ServiceCategoryIcon category={item} /><span>{replacement ?? categoryLabel(item)}</span></Link>; })}</section>
     <section className="landing-connections" aria-label="Find and connect with service providers">
       <div className="landing-connections__services">{[{ icon: AccountsIcon, title: 'Customer accounts', description: 'User profiles' }, { icon: ProvidersIcon, title: 'Service providers', description: 'Provider network' }, { icon: BookingsIcon, title: 'Bookings', description: 'Appointment management' }, { icon: MessagingIcon, title: 'Messaging', description: 'Customer-provider communication' }, { icon: PaymentsIcon, title: 'Payments', description: 'Deposit processing' }].map(({ icon: Icon, title, description }) => <div key={title} className="landing-connections__service"><Icon /><span className="landing-connections__service-copy"><strong>{title}</strong><small>{description}</small></span><ConnectionCheckIcon /></div>)}</div>
-      <div className="landing-connections__middle" aria-hidden="true"><svg viewBox="0 0 200 400" preserveAspectRatio="none"><path d="M0 35 100 200 0 117M0 200h200M0 283 100 200 0 365M200 35 100 200 200 117M200 283 100 200 200 365" /></svg><div className="landing-connections__mark"><img src="/atlasveld-favicon.svg" alt="" /></div></div>
+      <div className="landing-connections__middle" aria-hidden="true"><svg viewBox="0 0 200 400" preserveAspectRatio="none"><path d="M0 35 100 200 0 117M0 200h200M0 283 100 200 0 365M200 35 100 200 200 117M200 283 100 200 200 365" /></svg>{connectionDots.map(dot => <span key={dot.key} className={`landing-connections__dot ${dot.className}`} style={dot.style} />)}<div className="landing-connections__mark"><img src="/atlasveld-favicon.svg" alt="" /></div></div>
       <div className="landing-connections__panel"><h2>The AtlasVeld Ecosystem</h2><div className="landing-connections__features">{[{ icon: ProvidersIcon, title: 'Services', text: 'Discover and manage services.' }, { icon: BookingsIcon, title: 'Bookings', text: 'Manage appointments and requests.' }, { icon: MessagingIcon, title: 'Communication', text: 'Messages and notifications.' }, { icon: PaymentsIcon, title: 'Payments', text: 'Transactions and payment records.' }].map(({ icon: Icon, title, text }) => <div key={title}><Icon /><h3>{title}</h3><p>{text}</p></div>)}</div></div>
     </section>
     <section className="landing-how" aria-labelledby="how-title"><div className="landing-heading"><div><p className="landing-eyebrow">HOW IT WORKS</p><h2 id="how-title">How to book a service</h2></div><p>Browse services, request a quote and agree on a booking.</p></div><div className="landing-steps">{steps.map(({ icon: Icon, number, title, text }) => <article className="landing-step" key={number}><div className="landing-step__top"><span><Icon size={20} /></span><small>{number} / 03</small></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>

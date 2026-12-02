@@ -1,71 +1,94 @@
 type IconProps = { className?: string };
 
 const base = {
-  viewBox: '0 0 24 24',
+  viewBox: '0 0 44 44',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: 1.6,
+  strokeWidth: 2,
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
   'aria-hidden': true,
 };
 
-/** A profile with a connection signal, not a generic user glyph. */
+/** Three small people/nodes above the scene. */
+function NetworkNodes() {
+  return <>
+    <circle cx="15" cy="7.6" r="2" />
+    <circle cx="22" cy="5.2" r="2" />
+    <circle cx="29" cy="7.6" r="2" />
+  </>;
+}
+
+/** A small exhibition/podium base with a soft ground line. */
+function Plinth() {
+  return <>
+    <rect x="12.8" y="29" width="18.4" height="7" rx="1.6" />
+    <path d="M16.6 32.6h10.8" />
+    <path d="M10.2 39.1h23.6" strokeOpacity={0.45} strokeWidth={1.5} />
+  </>;
+}
+
+/** A person behind a podium with a small network above. */
 export function AccountsIcon({ className }: IconProps) {
   return <svg {...base} className={className}>
-    <circle cx="9.2" cy="7.8" r="3.1" />
-    <path d="M4.2 19.2c.3-3.6 2.2-5.5 5-5.5s4.7 1.9 5 5.5" />
-    <path d="M16.8 5.2a6.9 6.9 0 0 1 0 13.6" strokeDasharray="1.2 2.6" />
-    <circle cx="18.9" cy="12" r="1.15" fill="currentColor" stroke="none" />
+    <NetworkNodes />
+    <circle cx="22" cy="16.4" r="3.2" />
+    <path d="M15.7 27.2c1-3.4 3.3-5.1 6.3-5.1s5.3 1.7 6.3 5.1" />
+    <Plinth />
   </svg>;
 }
 
-/** A shopfront with an awning and a sign light, not a briefcase. */
+/** A small shopfront on the podium. */
 export function ProvidersIcon({ className }: IconProps) {
   return <svg {...base} className={className}>
-    <path d="M5 9.9 6.4 4.9h11.2L19 9.9" />
-    <path d="M5 9.9v9.2h14V9.9" />
-    <path d="M8.2 19.1v-5.3h4.1v5.3" />
-    <path d="M5 9.9c1.3 0 2.4 1 2.4 2.2 0-1.2 1-2.2 2.3-2.2s2.3 1 2.3 2.2c0-1.2 1-2.2 2.3-2.2s2.3 1 2.3 2.2c0-1.2 1-2.2 2.4-2.2" />
-    <circle cx="17.3" cy="6.6" r="1.05" fill="currentColor" stroke="none" />
+    <NetworkNodes />
+    <path d="M14.8 22.4 16.2 17h11.6l1.4 5.4" />
+    <path d="M14.8 22.4h14.4" />
+    <path d="M16.6 22.4a1.8 1.8 0 0 0 3.6 0M20.2 22.4a1.8 1.8 0 0 0 3.6 0M23.8 22.4a1.8 1.8 0 0 0 3.6 0" />
+    <path d="M15.4 22.4v6.6h13.2v-6.6" />
+    <path d="M19.5 29v-4.2h4.2V29" />
+    <Plinth />
   </svg>;
 }
 
-/** A calendar with a folded corner and a clock hand. */
+/** A calendar with a clock face, sitting on the podium. */
 export function BookingsIcon({ className }: IconProps) {
   return <svg {...base} className={className}>
-    <path d="M5 5.5h10.6L20 9.9V19H5z" />
-    <path d="M15.6 5.5v4.4H20" />
-    <path d="M8 3v4M14 3v4M5 11h15" />
-    <path d="M12 13.2v3.1l2.1 1.3" />
-    <circle cx="12" cy="17.6" r="0.9" fill="currentColor" stroke="none" />
+    <NetworkNodes />
+    <rect x="13.6" y="17" width="16.8" height="12" rx="1.6" />
+    <path d="M13.6 21.2h16.8M17.4 14.6v4.4M26.6 14.6v4.4" />
+    <circle cx="22" cy="25.1" r="2.5" />
+    <path d="M22 23.8v1.6l1.2.7" />
+    <Plinth />
   </svg>;
 }
 
-/** Two interlocking conversations with a live connection dot. */
+/** Two interlocking conversations above the podium. */
 export function MessagingIcon({ className }: IconProps) {
   return <svg {...base} className={className}>
-    <path d="M4.2 6.5h9.2a3 3 0 0 1 3 3v3.2a3 3 0 0 1-3 3H8.4L5 18.4v-2.7a3 3 0 0 1-.8-2V9.5a3 3 0 0 1 3-3Z" />
-    <path d="M11.8 15.6h5.8a3 3 0 0 0 3-3V9.4a3 3 0 0 0-3-3h-2.4" />
-    <path d="M8 10.4h4.2M8 13h2.4" />
-    <circle cx="18.6" cy="15.2" r="1.1" fill="currentColor" stroke="none" />
+    <NetworkNodes />
+    <path d="M12.6 16.8h8.8a2 2 0 0 1 2 2v3.1a2 2 0 0 1-2 2h-4.2l-3 2.2v-2.2a2 2 0 0 1-1.6-2v-5.1Z" />
+    <path d="M22.8 21.4h5.8a2 2 0 0 0 2-2v-3.1a2 2 0 0 0-2-2h-2.2" />
+    <path d="M15.8 19.7h4.2M15.8 22.1h2.3" />
+    <Plinth />
   </svg>;
 }
 
-/** A payment card with a deposit coin, not a generic credit-card glyph. */
+/** A payment card with a deposit coin above the podium. */
 export function PaymentsIcon({ className }: IconProps) {
   return <svg {...base} className={className}>
-    <rect x="3.8" y="6.4" width="16.4" height="11.2" rx="2.2" />
-    <path d="M3.8 10.2h16.4" />
-    <path d="M7 14.6h3.2" />
-    <circle cx="16.2" cy="14.7" r="2.5" />
-    <path d="M16.2 13v3.4M14.5 14.7h3.4" />
+    <NetworkNodes />
+    <rect x="13" y="18" width="18" height="10.8" rx="2" />
+    <path d="M13 21.5h18M16.8 25.5h3.4" />
+    <circle cx="27.4" cy="25.3" r="2.5" />
+    <path d="M27.4 23.8v3M25.9 25.3h3" />
+    <Plinth />
   </svg>;
 }
 
-/** A small hand-drawn connection check for the ecosystem rows. */
+/** A hand-drawn connection check for the ecosystem rows. */
 export function ConnectionCheckIcon() {
-  return <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+  return <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <circle cx="10" cy="10" r="7" />
     <path d="m6.8 10.1 2.1 2.1 4.4-4.6" />
     <circle cx="16.4" cy="3.6" r="1.1" fill="currentColor" stroke="none" />
