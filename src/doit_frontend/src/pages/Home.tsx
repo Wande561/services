@@ -28,7 +28,6 @@ const landingCategoryReplacements: Partial<Record<ServiceCategoryEnum, string>> 
 };
 export default function Home() {
   const { currentUser, isLoading } = useAuth();
-  const [landingRole, setLandingRole] = useState<'client' | 'provider'>('client');
   const [openMenu, setOpenMenu] = useState<'services' | 'providers' | 'learn' | null>(null);
   const [category, setCategory] = useState<ServiceCategoryEnum>(ServiceCategoryEnum.Plumbing);
   const [pendingQuote] = useState(() => sessionStorage.getItem('pendingQuote'));
@@ -70,7 +69,7 @@ export default function Home() {
         </div>}
       </nav></header><main className="landing-wrap">
     <section className="landing-hero">
-      <div className="landing-hero__copy"><h1 className="landing-hero__headline">{landingRole === 'client' ? <>The right person is<br />already nearby.</> : <>Offer your services.<br />Find local clients.</>}</h1><p className="landing-lead">{landingRole === 'client' ? <><span className="landing-inline-brand">ATLASVELD</span> helps you find them before your weekend disappears.</> : 'List your services, respond to quote requests and manage bookings.'}</p><div className="landing-actions"><div className="landing-role-toggle" role="group" aria-label="Choose how to use ATLASVELD"><button type="button" aria-pressed={landingRole === 'client'} onClick={() => setLandingRole('client')}>Find a service</button><button type="button" aria-pressed={landingRole === 'provider'} onClick={() => setLandingRole('provider')}>Offer your services</button></div></div></div>
+      <div className="landing-hero__copy"><h1 className="landing-hero__headline">The right person is<br />already nearby.</h1><p className="landing-lead"><span className="landing-inline-brand">ATLASVELD</span> helps you find them before your weekend disappears.</p><div className="landing-actions"><div className="landing-role-toggle" role="group" aria-label="Choose how to use ATLASVELD"><Link to="/signin?role=client">Find a service</Link><Link to="/signin?role=provider">Offer your services</Link></div></div></div>
 
     </section>
     <div className="landing-photo" ref={photoContainer}><img src="/landing-handshake.jpg" alt="A handshake through a laptop" /></div>
