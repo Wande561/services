@@ -81,6 +81,14 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 @media (max-width: 520px) { .landing-nav .brand-mark--large { width: 36px; height: 36px; } }
 
 @font-face {
+  font-family: 'Manrope';
+  src: url('/fonts/manrope-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Michroma';
   src: url('/fonts/michroma.ttf') format('truetype');
   font-style: normal;
@@ -230,6 +238,7 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-photo img { display: block; width: 100%; height: auto; max-height: 510px; object-fit: contain; }
 .landing-page .landing-categories { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 1360px; margin: 0 auto; padding: 32px 0 64px; }
 .landing-page .landing-category { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-height: 110px; padding: 16px; border: 1px solid #dce5e8; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(21, 48, 62, .09); font-size: 16px; line-height: 1.3; text-decoration: none; }
+.landing-page .landing-category > span { font-family: 'Manrope', 'Source Sans 3', system-ui, sans-serif; font-weight: 750; letter-spacing: -.015em; line-height: 1.2; }
 .landing-page .landing-category svg { width: 36px; height: 36px; stroke-width: 1.35; color: #008b8b !important; }
 .landing-page .landing-category:hover::after { content: ''; position: absolute; inset: -6px; border: 2px solid transparent; border-radius: 18px; background: linear-gradient(to bottom, #111 0%, #111 55%, #4169e1 100%) border-box; -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
 .landing-page .landing-category:focus-visible { outline: 2px solid #087f80; outline-offset: 3px; }
