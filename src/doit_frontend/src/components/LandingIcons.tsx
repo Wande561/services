@@ -94,3 +94,27 @@ export function ConnectionCheckIcon() {
     <circle cx="16.4" cy="3.6" r="1.1" fill="currentColor" stroke="none" />
   </svg>;
 }
+
+/** A small assistant head on the podium, with a subtle antenna. */
+export function AiAgentIcon({ className }: IconProps) {
+  return <svg {...base} className={className}>
+    <NetworkNodes />
+    <rect x="13.5" y="16.8" width="17" height="11" rx="3" />
+    <path d="M22 16.8v-2.1" />
+    <circle cx="22" cy="13.3" r="1" fill="currentColor" stroke="none" />
+    <circle cx="18.7" cy="21.6" r="1" fill="currentColor" stroke="none" />
+    <circle cx="25.3" cy="21.6" r="1" fill="currentColor" stroke="none" />
+    <path d="M19 25c1.8 1.3 4.2 1.3 6 0" />
+    <Plinth />
+  </svg>;
+}
+
+/** A shield with a check, on the podium. */
+export function VerificationIcon({ className }: IconProps) {
+  return <svg {...base} className={className}>
+    <NetworkNodes />
+    <path d="M22 15.2 30 18v4.8c0 4-2.9 6.9-8 8.4-5.1-1.5-8-4.4-8-8.4V18l8-2.8Z" />
+    <path d="m18.6 23 2.3 2.3 4.8-5" />
+    <Plinth />
+  </svg>;
+}
