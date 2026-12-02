@@ -1,3 +1,4 @@
+import BrandMark from './BrandMark';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, CircleHelp, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Settings, ShieldCheck, Store, LifeBuoy, X } from 'lucide-react';
@@ -9,7 +10,6 @@ import { inboxUnread } from '../utils/inbox';
 import { reliabilityUnread } from '../utils/reliability';
 import { quoteAlerts } from '../utils/quotes';
 import { tierLabel } from '../utils/verification';
-import { myWorkspaces } from '../utils/workspaces';
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
 function BrandName() {
@@ -27,7 +27,6 @@ export default function SiteNavbar() {
   const { data: unread } = useQuery(inboxUnread(role ? currentUser!.id : ''));
   const { data: quoteNotices } = useQuery(quoteAlerts(role ? currentUser!.id : ''));
   const { data: reliability } = useQuery(reliabilityUnread(role ? currentUser!.id : ''));
-  const { data: workspaces } = useQuery({ ...myWorkspaces(), enabled: Boolean(currentUser) });
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => { if (!open) return; const key = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); }; document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key); }, [open]);
   useEffect(() => {
@@ -67,7 +66,7 @@ export default function SiteNavbar() {
       { to: '/bookings', label: 'Bookings', icon: ClipboardList },
       { to: '/messages', label: 'Messages', icon: MessageSquare, count: unread?.messages ?? 0 },
       { to: '/notifications', label: 'Notifications', icon: Bell, count: (unread?.notifications ?? 0) + (quoteNotices?.filter(alert => !alert.readAt).length ?? 0) + (reliability?.count ?? 0) },
-      ...(role === 'provider' || workspaces?.length ? [{ to: '/workspace', label: 'Business workspace', icon: Building2 }] : []),
+      ...(role === 'provider' ? [{ to: '/workspace', label: 'Business workspace', icon: Building2 }] : []),
       ...(role === 'provider' ? [{ to: '/provider-dashboard/listings', label: 'My listings', icon: Store }, { to: '/provider-dashboard/hours', label: 'Working hours', icon: CalendarDays }] : []),
       { to: '/reliability', label: 'Reliability & credits', icon: Scale },
       { to: '/complaints', label: 'Help & support', icon: LifeBuoy },
@@ -76,16 +75,16 @@ export default function SiteNavbar() {
     ] : []),
     { to: '/about', label: 'About', icon: CircleHelp },
   ];
-  const providerNavigation = role === 'provider' && !adminMode;
+  const providerNavigation = (role === 'provider' || role === 'client') && !adminMode;
   const providerGroups = [
-    { label: 'Workspace', paths: ['/provider-dashboard', '/workspace', '/bookings', '/quotes', '/messages', '/services'] },
-    { label: 'Business', paths: ['/provider-dashboard/hours', '/reliability', '/provider-dashboard/listings'] },
+    { label: 'Workspace', paths: [role === 'provider' ? '/provider-dashboard' : '/dashboard', '/workspace', '/bookings', '/quotes', '/messages', '/services'] },
+    { label: role === 'provider' ? 'Business' : 'Your account', paths: role === 'provider' ? ['/provider-dashboard/hours', '/reliability', '/provider-dashboard/listings'] : ['/reliability'] },
     { label: 'Administration', paths: ['/admin'] },
   ];
   const panel = providerNavigation ? <div className="site-sidebar provider-sidebar flex h-full flex-col">
-    <Link to="/provider-dashboard" onClick={() => setOpen(false)} className={`provider-sidebar__brand ${focus}`}><img src="/serviceconnect-monogram.png" alt="" className="provider-sidebar__logo" /><span>ServiceConnect</span></Link>
+    <Link to={accountHome(role)} onClick={() => setOpen(false)} className={`provider-sidebar__brand ${focus}`}><BrandMark size="small" /><span>ServiceConnect</span></Link>
     <Link to="/settings#verification-settings" onClick={() => setOpen(false)} className={`provider-sidebar__account ${focus}`}>
-      <span className="provider-sidebar__account-icon"><Briefcase size={17} aria-hidden="true" /></span><span><strong>{currentUser?.profile?.businessName || currentUser?.name || 'My business'}</strong><small>{tierLabel(currentUser?.profile?.verificationTier ?? 'Basic')}</small></span><ChevronDown size={15} aria-hidden="true" />
+      <span className="provider-sidebar__account-icon"><Briefcase size={17} aria-hidden="true" /></span><span><strong>{(role === 'provider' && currentUser?.profile?.businessName) || currentUser?.name || 'My account'}</strong><small>{tierLabel(currentUser?.profile?.verificationTier ?? 'Basic')}</small></span><ChevronDown size={15} aria-hidden="true" />
     </Link>
     <nav aria-label="Main navigation" className="provider-sidebar__nav">{providerGroups.filter(group => group.paths.some(path => links.some(link => link.to === path))).map(group => <div className="provider-sidebar__group" key={group.label}><p>{group.label}</p>{group.paths.map(path => {
       const item = links.find(link => link.to === path);
@@ -93,10 +92,10 @@ export default function SiteNavbar() {
       const Icon = item.icon;
       return <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setOpen(false)} className={({ isActive }) => `provider-sidebar__link ${focus} ${isActive ? 'is-active' : ''}`}><Icon size={17} strokeWidth={1.7} aria-hidden="true" /><span>{item.label}</span>{!!item.count && <b>{item.count > 99 ? '99+' : item.count}</b>}</NavLink>;
     })}</div>)}</nav>
-    <div className="provider-sidebar__footer"><NavLink to="/complaints" onClick={() => setOpen(false)} className={({ isActive }) => `provider-sidebar__link ${isActive ? 'is-active' : ''}`}><LifeBuoy size={17} aria-hidden="true" /><span>Help &amp; support</span></NavLink><NavLink to="/settings" onClick={() => setOpen(false)} className={({ isActive }) => `provider-sidebar__link ${isActive ? 'is-active' : ''}`}><Settings size={17} aria-hidden="true" /><span>Settings</span></NavLink><button type="button" onClick={() => void selectRole('client')} className={`provider-sidebar__switch ${focus}`}><ArrowRightLeft size={17} aria-hidden="true" /><span>Switch to client</span><ArrowRight size={15} aria-hidden="true" /></button>{roleError && <p role="alert">{roleError}</p>}{error && <p role="alert">{error}</p>}</div>
+    <div className="provider-sidebar__footer"><NavLink to="/complaints" onClick={() => setOpen(false)} className={({ isActive }) => `provider-sidebar__link ${isActive ? 'is-active' : ''}`}><LifeBuoy size={17} aria-hidden="true" /><span>Help &amp; support</span></NavLink><NavLink to="/settings" onClick={() => setOpen(false)} className={({ isActive }) => `provider-sidebar__link ${isActive ? 'is-active' : ''}`}><Settings size={17} aria-hidden="true" /><span>Settings</span></NavLink><button type="button" onClick={() => void selectRole(role === 'provider' ? 'client' : 'provider')} className={`provider-sidebar__switch ${focus}`}><ArrowRightLeft size={17} aria-hidden="true" /><span>{role === 'provider' ? 'Switch to client' : canBeProvider ? 'Switch to provider' : 'Become a provider'}</span><ArrowRight size={15} aria-hidden="true" /></button>{roleError && <p role="alert">{roleError}</p>}{error && <p role="alert">{error}</p>}</div>
   </div> : <div className="site-sidebar flex h-full flex-col bg-home-surface">
     <Link to={adminMode ? '/admin' : role ? accountHome(role) : '/'} onClick={() => setOpen(false)} className={`site-sidebar__brand flex items-center gap-3 border-b border-home-line px-5 py-6 ${focus}`}>
-      <img src="/serviceconnect-monogram.png" alt="" className="h-10 w-10 rounded-xl object-cover" />
+      <BrandMark />
       <BrandName />
     </Link>
     <nav aria-label="Main navigation" className="site-sidebar__nav flex-1 overflow-y-auto px-3 py-5">
@@ -122,7 +121,7 @@ export default function SiteNavbar() {
   </div>;
   return <>
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-home-line md:block">{panel}</aside>
-    <div className="mobile-site-header flex h-16 items-center justify-between border-b border-home-line bg-home-canvas px-5 md:hidden"><Link to={adminMode ? '/admin' : role ? accountHome(role) : '/'} className="flex items-center gap-2 text-home-text"><img src="/serviceconnect-monogram.png" alt="" className="h-9 w-9 rounded-lg object-cover" /><BrandName /></Link><button type="button" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-navigation" className={`rounded-lg p-2 text-emerald-300 ${focus}`}><Menu aria-hidden="true" /></button></div>
+    <div className="mobile-site-header flex h-16 items-center justify-between border-b border-home-line bg-home-canvas px-5 md:hidden"><Link to={adminMode ? '/admin' : role ? accountHome(role) : '/'} className="flex items-center gap-2 text-home-text"><BrandMark size="small" /><BrandName /></Link><button type="button" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-navigation" className={`rounded-lg p-2 text-emerald-300 ${focus}`}><Menu aria-hidden="true" /></button></div>
     {open && <div className="fixed inset-0 z-50 md:hidden"><button type="button" aria-label="Close navigation" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} /><aside id="mobile-navigation" className="absolute inset-y-0 left-0 w-[min(18rem,85vw)] shadow-2xl">{panel}<button type="button" aria-label="Close navigation" onClick={() => setOpen(false)} className={`absolute right-3 top-5 rounded-lg p-2 text-emerald-300 ${focus}`}><X aria-hidden="true" className="h-5 w-5" /></button></aside></div>}
   </>;
 }

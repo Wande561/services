@@ -31,7 +31,7 @@ function WithdrawRequest({ request }: { request: QuoteRequest }) {
   const cache = useQueryClient();
   const dialog = useRef<HTMLDialogElement>(null);
   const withdraw = useMutation({ mutationFn: () => apiRequest(`/quotes/${encodeURIComponent(request.id)}/withdraw`, { method: 'POST' }), onSuccess: () => dialog.current?.close(), onSettled: () => Promise.all([cache.invalidateQueries({ queryKey: quoteKey }), cache.invalidateQueries({ queryKey: inboxKey })]) });
-  return <div className="mt-4"><button type="button" className="btn-secondary disabled:opacity-50" disabled={withdraw.isPending} onClick={() => { withdraw.reset(); dialog.current?.showModal(); }}>Withdraw request</button>
+  return <div className="mt-4"><button type="button" className="quote-withdraw btn-secondary disabled:opacity-50" disabled={withdraw.isPending} onClick={() => { withdraw.reset(); dialog.current?.showModal(); }}>Withdraw request</button>
     <dialog ref={dialog} className="withdraw-dialog" aria-labelledby={`withdraw-title-${request.id}`} aria-describedby={`withdraw-description-${request.id}`} onCancel={event => { if (withdraw.isPending) event.preventDefault(); }}>
       <div className="withdraw-dialog__top"><span className="withdraw-dialog__icon"><CircleHelp aria-hidden="true" /></span><button type="button" className="withdraw-dialog__close" aria-label="Close" disabled={withdraw.isPending} onClick={() => dialog.current?.close()}><X size={19} aria-hidden="true" /></button></div>
       <p className="withdraw-dialog__eyebrow">QUOTE REQUEST</p><h2 id={`withdraw-title-${request.id}`}>Withdraw this request?</h2><p id={`withdraw-description-${request.id}`} className="withdraw-dialog__description">The provider will be notified that you no longer need this quotation.</p>

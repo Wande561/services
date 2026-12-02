@@ -68,7 +68,7 @@ function ConversationPanel({ accountId, bookingId }: { accountId: string; bookin
             )}
             {openingPage.items.length === 0 && <p className="text-sm text-gray-300">No messages yet.</p>}
             {thread.data.pages.slice().reverse().flatMap(page => page.items.slice().reverse()).map(message => message.kind !== 'message' ? (
-              <div key={message.id} className="text-center text-xs text-gray-300"><span className="inline-block rounded-full bg-gray-700 px-3 py-1">{message.body} · {formatInboxTime(message.createdAt)}</span></div>
+              <div key={message.id} className="text-center text-xs text-gray-300"><span className="message-event inline-block rounded-full bg-gray-700 px-3 py-1">{message.body} · {formatInboxTime(message.createdAt)}</span></div>
             ) : (
               <div key={message.id} className={`flex ${message.mine ? 'justify-end' : 'justify-start'}`}>
                 <div className={`message-bubble max-w-[85%] rounded-xl px-3 py-2 ${message.mine ? 'is-mine bg-orange-900/60' : 'bg-gray-700'}`}>

@@ -1,8 +1,4 @@
-@font-face { font-family: 'Bodoni Moda'; src: url('/fonts/bodoni-moda-latin.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant-garamond-latin.woff2') format('woff2'); font-style: normal; font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Cormorant Garamond'; src: url('/fonts/cormorant-garamond-italic-latin.woff2') format('woff2'); font-style: italic; font-weight: 400 700; font-display: swap; }
-@font-face { font-family: 'Bodoni Moda'; src: url('/fonts/bodoni-moda-italic-latin.woff2') format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
-@font-face { font-family: 'DM Sans'; src: url('/fonts/dm-sans-latin.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Source Sans 3'; src: url('/fonts/source-sans-3-latin.woff2') format('woff2'); font-style: normal; font-weight: 400 900; font-display: swap; }
 
 @tailwind base;
 @tailwind components;
@@ -47,66 +43,66 @@
 }
 
 .app-theme :is(.bg-gray-900, .bg-black) {
-  background-color: #290b13;
+  background-color: #0f1a25;
 }
 
 .app-theme :is(.bg-gray-800, .bg-gray-800\/50, .bg-gray-800\/70, .bg-gray-800\/95, .bg-white\/10, .bg-white\/5) {
-  background-color: #380e19;
+  background-color: #142232;
 }
 
 .app-theme :is(.bg-gray-700, .bg-gray-700\/50, .bg-gray-600\/40) {
-  background-color: #46121d;
+  background-color: #192b3f;
 }
 
 .app-theme :is(.bg-gradient-to-br, .bg-gradient-to-r) {
   background-image: none;
-  background-color: #380e19;
+  background-color: #142232;
 }
 
 .app-theme :is(.border-gray-600, .border-gray-700, .border-white\/10, .border-white\/20) {
-  border-color: #59202a;
+  border-color: #283c51;
 }
 
 .app-theme :is(.text-gray-200, .text-gray-300, .text-gray-400, .text-gray-500, .text-gray-600, .text-orange-200, .text-orange-300, .text-orange-400, .text-orange-500, .text-orange-600) {
-  color: #e2beb1;
+  color: #b8c9db;
 }
 
 .app-theme :is(input, select, textarea) {
-  background-color: #290b13;
+  background-color: #0f1a25;
   color: #fff;
-  border-color: #8c5255;
+  border-color: #5a6e84;
 }
 
 .app-theme :is(input, textarea)::placeholder {
-  color: #dcb4a7;
+  color: #aec1d5;
 }
 
 .app-theme :is(.btn-primary, .btn-secondary, button.bg-orange-500, button.bg-orange-600, button.bg-orange-700) {
   background-color: #fff;
-  color: #73373d;
+  color: #3f546b;
 }
 
 .app-theme :is(.btn-primary, .btn-secondary, button.bg-orange-500, button.bg-orange-600, button.bg-orange-700):hover {
-  background-color: #faeae0;
-  color: #73373d;
+  background-color: #e4edf6;
+  color: #3f546b;
 }
 
 .app-theme :is(.min-h-screen.bg-gradient-to-br, .min-h-screen.bg-gradient-to-r) {
-  background-color: #290b13;
+  background-color: #0f1a25;
 }
 
 .app-theme .bg-white.overflow-hidden {
-  background-color: #380e19;
+  background-color: #142232;
 }
 
 .app-theme :is(.text-gray-900, .text-gray-800, .text-gray-700) {
-  color: #f8e7dd;
+  color: #e1eaf4;
 }
 
 .app-theme label {
-  color: #e2beb1;
+  color: #b8c9db;
 }
 
 .app-theme :is(.bg-orange-500, .bg-orange-600, .bg-orange-700):not(button) {
-  background-color: #d9afa3;
+  background-color: #abbdd1;
 }

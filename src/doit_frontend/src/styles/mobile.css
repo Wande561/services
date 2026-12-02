@@ -161,9 +161,9 @@ body {
   .provider-business-insights {
     margin-top: 24px;
     padding: 20px;
-    border: 1px solid #84494d99;
+    border: 1px solid #51667c99;
     border-radius: 18px;
-    background: linear-gradient(145deg, #45111d, #3a0e19);
+    background: linear-gradient(145deg, #182a3e, #142334);
   }
 
   .provider-insights-header {
@@ -173,7 +173,7 @@ body {
   }
 
   .provider-insights-header h2 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Source Sans 3', system-ui, sans-serif;
     font-size: 1.65rem;
     line-height: 1.1;
   }
@@ -202,7 +202,7 @@ body {
     min-height: 0;
     padding: 14px 12px;
     border-radius: 13px;
-    background: #340d1785;
+    background: #12202f85;
   }
 
   .provider-insights-metrics article > p:first-child {
@@ -234,10 +234,10 @@ body {
     min-height: 44px;
     margin-top: 12px;
     padding: 10px 14px;
-    border: 1px solid #ca9c9283;
+    border: 1px solid #9aadc283;
     border-radius: 12px;
-    background: #e4c0b417;
-    color: #f6e2d8;
+    background: #bbcbdd17;
+    color: #dce7f2;
     font-size: 13px;
     font-weight: 700;
     text-align: left;

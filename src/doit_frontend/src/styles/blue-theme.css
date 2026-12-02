@@ -1,0 +1,100 @@
+/* A light blue and white workspace with deep blue accents. */
+html, body, .app-theme, .landing-page { background-color: #ffffff; color: #1e3043; }
+.page-stage:not([data-page='home']) :where(main):not(.provider-home),
+.page-stage .client-home, .page-stage .provider-home { background: #ffffff !important; color: #1e3043; }
+.workspace-topbar-wrap { background: #ffffff; }
+.page-stage .dashboard-page .dashboard-panel,
+.page-stage .quote-request-card, .page-stage .booking-card,
+.client-categories, .provider-snapshot__card, .provider-home__card,
+.page-stage .provider-home .insights-redesign, .provider-more,
+.listing-card, .workspace-card, .workspace-metric,
+.discovery-filters, .auth-layout, .account-card { background: #f7f9fc; border-color: #c5d3e1; box-shadow: 0 8px 24px #3454760d; }
+.page-stage .dashboard-page .dashboard-metric { background: #f7f9fc; border-color: #c5d3e1; }
+.client-category, .insights-redesign__highlights > div, .insights-redesign__mini-grid > div, .insights-redesign__comparison > div { background: #edf3f9; border-color: #cad8e6; }
+.provider-attention { background: #eaf1f8; border-color: #c5d5e5; }
+.app-theme .provider-sidebar .provider-sidebar__link.is-active,
+.app-theme:has(.provider-home) .provider-sidebar__link.is-active { background: #355f8c; color: #fff; }
+.app-theme .provider-sidebar .provider-sidebar__link.is-active svg,
+.app-theme:has(.provider-home) .provider-sidebar__link.is-active svg { color: #fff; }
+.app-theme .site-sidebar.provider-sidebar,
+.app-theme:has(.provider-home) .site-sidebar.provider-sidebar { background: #eaf0f7; }
+.app-theme .provider-sidebar .provider-sidebar__account,
+.app-theme:has(.provider-home) .provider-sidebar__account { background: #f8fbfe; border-color: #ccd9e6; }
+.app-theme .provider-sidebar .provider-sidebar__switch,
+.app-theme:has(.provider-home) .provider-sidebar__switch { background: #f4f8fc; border-color: #c2d1e0; }
+.provider-home__primary, .client-home .provider-home__primary { background: #355f8c; border-color: #355f8c; color: #fff; }
+.provider-home__primary:hover, .client-home .provider-home__primary:hover { background: #284d74; color: #fff; }
+.dashboard-tabs button[aria-current='page'] { background: #355f8c; color: #fff; }
+.dashboard-tabs button:not([aria-current='page']) { background: #f8fbfe; color: #35516e; border: 1px solid #c4d3e2; }
+.app-theme :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea) { background-color: #fff; color: #20364d; border-color: #adbed0; }
+.app-theme :is(input,textarea)::placeholder { color: #62788f; }
+.landing-page { background: #ffffff; color: #1e3043; }
+
+/* White canvas, soft blue surfaces and clear blue actions. */
+html, body, .app-theme, .landing-page, .workspace-topbar-wrap { background: #fff; }
+.page-stage:not([data-page='home']) :where(main):not(.provider-home),
+.page-stage .client-home, .page-stage .provider-home { background: #fff !important; }
+.page-stage .dashboard-page .dashboard-panel, .page-stage .quote-request-card,
+.page-stage .booking-card, .client-categories, .provider-snapshot__card,
+.provider-home__card, .page-stage .provider-home .insights-redesign, .provider-more,
+.listing-card, .workspace-card, .workspace-metric, .discovery-filters,
+.auth-layout, .account-card { background: #f7faff; border: 1px solid #dce6f0; box-shadow: 0 8px 28px #355b8010; }
+.page-stage .dashboard-page .dashboard-metric { background: #f4f8fd; border-color: #dce6f0; }
+.provider-attention { background: #edf4fb; border-color: #d8e6f3; }
+.client-category, .insights-redesign__highlights > div, .insights-redesign__mini-grid > div,
+.insights-redesign__comparison > div { background: #fff; border-color: #dce7f1; }
+.app-theme .site-sidebar.provider-sidebar,
+.app-theme:has(.provider-home) .site-sidebar.provider-sidebar { background: #f7faff; border-color: #dce6f0; }
+.app-theme .provider-sidebar .provider-sidebar__account,
+.app-theme:has(.provider-home) .provider-sidebar__account { background: #edf4fb; border-color: #d9e6f3; }
+.app-theme .provider-sidebar .provider-sidebar__group + .provider-sidebar__group,
+.app-theme .provider-sidebar .provider-sidebar__footer,
+.app-theme:has(.provider-home) .provider-sidebar__group + .provider-sidebar__group,
+.app-theme:has(.provider-home) .provider-sidebar__footer { border-color: #dce6f0; }
+.app-theme .provider-sidebar .provider-sidebar__switch,
+.app-theme:has(.provider-home) .provider-sidebar__switch { background: #edf4fb; border-color: #d5e3f0; }
+.mobile-site-header { background: #fff; border-color: #dce6f0; }
+.mobile-site-header :is(a,button,span) { color: #203b57; }
+.provider-home__top { border-color: #e2eaf2; }
+.provider-home__primary,.client-home .provider-home__primary { background: #355f8c; border-color: #355f8c; color: #fff; }
+.provider-home__primary:hover,.client-home .provider-home__primary:hover { background: #284d74; color: #fff; }
+.landing-page { background: #fff; color: #1e3043; }
+.landing-nav { border-color: #e1eaf3; }
+.landing-nav__brand,.landing-nav__brand em,.landing-nav__about,.landing-nav__signin { color: #203b57; }
+.landing-nav__about:hover,.landing-nav__signin:hover { color: #355f8c; }
+.landing-nav__join,.landing-primary { background: #355f8c; color: #fff; }
+.landing-nav__join:hover,.landing-primary:hover { background: #284d74; color: #fff; }
+.landing-lead,.landing-footnote,.landing-heading > p,.landing-step p,
+.landing-provider p:not(.landing-eyebrow),.landing-end > p:not(.landing-eyebrow),.landing-footer { color: #526b84; }
+.landing-eyebrow,.landing-text-link,.landing-page em { color: #355f8c; }
+.landing-how,.landing-footer { border-color: #e1eaf3; }
+.landing-step,.landing-provider { background: #f4f8fd; border-color: #dbe7f2; }
+.landing-step__top > span,.landing-provider__icon { background: #e0ecf8; color: #355f8c; border-color: #cddded; }
+.landing-step__top small,.landing-footer a { color: #527497; }
+.landing-footer span { color: #203b57; }
+.landing-art { background: radial-gradient(circle at 80% 20%, #7195b8, transparent 43%), linear-gradient(140deg, #416b93, #284e75); border-color: #90aac4; }
+.landing-art__content strong,.landing-art__content strong em { color: #fff; }
+.landing-art__content > span,.landing-art__content div,.landing-art__badge { color: #e1edf8; }
+.landing-art__content div { border-color: #d4e4f055; }
+
+/* Match service cards to the soft blue workspace sidebar. */
+.page-stage .listing-card {
+  background: #f7faff;
+  border-color: #dce6f0;
+}
+
+/* Expand search filters only when needed. */
+.discovery-filter__heading { align-items: center; cursor: pointer; list-style: none; }
+.discovery-filter__heading::-webkit-details-marker { display: none; }
+.discovery-filters:not([open]) .discovery-filter__heading { padding-bottom: 0; border-bottom: 0; }
+.discovery-filter__chevron { width: 16px; height: 16px; transition: transform .2s; }
+.discovery-filters[open] .discovery-filter__chevron { transform: rotate(180deg); }
+.discovery-filter__heading:focus-visible { outline: 2px solid #467bb0; outline-offset: 5px; border-radius: 3px; }
+.discovery-filter__clear { display: block; margin: 15px 0 0 auto; color: #355f8c; font-size: 12px; text-decoration: underline; }
+
+/* Readable sign-in and account recovery screens. */
+html:not([data-theme='dark']) .app-theme .auth-card h2 { color: #20364d; }
+html:not([data-theme='dark']) .app-theme .auth-form input:not([type='checkbox']) { background: #fff; color: #20364d; border-color: #9bb1c6; }
+html:not([data-theme='dark']) .app-theme .auth-form input::placeholder { color: #61788f; }
+html:not([data-theme='dark']) .auth-submit { background: #355f8c; color: #fff; }
+html:not([data-theme='dark']) .auth-submit:hover:not(:disabled) { background: #284d74; }

@@ -4,6 +4,8 @@ import { AuthProvider, useAuth } from './contexts/AppContext';
 import { PresenceProvider } from './contexts/PresenceContext';
 import Home from './pages/Home';
 import SiteNavbar from './components/SiteNavbar';
+import WorkspaceTopbar from './components/WorkspaceTopbar';
+import ThemeToggle from './components/ThemeToggle';
 import SupportAssistant from './components/SupportAssistant';
 import FormFeedback from './components/FormFeedback';
 import SignIn from './pages/SignIn';
@@ -63,7 +65,7 @@ function AppRoutes() {
   const { currentUser } = useAuth();
   const page = pathname === '/' ? 'home' : pathname === '/provider-dashboard/hours' ? 'hours' : pathname === '/settings' ? 'settings' : pathname.split('/').filter(Boolean)[0] || 'home';
   const noSidebar = ['/', '/signin', '/forgot-password', '/reset-password', '/verify-email', '/onboarding'].includes(pathname);
-  return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'}>{!noSidebar && <SiteNavbar />}<div className={`page-stage min-w-0 ${noSidebar ? '' : 'md:pl-64'}`} data-page={page}><Routes>
+  return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'}>{!noSidebar && <SiteNavbar />}{noSidebar && pathname !== '/' && <ThemeToggle floating />}<div className={`page-stage min-w-0 ${noSidebar ? '' : 'md:pl-64'}`} data-page={page}>{!noSidebar && currentUser?.profile?.role !== 'admin' && !['/dashboard', '/provider-dashboard', '/admin', '/admin/reliability', '/verification-review'].includes(pathname) && <WorkspaceTopbar />}<Routes>
             <Route path="/" element={<Home />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
