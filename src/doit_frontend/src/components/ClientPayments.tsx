@@ -24,7 +24,7 @@ export default function ClientPayments({ bookings, quotes, loading, error, quote
   const costTotals = completedQuotes.reduce((sum, item) => { const version = item.quote!.versions[0]; return { labour: sum.labour + version.labourCents, materials: sum.materials + version.materialsCents, travel: sum.travel + version.travelCents }; }, { labour: 0, materials: 0, travel: 0 });
   const categories = [{ label: 'Labour', amount: costTotals.labour, icon: Wrench }, { label: 'Materials', amount: costTotals.materials, icon: Package }, { label: 'Travel', amount: costTotals.travel, icon: Car }];
   return <section className="payments-view mt-6" aria-label="Payments overview">
-    <header className="payments-view__header"><div><p>YOUR PAYMENTS / OVERVIEW</p><h2>Your money, at a glance.</h2><span>Confirmed deposits and completed quote values.</span></div><span className="payments-view__icon"><WalletCards aria-hidden="true" /></span></header>
+    <header className="payments-view__header"><div><p>YOUR PAYMENTS / OVERVIEW</p><h2>Payment overview</h2><span>Confirmed deposits and completed quote values.</span></div><span className="payments-view__icon"><WalletCards aria-hidden="true" /></span></header>
     {loading && <p className="dashboard-empty" role="status">Loading payments…</p>}
     {error && <p role="alert" className="dashboard-empty text-red-300">Could not load payments.</p>}
     {!loading && !error && <>

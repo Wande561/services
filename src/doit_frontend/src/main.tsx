@@ -7,14 +7,13 @@ import './styles/support-assistant.css'
 import './styles/workspace.css'
 import './styles/warm-theme.css'
 import App from './App'
-import { ThemeProvider } from './contexts/ThemeContext'
 
 createRoot(document.getElementById('root')!).render(
-  <ThemeProvider><App /></ThemeProvider>,
+  <App />,
 )
 
 import './styles/provider-home.css';
 import './styles/typography.css';
 import './styles/warm-fixes.css';
 import './styles/blue-theme.css';
-import './styles/dark-theme.css';
+import './styles/clean-terracotta.css';

@@ -128,7 +128,7 @@ export default function AttentionPanel({ role, bookings, quotes, loading, compac
 
   return <section className="dashboard-panel attention-panel mt-6 rounded-2xl border border-home-line p-6" aria-labelledby="attention-heading">
     <div className="attention-panel__head">
-      <div><p className="dashboard-kicker">NEXT STEPS</p><h2 id="attention-heading">Needs your attention</h2><p>Everything that is waiting on you, in one place.</p></div>
+      <div><p className="dashboard-kicker">NEXT STEPS</p><h2 id="attention-heading">Needs your attention</h2><p>Requests and bookings that need a response.</p></div>
       {visible.length > 0 && <span className="attention-count" aria-label={`${visible.length} items need attention`}>{visible.length}</span>}
     </div>
     {loading && <p className="dashboard-empty">Checking your workspace…</p>}

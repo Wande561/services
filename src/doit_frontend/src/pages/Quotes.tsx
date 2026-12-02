@@ -127,7 +127,7 @@ export default function Quotes() {
   const viewed = query.data?.filter(request => !selected || request.id === selected) ?? [];
   useViewedUpdates(currentUser?.id ?? '', 'quotes', viewed.map(request => request.id), viewed.flatMap(request => request.booking ? [request.booking.id] : []), query.dataUpdatedAt);
   const refresh = () => client.invalidateQueries({ queryKey: quoteKey });
-  return <main className="quotes-page min-h-screen px-5 py-12"><div className="quotes-shell mx-auto max-w-4xl"><div className="workspace-heading quotes-heading"><p>YOUR WORKSPACE / QUOTATIONS</p><h1>{role === 'provider' ? 'Quote requests' : 'My quotes'}</h1><span>{role === 'provider' ? 'Review requests and prepare thoughtful quotations.' : 'Follow your requests and review quotations from providers.'}</span></div>
+  return <main className="quotes-page min-h-screen px-5 py-12"><div className="quotes-shell mx-auto max-w-4xl"><div className="workspace-heading quotes-heading"><p>YOUR WORKSPACE / QUOTATIONS</p><h1>{role === 'provider' ? 'Quote requests' : 'My quotes'}</h1><span>{role === 'provider' ? 'Respond to quote requests.' : 'Follow your requests and review quotations from providers.'}</span></div>
     {location.state?.sent && <div role="status" className="quote-sent"><span><CheckCircle2 aria-hidden="true" /></span><div><strong>Request sent!</strong><p>Your quote request was sent to the provider.</p></div></div>}
     {selected && <Link to="/quotes" className="mt-3 inline-block text-sm text-emerald-300 underline">← All quotes</Link>}
     {query.isPending && <p className="mt-5">Loading quotes…</p>}{query.isError && <p role="alert" className="mt-5 text-red-300">{query.error.message}</p>}

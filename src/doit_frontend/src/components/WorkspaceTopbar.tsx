@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Bell, ChevronDown } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
-import ThemeToggle from './ThemeToggle';
 import { accountHome } from '../utils/accountRoutes';
 
 function pageLabel(path: string) {
@@ -40,5 +39,5 @@ export default function WorkspaceTopbar() {
     finally { setBusy(false); }
   }
 
-  return <div className="workspace-topbar-wrap"><div className="workspace-topbar provider-home__top"><span>{role === 'provider' && <><Link to={accountHome(role)}>Workspace</Link><span aria-hidden="true">/</span></>}<strong>{pageLabel(pathname)}</strong></span><div><details className="provider-home__mode"><summary>{role === 'provider' ? 'Provider mode' : 'Client mode'} <ChevronDown size={14} aria-hidden="true" /></summary><div className="provider-home__account-menu"><strong>{currentUser.name || profile.businessName || 'My account'}</strong><small>{currentUser.email}</small><button type="button" onClick={() => void changeMode()} disabled={busy}>{busy ? 'Switching…' : nextRole === 'provider' && !canBeProvider ? 'Become a provider' : `Switch to ${nextRole}`}</button><button type="button" onClick={() => void logout()}>Sign out</button></div></details><ThemeToggle /><Link to="/notifications" className="provider-home__icon-link" aria-label="Notifications"><Bell size={19} aria-hidden="true" /></Link></div></div>{error && <p role="alert" className="workspace-topbar__error">{error}</p>}</div>;
+  return <div className="workspace-topbar-wrap"><div className="workspace-topbar provider-home__top"><span>{role === 'provider' && <><Link to={accountHome(role)}>Workspace</Link><span aria-hidden="true">/</span></>}<strong>{pageLabel(pathname)}</strong></span><div><details className="provider-home__mode"><summary>{role === 'provider' ? 'Provider mode' : 'Client mode'} <ChevronDown size={14} aria-hidden="true" /></summary><div className="provider-home__account-menu"><strong>{currentUser.name || profile.businessName || 'My account'}</strong><small>{currentUser.email}</small><button type="button" onClick={() => void changeMode()} disabled={busy}>{busy ? 'Switching…' : nextRole === 'provider' && !canBeProvider ? 'Become a provider' : `Switch to ${nextRole}`}</button><button type="button" onClick={() => void logout()}>Sign out</button></div></details><Link to="/notifications" className="provider-home__icon-link" aria-label="Notifications"><Bell size={19} aria-hidden="true" /></Link></div></div>{error && <p role="alert" className="workspace-topbar__error">{error}</p>}</div>;
 }

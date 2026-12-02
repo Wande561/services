@@ -60,7 +60,7 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
       const input = role === 'client' ? { ...contact, role } as const : { ...contact, role, businessName, serviceCategories, otherService } as const;
       if (account.profile) await switchRole(input);
       else await completeOnboarding(input);
-      navigate(role === 'provider' ? '/provider-dashboard' : '/dashboard', { replace: true });
+      navigate(accountDestination(role, new URLSearchParams(window.location.search)), { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not save your profile');
     } finally {
@@ -77,9 +77,9 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
   return (
     <main className="onboarding-page min-h-screen text-white">
       <header className="onboarding-header"><a href="/" className="onboarding-brand"><BrandMark size="large" /><span>Service<em>Connect</em></span></a><button type="button" disabled={busy} onClick={logout}>Sign out <ArrowRight size={15} aria-hidden="true" /></button></header>
-      <div className="onboarding-layout"><aside className="onboarding-story"><span className="onboarding-story__icon"><Sparkles size={19} aria-hidden="true" /></span><p>A LITTLE ABOUT YOU</p><h1>Good things start with <em>connection.</em></h1><span>Set up your space and find the people who make things happen.</span><div className="onboarding-story__foot">GOOD PEOPLE. GOOD WORK.</div></aside>
+      <div className="onboarding-layout"><aside className="onboarding-story"><span className="onboarding-story__icon"><Sparkles size={19} aria-hidden="true" /></span><p>YOUR PROFILE</p><h1>Set up your <em>profile.</em></h1><span>Add your details to use ServiceConnect.</span><div className="onboarding-story__foot">SERVICECONNECT</div></aside>
       <div className="onboarding-shell">
-        <div className="onboarding-intro"><p>YOUR ACCOUNT / GETTING STARTED</p><h2>Let’s get to know you.</h2><span>A few details and you’re ready to get started.</span></div>
+        <div className="onboarding-intro"><p>YOUR ACCOUNT / GETTING STARTED</p><h2>Set up your profile.</h2><span>Enter your details below.</span></div>
         <form onSubmit={submit} className="onboarding-form">
           <fieldset disabled={busy} className="space-y-5">
             <fieldset>

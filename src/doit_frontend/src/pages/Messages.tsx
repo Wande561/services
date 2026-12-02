@@ -142,7 +142,7 @@ export default function Messages() {
             </ul>
           </section>
           {bookingId ? <ConversationPanel key={bookingId} accountId={accountId} bookingId={bookingId} /> : (
-            <div className="messages-empty"><span className="messages-empty__icon"><MessageCircle aria-hidden="true" /></span><p className="messages-empty__eyebrow">YOUR CONVERSATIONS</p><h2>Let's chat.</h2><p>Choose a conversation to read or send a message.</p></div>
+            <div className="messages-empty"><span className="messages-empty__icon"><MessageCircle aria-hidden="true" /></span><p className="messages-empty__eyebrow">YOUR CONVERSATIONS</p><h2>Your messages</h2><p>Choose a conversation to read or send a message.</p></div>
           )}
         </div>
       </div>

@@ -1,7 +1,7 @@
 import BrandMark from './BrandMark';
 import { useEffect, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, CircleHelp, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Settings, ShieldCheck, Store, LifeBuoy, X } from 'lucide-react';
+import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Settings, ShieldCheck, Store, LifeBuoy, X } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import type { OnboardingInput } from '../types';
@@ -73,7 +73,6 @@ export default function SiteNavbar() {
       { to: '/settings', label: 'Settings', icon: Settings },
       ...(currentUser?.isVerificationAdmin ? [{ to: '/admin', label: 'Admin centre', icon: ShieldCheck }] : []),
     ] : []),
-    { to: '/about', label: 'About', icon: CircleHelp },
   ];
   const providerNavigation = (role === 'provider' || role === 'client') && !adminMode;
   const providerGroups = [

@@ -5,7 +5,6 @@ import { PresenceProvider } from './contexts/PresenceContext';
 import Home from './pages/Home';
 import SiteNavbar from './components/SiteNavbar';
 import WorkspaceTopbar from './components/WorkspaceTopbar';
-import ThemeToggle from './components/ThemeToggle';
 import SupportAssistant from './components/SupportAssistant';
 import FormFeedback from './components/FormFeedback';
 import SignIn from './pages/SignIn';
@@ -20,7 +19,6 @@ import Quotes from './pages/Quotes';
 import Bookings from './pages/Bookings';
 import WorkingHours from './pages/WorkingHours';
 import ProviderProfile from './pages/ProviderProfile';
-import About from './pages/About';
 import Notifications from './pages/Notifications';
 import Messages from './pages/Messages';
 import Settings from './pages/Settings';
@@ -64,15 +62,16 @@ function AppRoutes() {
   const { pathname } = useLocation();
   const { currentUser } = useAuth();
   const page = pathname === '/' ? 'home' : pathname === '/provider-dashboard/hours' ? 'hours' : pathname === '/settings' ? 'settings' : pathname.split('/').filter(Boolean)[0] || 'home';
-  const noSidebar = ['/', '/signin', '/forgot-password', '/reset-password', '/verify-email', '/onboarding'].includes(pathname);
-  return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'}>{!noSidebar && <SiteNavbar />}{noSidebar && pathname !== '/' && <ThemeToggle floating />}<div className={`page-stage min-w-0 ${noSidebar ? '' : 'md:pl-64'}`} data-page={page}>{!noSidebar && currentUser?.profile?.role !== 'admin' && !['/dashboard', '/provider-dashboard', '/admin', '/admin/reliability', '/verification-review'].includes(pathname) && <WorkspaceTopbar />}<Routes>
+  const noSidebar = ['/', '/signin', '/forgot-password', '/reset-password', '/verify-email', '/onboarding'].includes(pathname) || (pathname === '/complaints' && !currentUser?.profile);
+  return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'}>{!noSidebar && <SiteNavbar />}<div className={`page-stage min-w-0 ${noSidebar ? '' : 'md:pl-64'}`} data-page={page}>{!noSidebar && currentUser?.profile?.role !== 'admin' && !['/dashboard', '/provider-dashboard', '/admin', '/admin/reliability', '/verification-review'].includes(pathname) && <WorkspaceTopbar />}<Routes>
             <Route path="/" element={<Home />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/verify-email" element={<VerifyEmail />} />
             <Route path="/onboarding" element={<Onboarding />} />
-            <Route path="/about" element={<About />} />
+            <Route path="/complaints" element={<Complaints />} />
+            <Route path="/about" element={<Navigate to="/" replace />} />
             <Route path="/provider-login" element={<Navigate to="/signin?role=provider" replace />} />
             <Route path="/client-login" element={<Navigate to="/signin?role=client" replace />} />
             <Route element={<RequireProfile />}>
@@ -89,7 +88,6 @@ function AppRoutes() {
               <Route path="/workspaces/:workspaceId" element={<WorkspaceProfile />} />
               <Route path="/messages" element={<Messages />} />
               <Route path="/settings" element={<Settings />} />
-              <Route path="/complaints" element={<Complaints />} />
               <Route path="/reliability" element={<Reliability />} />
               <Route path="/admin/reliability" element={<ReliabilityReview />} />
               <Route path="/admin" element={<AdminDashboard />} />

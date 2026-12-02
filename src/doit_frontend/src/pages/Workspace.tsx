@@ -72,7 +72,7 @@ function ActivationForm({ defaultName, defaultLocation, attachDefault, onCreated
     onError: (err: Error) => setError(err.message),
   });
   return <form className={`workspace-activation ${compact ? 'workspace-activation--compact' : ''}`} onSubmit={(event: FormEvent) => { event.preventDefault(); mutation.mutate(); }}>
-    {!compact && <div className="workspace-activation__intro"><span className="workspace-activation__icon"><Building2 aria-hidden="true" /></span><div><p className="workspace-kicker">OPTIONAL BUSINESS WORKSPACE</p><h2>Run your business, not just your bookings.</h2><p>Add a team, assign work and keep the whole operation in one place. You can keep using ServiceConnect as a solo provider at any time.</p></div></div>}
+    {!compact && <div className="workspace-activation__intro"><span className="workspace-activation__icon"><Building2 aria-hidden="true" /></span><div><p className="workspace-kicker">OPTIONAL BUSINESS WORKSPACE</p><h2>Manage your team</h2><p>Add team members and assign work, or continue using ServiceConnect as a solo provider.</p></div></div>}
     <div className="workspace-form-grid">
       <label>Workspace name<input required maxLength={120} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Wande Cleaning Services" /></label>
       <label>Location<input maxLength={150} value={location} onChange={event => setLocation(event.target.value)} placeholder="City or town" /></label>
@@ -197,7 +197,7 @@ function BookingsPanel({ summary, canAssign, canAddNotes }: { summary: Workspace
   });
   const active = summary.team.filter(member => member.status === 'Active');
   return <section className="workspace-card">
-    <div className="workspace-card__head"><div><p className="workspace-kicker">OPERATIONS</p><h2>Bookings</h2><p>Assign the right people and keep the whole team in sync.</p></div><div className="workspace-filter-row"><select value={status} onChange={event => setStatus(event.target.value)} aria-label="Filter bookings by status"><option value="">All statuses</option><option value="Pending">Pending</option><option value="Confirmed">Confirmed</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option></select><select value={memberId} onChange={event => setMemberId(event.target.value)} aria-label="Filter bookings by team member"><option value="">Everyone</option>{active.map(member => <option key={member.id} value={member.id}>{member.name || member.email}</option>)}</select></div></div>
+    <div className="workspace-card__head"><div><p className="workspace-kicker">OPERATIONS</p><h2>Bookings</h2><p>Assign team members to bookings.</p></div><div className="workspace-filter-row"><select value={status} onChange={event => setStatus(event.target.value)} aria-label="Filter bookings by status"><option value="">All statuses</option><option value="Pending">Pending</option><option value="Confirmed">Confirmed</option><option value="Completed">Completed</option><option value="Cancelled">Cancelled</option></select><select value={memberId} onChange={event => setMemberId(event.target.value)} aria-label="Filter bookings by team member"><option value="">Everyone</option>{active.map(member => <option key={member.id} value={member.id}>{member.name || member.email}</option>)}</select></div></div>
     {error && <p className="workspace-error" role="alert">{error}</p>}
     {query.isPending && <p className="workspace-empty">Loading bookings…</p>}
     {query.isError && <p className="workspace-error" role="alert">{query.error.message}</p>}
@@ -265,7 +265,7 @@ export default function Workspace() {
 
   return <main className="workspace-page"><div className="workspace-shell">
     <header className="workspace-head">
-      <div><p className="workspace-kicker">BUSINESS WORKSPACE</p><h1>{current?.name || 'Workspace'}</h1><p>{current?.description || 'Your team, bookings and business in one place.'}</p></div>
+      <div><p className="workspace-kicker">BUSINESS WORKSPACE</p><h1>{current?.name || 'Workspace'}</h1><p>{current?.description || 'Manage your team and bookings.'}</p></div>
       <div className="workspace-head__actions">
         {workspaces.data.length > 1 && <select aria-label="Choose workspace" value={selectedId} onChange={event => choose(event.target.value)}>{workspaces.data.map(workspace => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}</select>}
         {isProvider && <button type="button" className="workspace-secondary" onClick={() => setCreating(value => !value)}><Plus size={15} /> New workspace</button>}

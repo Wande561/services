@@ -83,7 +83,7 @@ export default function Settings() {
   ];
   return <main className="account-page"><div className="account-shell">
     <Link to={accountHome(profile.role)} className="account-back"><ArrowLeft aria-hidden="true" /> Back to dashboard</Link>
-    <header className="account-heading"><div><p className="account-kicker">YOUR ACCOUNT / SETTINGS</p><h1>Make it yours.</h1><p>Everything about your account, in one place.</p></div><div className="account-heading__mark"><UserRound aria-hidden="true" /></div></header>
+    <header className="account-heading"><div><p className="account-kicker">YOUR ACCOUNT / SETTINGS</p><h1>Account settings</h1><p>Manage your account details and preferences.</p></div><div className="account-heading__mark"><UserRound aria-hidden="true" /></div></header>
     <div className="account-layout"><aside className="account-sidebar">
       <div className="account-person"><div className="account-avatar">{(currentUser?.name || 'A').trim().slice(0, 1).toUpperCase()}</div><div className="account-person__name"><strong>{(profile.role === 'provider' ? profile.businessName : null) || currentUser?.name || 'My account'}</strong><span>{profile.role === 'provider' ? 'Service provider' : profile.role === 'client' ? 'Client account' : 'Administrator'}</span></div></div>
       {profile.role !== 'admin' && <div className={`account-status ${verified ? 'is-verified' : ''}`}><BadgeCheck aria-hidden="true" /><span>{verified ? currentTier === 'BusinessVerified' ? 'Business verified' : 'Identity verified' : verification.data?.submission?.status === 'Pending' ? 'Verification in review' : 'Basic account'}</span></div>}
