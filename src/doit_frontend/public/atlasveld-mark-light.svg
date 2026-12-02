@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="AtlasVeld">
+  <circle cx="60" cy="60" r="56.5" fill="#fff" stroke="#c7dcda" stroke-width="1.2"/>
+  <path d="M60 24 40 84M60 24 80 84" fill="none" stroke="#0f2a3a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M49 65h22" fill="none" stroke="#0f2a3a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 39 68 61H52Z" fill="#0f9494" opacity=".92"/>
+  <path d="M20 76c9 12 23 18 40 18-12-8-19-18-24-30-6 4-11 8-16 12Z" fill="#0f9494" stroke="#0f2a3a" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M100 76c-9 12-23 18-40 18 12-8 19-18 24-30 6 4 11 8 16 12Z" fill="#0f9494" stroke="#0f2a3a" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>
