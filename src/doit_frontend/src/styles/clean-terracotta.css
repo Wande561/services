@@ -295,6 +295,6 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 .landing-page .landing-connections__service--teal { --icon-color: #00c2b2; --icon-glow: #00c2b280; }
 .landing-page .landing-connections__service--pink { --icon-color: #ff2e88; --icon-glow: #ff2e8880; }
 .landing-page .landing-connections__service--yellow { --icon-color: #f5c400; --icon-glow: #f5c40080; }
-.landing-page .landing-connections__panel-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .28em; margin: 0 0 32px; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.15; }
-.landing-page .landing-connections__panel-brand { font-family: 'Michroma', sans-serif; font-weight: 400; letter-spacing: .015em; }
-.landing-page .landing-connections__panel-word { font-family: 'Manrope', 'Source Sans 3', system-ui, sans-serif; font-weight: 750; letter-spacing: -.015em; }
+.landing-page .landing-connections__panel-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: .32em; margin: 0 0 26px; font-size: clamp(17px, 1.7vw, 23px); line-height: 1.05; }
+.landing-page .landing-connections__panel-brand { font-family: 'Michroma', sans-serif; font-size: .94em; font-weight: 400; letter-spacing: .035em; }
+.landing-page .landing-connections__panel-word { font-family: 'Manrope', 'Source Sans 3', system-ui, sans-serif; font-size: .92em; font-weight: 700; letter-spacing: -.01em; }
