@@ -540,15 +540,26 @@ html:has(.landing-page), body:has(.landing-page), .page-stage:has(.landing-page)
 .page-stage .auth-story > p:not(.discovery-kicker) { margin-top: 16px; color: #fff !important; font-size: 15px; line-height: 1.6; }
 .page-stage .auth-card { display: flex; flex-direction: column; align-self: stretch; padding: clamp(35px, 4vw, 48px); background: #fff !important; }
 .app-theme .page-stage .auth-card h2 { margin: 14px 0 0; font-size: 27px; line-height: 1.2; }
+.app-theme .page-stage .auth-card h2.auth-card__heading--centered { text-align: center; font-family: Arial, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0; }
 .page-stage .auth-card__switch { margin-top: 10px; font-size: 15px; }
 .page-stage .auth-card__switch button { padding: 0; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
 .page-stage .auth-methods { display: grid; gap: 25px; margin-top: 58px; }
+.page-stage .auth-methods[hidden] { display: none; }
+.page-stage .auth-email-back { align-self: flex-start; padding: 0; margin-bottom: 22px; font-size: 15px; font-weight: 600; }
+.page-stage .auth-email-description { margin: 10px 0 0; color: #737b83; font-size: 15px; line-height: 1.5; }
 .page-stage .auth-card:has(.auth-email-choice) .auth-methods { margin-top: auto; margin-bottom: auto; }
 .page-stage .auth-methods .auth-google { position: relative; justify-content: center; min-height: 45px; border: 1px solid #d8dce0; border-radius: 7px; background: #fff; color: #171717 !important; font-size: 15px; font-weight: 600; }
 .page-stage .auth-google__mark { position: absolute; left: 16px; width: 20px; height: 20px; }
 .page-stage .auth-email-choice { justify-self: center; padding: 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 .page-stage .auth-verification-note { margin: 0; color: #737b83; font-size: 13px; line-height: 1.5; }
 .page-stage .auth-card .auth-form { margin-top: 28px; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) { font-family: Arial, sans-serif; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) h2 { font-size: 24px; font-weight: 600; letter-spacing: 0; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) .auth-form label { font-size: 16px; font-weight: 500; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) .auth-form input { font-size: 16px; border-color: #d8d8d8; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) .auth-submit { justify-content: center; background: #ededed; border: 0; box-shadow: none; color: #252525; font-size: 16px; font-weight: 600; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) .auth-submit:hover:not(:disabled) { background: #dedede; box-shadow: none; }
+.app-theme .page-stage .auth-card:has(.auth-email-back) .auth-submit svg { display: none; }
 @media (max-width: 700px) { .app-theme .page-stage .auth-layout { grid-template-columns: 1fr; } .app-theme .page-stage .auth-story { min-height: 230px; padding: 28px; background-position: center 40% !important; } .page-stage .auth-card { padding: 28px; } }
 .page-stage .landing-page .landing-footer nav { background: transparent !important; }
 .page-stage .landing-page .landing-footer :is(span, p, small, a, svg) { color: #fff !important; }
