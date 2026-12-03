@@ -3,7 +3,7 @@ import { ServiceCategoryEnum } from '../types';
 export function ServiceCategoryIcon({ category }: { category: ServiceCategoryEnum }) {
   const drawings = {
     [ServiceCategoryEnum.Plumbing]: <><path d="M8 40h30M12 40v-7h22v7M15 33v-9c0-5 4-8 9-8h5v-4h5v10h-5v-3h-5c-3 0-5 2-5 5v9M27 12h10M32 7v5M28 7h8M35 25c0 2-2 3-2 5a2 2 0 0 0 4 0c0-2-2-3-2-5Z"/><path d="M12 37h22M9 43h28"/></>,
-    [ServiceCategoryEnum.HairStyling]: <><path d="M11 9c0 9 3 15 7 19M16 8c0 8 2 13 5 17M21 8c0 6 1 10 3 13M10 40l19-19M17 40l19-19M28 21l8-9M29 16l7 5"/><circle cx="12" cy="39" r="4"/><circle cx="20" cy="39" r="4"/><circle cx="28" cy="21" r="1"/></>,
+    [ServiceCategoryEnum.HairStyling]: <><path d="M9 9h9v29H9zM12 12v8M15 12v8M12 23v12M15 23v12M23 12l15 18M38 12 23 30M29 21l-5 6M32 21l5 6"/><circle cx="23" cy="33" r="4"/><circle cx="38" cy="33" r="4"/><circle cx="30.5" cy="21" r="1"/></>,
     [ServiceCategoryEnum.HouseCleaning]: <><path d="M11 40h25M14 38l5-15h13l4 15M21 23v-5h9v5M22 18l2-6h5l2 6M22 12v-2h8v2M17 30h16M19 34h12"/><path d="M9 9v6M6 12h6M36 10v6M33 13h6M38 20v4M36 22h4"/><circle cx="25" cy="27" r="1"/></>,
     [ServiceCategoryEnum.Electrical]: <><path d="M14 8h20v15a10 10 0 0 1-8 10v7h5M19 8v8M29 8v8M14 16h20M18 23a6 6 0 0 0 12 0M10 40h25M22 40v3h12"/><path d="m26 18-4 6h4l-2 5 6-7h-4l2-4"/></>,
     [ServiceCategoryEnum.Gardening]: <><path d="M12 27h24l-3 14H15l-3-14ZM10 24h28v3H10zM24 24V10M24 19c-6 0-9-3-9-8 5 0 9 2 9 8ZM24 16c0-5 3-8 9-8 0 5-3 8-9 8ZM18 35h12M17 38h14"/></>,
