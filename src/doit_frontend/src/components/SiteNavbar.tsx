@@ -1,7 +1,7 @@
 import BrandMark from './BrandMark';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Settings, ShieldCheck, Store, LifeBuoy, X } from 'lucide-react';
+import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, ChevronRight, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Mail, Heart, Search, Settings, ShieldCheck, Store, LifeBuoy, X, Wrench, Scissors, Sparkles, Zap, Sprout, PawPrint, BookOpen, Hammer, Dumbbell, Grid2X2 } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import type { OnboardingInput } from '../types';
@@ -10,8 +10,32 @@ import { inboxUnread } from '../utils/inbox';
 import { reliabilityUnread } from '../utils/reliability';
 import { quoteAlerts } from '../utils/quotes';
 import { tierLabel } from '../utils/verification';
+import { ServiceCategoryEnum } from '../types';
+import { categoryLabel } from '../utils/serviceUtils';
+import { ServiceCategoryIcon } from './ServiceCategoryIcon';
+import NotificationMenu from './NotificationMenu';
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
+function CategorySectionIcon({ featured }: { featured?: boolean }) {
+  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{featured ? <><path d="M16 3.5 19 9.6l6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1L16 3.5Z"/><path d="M11 22.5v5l5-2.6 5 2.6v-5M13 13.2l2 2 4-4"/></> : <><path d="M5 8.5h22v18H5zM4 5h24v3.5H4zM10 12h12v10H10zM13 15h6M13 18h4"/><path d="M8 26.5V29M24 26.5V29M8 3.5h16M24 13v5"/><circle cx="24" cy="21" r=".7" fill="currentColor" stroke="none"/></>}</svg>;
+}
+function ClientSearch() {
+  return <form className="client-navbar__search" action="/services" method="get"><input type="search" name="search" maxLength={120} aria-label="Search services" placeholder="What service are you looking for?" required /><button type="submit" aria-label="Search"><Search size={19} aria-hidden="true" /></button></form>;
+}
+function CategoriesMenu() {
+  const [view, setView] = useState<'featured' | 'all'>('featured');
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (menuRef.current?.open && event.target instanceof Node && !menuRef.current.contains(event.target)) menuRef.current.open = false;
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, []);
+  const categories = view === 'featured' ? [ServiceCategoryEnum.Plumbing, ServiceCategoryEnum.HairStyling, ServiceCategoryEnum.HouseCleaning, ServiceCategoryEnum.Electrical, ServiceCategoryEnum.Gardening, ServiceCategoryEnum.PetGrooming] : Object.values(ServiceCategoryEnum);
+  const icons: Record<ServiceCategoryEnum, typeof Wrench> = { Plumbing: Wrench, HairStyling: Scissors, HouseCleaning: Sparkles, Electrical: Zap, Gardening: Sprout, PetGrooming: PawPrint, Tutoring: BookOpen, Construction: Hammer, PersonalTraining: Dumbbell, Other: Grid2X2 };
+  return <details ref={menuRef} className="client-category-menu"><summary><Menu size={17} strokeWidth={1.8} aria-hidden="true" /> Categories</summary><div className="client-category-menu__panel"><div className="client-category-menu__sections"><button type="button" className={view === 'featured' ? 'is-active' : ''} onClick={() => setView('featured')}><CategorySectionIcon featured /> Featured</button><button type="button" className={view === 'all' ? 'is-active' : ''} onClick={() => setView('all')}><CategorySectionIcon /> By service</button></div><div className="client-category-menu__list">{categories.map(category => { const Icon = icons[category]; const illustrated = [ServiceCategoryEnum.Plumbing, ServiceCategoryEnum.HairStyling, ServiceCategoryEnum.HouseCleaning, ServiceCategoryEnum.Electrical, ServiceCategoryEnum.Gardening, ServiceCategoryEnum.PetGrooming, ServiceCategoryEnum.PersonalTraining].includes(category); return <Link key={category} to={`/services?${new URLSearchParams({ category })}`} onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open'); event.currentTarget.closest('.client-navbar__menu')?.removeAttribute('open'); }}><span className="client-category-menu__icon">{illustrated ? <ServiceCategoryIcon category={category} /> : <Icon size={22} strokeWidth={1.8} aria-hidden="true" />}</span><span>{categoryLabel(category)}</span><ChevronRight size={16} aria-hidden="true" /></Link>; })}</div></div></details>;
+}
 function BrandName() {
   return <span className="whitespace-nowrap font-editorial text-[1.65rem] leading-none tracking-tight text-home-text">Service<span className="italic text-emerald-300">Connect</span></span>;
 }
@@ -19,6 +43,7 @@ export default function SiteNavbar() {
   const { currentUser, isLoading, logout, switchRole, error } = useAuth();
   const [open, setOpen] = useState(false);
   const [roleError, setRoleError] = useState('');
+  const accountMenuRef = useRef<HTMLDetailsElement>(null);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const profileRole = currentUser?.profile?.role;
@@ -28,6 +53,13 @@ export default function SiteNavbar() {
   const { data: quoteNotices } = useQuery(quoteAlerts(role ? currentUser!.id : ''));
   const { data: reliability } = useQuery(reliabilityUnread(role ? currentUser!.id : ''));
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (accountMenuRef.current?.open && event.target instanceof Node && !accountMenuRef.current.contains(event.target)) accountMenuRef.current.open = false;
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, []);
   useEffect(() => { if (!open) return; const key = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); }; document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key); }, [open]);
   useEffect(() => {
     if (!open) return;
@@ -75,6 +107,17 @@ export default function SiteNavbar() {
     ] : []),
   ];
   const providerNavigation = (role === 'provider' || role === 'client') && !adminMode;
+  if (role === 'client' && !adminMode) {
+    const primary = links.filter(link => ['/services', '/quotes'].includes(link.to)).map(link => link.to === '/quotes' ? { ...link, label: 'Activity' } : link.to === '/services' ? { ...link, label: 'Categories' } : link);
+    return <header className="client-navbar">
+      <div className="client-navbar__inner">
+        <Link to="/dashboard" className="client-navbar__brand">ATLASVELD</Link>
+        <nav className="client-navbar__links" aria-label="Main navigation"><CategoriesMenu /><ClientSearch /></nav>
+        <div className="client-navbar__actions"><NotificationMenu /><Link className="client-navbar__icon" to="/messages" aria-label="Messages"><Mail aria-hidden="true" />{!!unread?.messages && <span className="client-navbar__dot" />}</Link><Link className="client-navbar__icon" to="/favourites" aria-label="Favourites"><Heart aria-hidden="true" /></Link><NavLink to="/quotes" className={({ isActive }) => `client-navbar__link client-navbar__activity${isActive || pathname === '/bookings' ? ' is-active' : ''}`}>Activity</NavLink>
+        <details ref={accountMenuRef} className="client-navbar__menu"><summary aria-label="Account and navigation menu"><span className="client-navbar__avatar" aria-hidden="true">{(currentUser?.name || currentUser?.email || 'A').trim().charAt(0).toUpperCase()}</span></summary><div className="client-navbar__dropdown" onClick={event => { if ((event.target as HTMLElement).closest('a') && !(event.target as HTMLElement).closest('.client-category-menu')) event.currentTarget.parentElement?.removeAttribute('open'); }}><div className="client-navbar__mobile-links"><ClientSearch />{primary.map(({ to, label, end, count }) => to === '/services' ? <CategoriesMenu key={to} /> : <NavLink key={to} to={to} end={end}>{label}{!!count && ` (${count > 99 ? '99+' : count})`}</NavLink>)}</div><div className="client-profile-menu__header"><strong>{currentUser?.name || 'My account'}</strong><span title={currentUser?.email}>{currentUser?.email}</span><button className="client-profile-menu__switch" type="button" onClick={() => void selectRole('provider')}>{canBeProvider ? 'Switch to provider' : 'Become a provider'}</button></div><div className="client-profile-menu__group"><NavLink to="/settings">Account settings</NavLink><Link to="/dashboard?view=payments">Payments</Link><NavLink to="/reliability">Reliability and credits</NavLink><NavLink to="/complaints">Help and support</NavLink>{currentUser?.isVerificationAdmin && <NavLink to="/admin">Admin centre</NavLink>}</div><div className="client-profile-menu__group client-profile-menu__signout"><button type="button" onClick={() => void logout()}><LogOut size={17} aria-hidden="true" /> Sign out</button></div>{roleError && <p role="alert">{roleError}</p>}{error && <p role="alert">{error}</p>}</div></details></div>
+      </div>
+    </header>;
+  }
   const providerGroups = [
     { label: 'Workspace', paths: [role === 'provider' ? '/provider-dashboard' : '/dashboard', '/workspace', '/bookings', '/quotes', '/messages', '/services'] },
     { label: role === 'provider' ? 'Business' : 'Your account', paths: role === 'provider' ? ['/provider-dashboard/hours', '/reliability', '/provider-dashboard/listings'] : ['/reliability'] },

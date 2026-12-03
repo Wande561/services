@@ -1,8 +1,9 @@
-import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider, useAuth } from './contexts/AppContext';
 import { PresenceProvider } from './contexts/PresenceContext';
 import Home from './pages/Home';
+import Favourites from './pages/Favourites';
 import SiteNavbar from './components/SiteNavbar';
 import WorkspaceTopbar from './components/WorkspaceTopbar';
 import SupportAssistant from './components/SupportAssistant';
@@ -63,7 +64,8 @@ function AppRoutes() {
   const { currentUser } = useAuth();
   const page = pathname === '/' ? 'home' : pathname === '/provider-dashboard/hours' ? 'hours' : pathname === '/settings' ? 'settings' : pathname.split('/').filter(Boolean)[0] || 'home';
   const noSidebar = ['/', '/signin', '/forgot-password', '/reset-password', '/verify-email', '/onboarding'].includes(pathname) || (pathname === '/complaints' && !currentUser?.profile);
-  return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'}>{!noSidebar && <SiteNavbar />}<div className={`page-stage min-w-0 ${noSidebar ? '' : 'md:pl-64'}`} data-page={page}>{!noSidebar && currentUser?.profile?.role !== 'admin' && !['/dashboard', '/provider-dashboard', '/admin', '/admin/reliability', '/verification-review'].includes(pathname) && <WorkspaceTopbar />}<Routes>
+  const clientNavigation = currentUser?.profile?.role === 'client' && !(currentUser.isVerificationAdmin && (pathname.startsWith('/admin') || pathname.startsWith('/verification-review')));
+  return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'}>{!noSidebar && <SiteNavbar />}<div className={`page-stage min-w-0 ${noSidebar || clientNavigation ? '' : 'md:pl-64'}`} data-page={page}>{!noSidebar && !clientNavigation && currentUser?.profile?.role !== 'admin' && !['/dashboard', '/provider-dashboard', '/admin', '/admin/reliability', '/verification-review'].includes(pathname) && <WorkspaceTopbar />}{clientNavigation && ['/quotes', '/bookings'].includes(pathname) && <nav className="client-activity-nav" aria-label="Quotes and bookings"><div><NavLink to="/quotes" className={({ isActive }) => isActive ? 'is-active' : undefined}>Quotes</NavLink><NavLink to="/bookings" className={({ isActive }) => isActive ? 'is-active' : undefined}>Bookings</NavLink></div></nav>}<Routes>
             <Route path="/" element={<Home />} />
             <Route path="/signin" element={<SignIn />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -80,6 +82,7 @@ function AppRoutes() {
               <Route path="/providers/:providerId" element={<ProviderProfile />} />
               <Route path="/providers/:providerId/work" element={<ProviderProfile />} />
               <Route path="/services/:listingId/reviews" element={<ListingReviews />} />
+              <Route path="/favourites" element={<Favourites />} />
               <Route path="/bookings" element={<Bookings />} />
               <Route path="/quotes" element={<Quotes />} />
               <Route path="/notifications" element={<Notifications />} />

@@ -9,7 +9,7 @@ import { myReliability, reliabilityKey } from '../utils/reliability';
 import { quoteAlerts, quoteKey } from '../utils/quotes';
 import { bookingHistoryPath, formatInboxTime, inboxKey, inboxUnread, messagePath, quoteMessagePath, notifications, readNotifications } from '../utils/inbox';
 
-function notificationLabel(notification: AppNotification) {
+export function notificationLabel(notification: AppNotification) {
   switch (notification.kind) {
     case 'BookingRequested': return { title: 'New booking request', icon: CalendarDays };
     case 'BookingStatusChanged':
