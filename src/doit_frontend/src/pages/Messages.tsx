@@ -3,8 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import PresenceStatus from '../components/PresenceStatus';
-import { MessageCircle } from 'lucide-react';
-import { accountHome } from '../utils/accountRoutes';
+import { Search, SlidersHorizontal, Star, Tag } from 'lucide-react';
 import { bookingHistoryPath, conversations, formatInboxTime, inboxKey, messagePath, messageThread, readMessages, sendMessage } from '../utils/inbox';
 
 function ConversationPanel({ accountId, bookingId }: { accountId: string; bookingId: string }) {
@@ -99,52 +98,95 @@ function ConversationPanel({ accountId, bookingId }: { accountId: string; bookin
   );
 }
 
+function initials(name: string) {
+  return name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase() || 'A';
+}
+
+function listTime(value: string) {
+  const date = new Date(value);
+  const now = new Date();
+  if (date.toDateString() === now.toDateString()) return new Intl.DateTimeFormat('en-ZA', { hour: '2-digit', minute: '2-digit' }).format(date);
+  return new Intl.DateTimeFormat('en-ZA', { month: 'short', day: 'numeric' }).format(date);
+}
+
 export default function Messages() {
   const { currentUser } = useAuth();
   const accountId = currentUser?.id ?? '';
   const [params] = useSearchParams();
   const bookingId = params.get('booking');
   const threads = useQuery(conversations(accountId));
+  const [filter, setFilter] = useState<'all' | 'unread' | 'starred'>('all');
+  const [query, setQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [starred, setStarred] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem('atlasveld-message-stars') || '[]') as string[]); } catch { return new Set(); }
+  });
+  const items = threads.data ?? [];
+  const normalized = query.trim().toLowerCase();
+  const visible = items.filter(thread => {
+    if (filter === 'unread' && thread.unread < 1) return false;
+    if (filter === 'starred' && !starred.has(thread.bookingId)) return false;
+    if (normalized && !`${thread.contactName} ${thread.serviceTitle} ${thread.latest.body}`.toLowerCase().includes(normalized)) return false;
+    return true;
+  });
+  const reset = () => { setFilter('all'); setQuery(''); };
+  const toggleStar = (threadId: string) => {
+    setStarred(previous => {
+      const next = new Set(previous);
+      if (next.has(threadId)) next.delete(threadId); else next.add(threadId);
+      localStorage.setItem('atlasveld-message-stars', JSON.stringify([...next]));
+      return next;
+    });
+  };
 
   return (
-    <main className="polished-page messages-page min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        <header className="workspace-page-header mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <Link to={accountHome(currentUser?.profile?.role)} className="text-sm text-orange-300 hover:underline">← Dashboard</Link>
-            <p className="workspace-eyebrow">YOUR WORKSPACE / CONVERSATIONS</p><h1 className="mt-2 text-3xl font-bold">Messages</h1><p className="mt-2 text-sm text-emerald-300">View your quotation and booking conversations.</p>
+    <main className="messages-page">
+      <div className="messages-shell">
+        <aside className="messages-sidebar">
+          <header className="messages-sidebar__head">
+            <h1>Inbox</h1>
+            <div className="messages-sidebar__tools">
+              <button type="button" aria-label={searchOpen ? 'Close search' : 'Search inbox'} aria-pressed={searchOpen} onClick={() => setSearchOpen(open => !open)}><Search size={18} aria-hidden="true" /></button>
+              <button type="button" aria-label="Reset filters" onClick={reset}><SlidersHorizontal size={18} aria-hidden="true" /></button>
+            </div>
+          </header>
+          {searchOpen && <div className="messages-search"><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search inbox" aria-label="Search inbox" maxLength={120} autoFocus /></div>}
+          <div className="messages-filters">
+            <button type="button" className={filter === 'unread' ? 'is-active' : ''} aria-pressed={filter === 'unread'} onClick={() => setFilter(current => current === 'unread' ? 'all' : 'unread')}>Unread</button>
+            <button type="button" className={filter === 'starred' ? 'is-active' : ''} aria-pressed={filter === 'starred'} onClick={() => setFilter(current => current === 'starred' ? 'all' : 'starred')}><Star size={13} aria-hidden="true" /> Starred</button>
+            <button type="button" className="messages-filters__clear" aria-label="Clear filters" onClick={reset}><Tag size={14} aria-hidden="true" /></button>
           </div>
-          <Link to="/bookings" className="btn-secondary">View bookings</Link>
-        </header>
-        <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)]">
-          <section className="message-list rounded-xl border border-gray-700 bg-gray-800 p-3">
-            <h2 className="px-2 pb-2 text-sm font-semibold text-gray-300">Conversations</h2>
-            {threads.isPending && <p role="status" className="px-2 text-sm text-gray-300">Loading conversations…</p>}
-            {threads.isError && <p role="alert" className="px-2 text-sm text-red-300">
-              {threads.error.message} <button type="button" className="underline" onClick={() => threads.refetch()}>Try again</button>
-            </p>}
-            {threads.data?.length === 0 && <p className="px-2 text-sm text-gray-300">Request a quotation to start a conversation.</p>}
-            <ul className="space-y-1">
-              {threads.data?.map(thread => (
-                <li key={thread.bookingId}>
-                  <Link to={messagePath(thread.bookingId)} aria-current={thread.bookingId === bookingId ? 'page' : undefined}
-                    className={`message-list__item block rounded-lg p-3 hover:bg-gray-700 ${thread.bookingId === bookingId ? 'is-active bg-gray-700' : ''}`}>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="min-w-0 break-words font-medium">{thread.contactName}</span>
-                      {thread.unread > 0 && <span className="shrink-0 text-xs text-orange-200">{thread.unread} unread</span>}
-                    </div>
-                    <p className="truncate text-sm text-gray-300">{thread.serviceTitle}</p>
-                    <PresenceStatus userId={thread.contactId} />
-                    <p className="mt-1 truncate text-xs text-gray-400">{thread.latest.kind === 'message' && thread.latest.mine ? 'You: ' : ''}{thread.latest.body}{thread.closed ? ' · Closed' : ''}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          {bookingId ? <ConversationPanel key={bookingId} accountId={accountId} bookingId={bookingId} /> : (
-            <div className="messages-empty"><span className="messages-empty__icon"><MessageCircle aria-hidden="true" /></span><p className="messages-empty__eyebrow">YOUR CONVERSATIONS</p><h2>Your messages</h2><p>Choose a conversation to read or send a message.</p></div>
-          )}
-        </div>
+          <div className="messages-sidebar__body">
+            {threads.isPending && <p className="messages-sidebar__status" role="status">Loading inbox…</p>}
+            {threads.isError && <p className="messages-sidebar__status" role="alert">{threads.error.message} <button type="button" onClick={() => threads.refetch()}>Try again</button></p>}
+            {threads.isSuccess && items.length === 0 && <p className="messages-sidebar__empty">Your inbox is empty</p>}
+            {threads.isSuccess && items.length > 0 && visible.length === 0 && <p className="messages-sidebar__empty">No messages match these filters.</p>}
+            {visible.length > 0 && <ul className="messages-thread-list">{visible.map(thread => {
+              const active = thread.bookingId === bookingId;
+              const isStarred = starred.has(thread.bookingId);
+              return <li key={thread.bookingId} className={`messages-thread${active ? ' is-active' : ''}`}>
+                <Link to={messagePath(thread.bookingId)} aria-current={active ? 'page' : undefined} className="messages-thread__link">
+                  <span className="messages-thread__avatar" aria-hidden="true">{initials(thread.contactName)}</span>
+                  <span className="messages-thread__name"><strong>{thread.contactName}</strong>{thread.unread > 0 && <i>{thread.unread > 99 ? '99+' : thread.unread}</i>}</span>
+                  <span className="messages-thread__preview">{thread.latest.kind === 'message' && thread.latest.mine ? 'You: ' : ''}{thread.latest.body || thread.serviceTitle}</span>
+                  <span className="messages-thread__time">{listTime(thread.latest.createdAt)}</span>
+                </Link>
+                <button type="button" className={`messages-thread__star${isStarred ? ' is-starred' : ''}`} aria-label={isStarred ? 'Remove star' : 'Star conversation'} aria-pressed={isStarred} onClick={() => toggleStar(thread.bookingId)}><Star size={14} fill={isStarred ? 'currentColor' : 'none'} aria-hidden="true" /></button>
+              </li>;
+            })}</ul>}
+          </div>
+        </aside>
+        <section className="messages-pane">
+          {bookingId ? <ConversationPanel key={bookingId} accountId={accountId} bookingId={bookingId} /> : <div className="messages-empty-state">
+            <div className="messages-empty-state__art" aria-hidden="true"><svg viewBox="0 0 250 160" fill="none">
+              <circle cx="66" cy="101" r="36" fill="#f3f5f5" /><circle cx="66" cy="90" r="13" fill="#e1e4e4" /><path d="M44 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
+              <circle cx="186" cy="101" r="36" fill="#f3f5f5" /><circle cx="186" cy="90" r="13" fill="#e1e4e4" /><path d="M164 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
+              <circle cx="126" cy="94" r="39" fill="#0f9d94" /><circle cx="126" cy="82" r="14" fill="#fff" /><path d="M102 136c0-15 11-25 24-25s24 10 24 25" fill="#fff" />
+              <rect x="145" y="46" width="50" height="28" rx="14" fill="#fff" stroke="#e9eceb" /><circle cx="161" cy="60" r="2.4" fill="#363b3d" /><circle cx="170" cy="60" r="2.4" fill="#363b3d" /><circle cx="179" cy="60" r="2.4" fill="#363b3d" />
+            </svg></div>
+            <p>Your inbox will appear here</p>
+          </div>}
+        </section>
       </div>
     </main>
   );

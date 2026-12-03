@@ -1,0 +1,349 @@
+/* ------------------------------------------------------------------
+   Workspace theme
+   Carries the white, teal and editorial language of the landing,
+   sign-in and client dashboard into the remaining signed-in pages.
+   The client dashboard is scoped separately with data-shell="client".
+-------------------------------------------------------------------*/
+
+:is([data-shell='workspace'], [data-shell='client']) { color-scheme: light; }
+
+/* Canvas and shell ------------------------------------------------ */
+:is([data-shell='workspace'], [data-shell='client']) .page-stage,
+:is([data-shell='workspace'], [data-shell='client']) .workspace-topbar-wrap,
+:is([data-shell='workspace'], [data-shell='client']) .mobile-site-header {
+  background: #fff !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) {
+  background: #fff !important;
+  color: #182626 !important;
+}
+
+/* Sidebar --------------------------------------------------------- */
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar.provider-sidebar,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) {
+  background: #fff !important;
+  border-right: 1px solid #e6eceb !important;
+  color: #182626 !important;
+  box-shadow: none !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__brand,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar__brand {
+  background: transparent !important;
+  border-color: #e6eceb !important;
+  color: #14201f !important;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-weight: 600;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__brand::after { background: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__account {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__account-icon {
+  border-color: #cfe8e5 !important;
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__account strong { color: #14201f !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__account small,
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__account > svg { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__group > p {
+  color: #8a9997 !important;
+  letter-spacing: .12em;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__group + .provider-sidebar__group,
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__footer,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar__footer { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) .site-sidebar__link {
+  border-radius: 10px;
+  color: #465654 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link svg,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) .site-sidebar__link svg { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link:hover,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) .site-sidebar__link:hover {
+  background: #f2f8f7 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link:hover svg,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) .site-sidebar__link:hover svg { color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link.is-active,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) .site-sidebar__link.is-active {
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+  font-weight: 700;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link.is-active svg,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar:not(.provider-sidebar) .site-sidebar__link.is-active svg { color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__link b,
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar__link .bg-emerald-300 {
+  background: #087f80 !important;
+  color: #fff !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__switch {
+  border-color: #d4dddc !important;
+  background: #fff !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-sidebar__switch:hover { background: #f2f8f7 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar__account { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .site-sidebar__avatar {
+  border-color: #cfe8e5 !important;
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .sidebar-switch,
+:is([data-shell='workspace'], [data-shell='client']) .sidebar-signout { color: #536261 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .sidebar-switch__button {
+  border-color: #d4dddc !important;
+  background: #fff !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .mobile-site-header :is(a, button, span) { color: #182626 !important; }
+
+/* Topbar ---------------------------------------------------------- */
+:is([data-shell='workspace'], [data-shell='client']) .workspace-topbar {
+  background: #fff !important;
+  border-color: #e6eceb !important;
+  color: #536261 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .workspace-topbar strong { color: #14201f !important; }
+:is([data-shell='workspace'], [data-shell='client']) .workspace-topbar a { color: #536261 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__top .provider-home__icon-link { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__top .provider-home__icon-link:hover { background: #f2f8f7 !important; color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__mode summary {
+  border-color: #d4dddc !important;
+  background: #f7faf9 !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__account-menu {
+  border-color: #e6eceb !important;
+  background: #fff !important;
+  box-shadow: 0 18px 46px #142f2c1c !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__account-menu strong { color: #14201f !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__account-menu small { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__account-menu button { color: #182626 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__account-menu button:hover { background: #f2f8f7 !important; color: #087f80 !important; }
+
+/* Cards and panels ------------------------------------------------ */
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(
+  .workspace-card, .workspace-metric, .workspace-activation, .workspace-list__row,
+  .provider-home__card, .provider-snapshot__card, .provider-attention,
+  .insights-redesign, .insights-redesign__highlights > div,
+  .insights-redesign__mini-grid > div, .insights-redesign__comparison > div,
+  .insights-redesign__sections > details, .provider-more,
+  .discovery-filters, .listing-card, .listing-card__body, .listing-detail__info,
+  .provider-profile__hero, .provider-profile__hours,
+  .booking-card, .booking-payment-summary, .history-card,
+  .account-card, .account-sidebar, .account-verification form,
+  .hours-main, .hours-summary, .hours-day,
+  .quote-request-card, .quotation-card, .quote-progress,
+  .quote-summary__total, .quote-summary__appointments > div, .quote-deposit,
+  .support-form, .support-aside, .support-case, .support-history,
+  .notification-row, .reliability-guide, .reliability-case,
+  .payments-section, .payments-totals > div, .withdraw-dialog
+) {
+  background: #fff !important;
+  border-color: #e6eceb !important;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px #142f2c0d !important;
+}
+
+/* Core text and controls ----------------------------------------- */
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(h1, h2, h3) {
+  color: #14201f !important;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea
+) {
+  border-color: #d4dddc !important;
+  border-radius: 8px;
+  background: #fff !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(input, textarea)::placeholder { color: #8a9997 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(input, select, textarea):focus {
+  border-color: #087f80 !important;
+  box-shadow: 0 0 0 3px #087f801a !important;
+}
+
+/* Utility remap for the older workspace pages --------------------- */
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(.bg-gray-900, .bg-black) {
+  background-color: #fff !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(
+  .bg-gray-800, .bg-gray-800\/50, .bg-gray-800\/70, .bg-gray-800\/95, .bg-white\/10, .bg-white\/5
+) { background-color: #f7faf9 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(.bg-gray-700, .bg-gray-600) {
+  background-color: #eef4f2 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) .text-white { color: #182626 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(.text-gray-200, .text-gray-300, .text-gray-400, .text-gray-500, .text-gray-600) {
+  color: #5b6a68 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(.text-emerald-200, .text-emerald-300, .text-emerald-400) {
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(.text-red-200, .text-red-300, .text-red-400) {
+  color: #b42318 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(.text-amber-200, .text-amber-300, .text-orange-200, .text-orange-300, .text-orange-400) {
+  color: #8a5a09 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) :is(
+  .border-gray-600, .border-gray-700, .border-gray-800, .border-white\/10, .border-white\/20,
+  .border-home-line, .border-home-control
+) { border-color: #e6eceb !important; }
+
+/* Specific light-theme islands ----------------------------------- */
+:is([data-shell='workspace'], [data-shell='client']) .account-nav button { color: #465654 !important; border-radius: 10px; }
+:is([data-shell='workspace'], [data-shell='client']) .account-nav button > svg:first-child,
+:is([data-shell='workspace'], [data-shell='client']) .account-nav small { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .account-nav button:hover { background: #f2f8f7 !important; color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .account-nav button.is-active {
+  border-color: #cfe8e5 !important;
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .account-nav button.is-active > svg:first-child { color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .workspace-tabs button { color: #5b6a68 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .workspace-tabs button:hover { background: #f2f8f7 !important; color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .workspace-tabs button.is-active {
+  border-color: #cfe8e5 !important;
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .workspace-date {
+  border-color: #d4e8e4 !important;
+  background: #f2f8f7 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .workspace-date strong { color: #14201f !important; }
+:is([data-shell='workspace'], [data-shell='client']) .workspace-date small { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .workspace-avatar {
+  border-color: #cfe8e5 !important;
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .workspace-activity__dot {
+  background: #087f80 !important;
+  box-shadow: 0 0 0 4px #087f801f !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .workspace-check {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .hours-day.is-open { background: #fff !important; border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .hours-day__number { color: #b7c4c1 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .hours-day__identity small { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .hours-switch__track { background: #d4dddc !important; }
+:is([data-shell='workspace'], [data-shell='client']) .hours-switch input:checked + .hours-switch__track { background: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .hours-switch input:checked + .hours-switch__track:after { background: #fff !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-bookings__tabs { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-bookings__tabs button { color: #5b6a68 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .provider-bookings__tabs button[aria-pressed='true'] { border-color: #087f80 !important; color: #087f80 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .message-bubble { border-color: #e6eceb !important; background: #f7faf9 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .message-bubble.is-mine { border-color: #cfe8e5 !important; background: #e1f3f1 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__trigger {
+  border-color: #d4dddc !important;
+  background: #fff !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__trigger:hover,
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__trigger[aria-expanded='true'] { border-color: #087f80 !important; background: #fff !important; }
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__trigger svg { color: #6b7a78 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__popover,
+:is([data-shell='workspace'], [data-shell='client']) .date-picker__popover,
+:is([data-shell='workspace'], [data-shell='client']) .time-picker__popover {
+  border-color: #e6eceb !important;
+  background: #fff !important;
+  color: #182626 !important;
+  box-shadow: 0 18px 46px #142f2c1c !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__options button { color: #465654 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .filter-select__options button[aria-selected='true'] { background: #e1f3f1 !important; color: #087f80 !important; }
+
+/* Page-specific leftovers ---------------------------------------- */
+:is([data-shell='workspace'], [data-shell='client']) .workspace-head { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .message-list__item:hover,
+:is([data-shell='workspace'], [data-shell='client']) .message-list__item.is-active {
+  border-color: #cfe8e5 !important;
+  background: #f2f8f7 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .notifications-page ul > li {
+  border-color: #e6eceb !important;
+  background: #fff !important;
+  box-shadow: 0 8px 22px #142f2c0a;
+}
+:is([data-shell='workspace'], [data-shell='client']) .request-form,
+:is([data-shell='workspace'], [data-shell='client']) .request-intro__note {
+  border-color: #e6eceb !important;
+  background: #fff !important;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px #142f2c0d !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .booking-rating__button {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .listing-filters button {
+  border-color: #e6eceb !important;
+  color: #5b6a68 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .listing-filters button:hover,
+:is([data-shell='workspace'], [data-shell='client']) .listing-filters button.is-active {
+  border-color: #cfe8e5 !important;
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-bookings__list a,
+:is([data-shell='workspace'], [data-shell='client']) .provider-business-links a {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-home__empty button {
+  border-color: #d4dddc !important;
+  background: #fff !important;
+  color: #182626 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .provider-quotes dl div { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .insights-redesign__range {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .insights-redesign__range button { color: #5b6a68 !important; }
+:is([data-shell='workspace'], [data-shell='client']) .insights-redesign__range button[aria-pressed='true'] {
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .insights-redesign__list li {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .insights-redesign__notice {
+  background: #f2f8f7 !important;
+  color: #465654 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .discovery-results__head { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .discovery-filter__note,
+:is([data-shell='workspace'], [data-shell='client']) .discovery-empty {
+  border-color: #e6eceb !important;
+  background: #f7faf9 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .listing-card__actions { border-color: #e6eceb !important; }
+:is([data-shell='workspace'], [data-shell='client']) .withdraw-dialog__confirm {
+  border-color: #d4dddc !important;
+  color: #b42318 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .withdraw-dialog__keep {
+  background: #e1f3f1 !important;
+  color: #087f80 !important;
+}
+:is([data-shell='workspace'], [data-shell='client']) .withdraw-dialog__close { color: #536261 !important; }

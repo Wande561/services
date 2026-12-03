@@ -1,50 +1,131 @@
+import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ChevronDown, Search, SlidersHorizontal } from 'lucide-react';
-import type { FormEvent } from 'react';
+import { ArrowRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Grid2X2, Home, MapPin, SlidersHorizontal, Star } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
-import ServiceListingCard from '../components/ServiceListingCard';
-import FilterSelect from '../components/FilterSelect';
+import { ServiceCategoryIcon } from '../components/ServiceCategoryIcon';
 import { useAuth } from '../contexts/AppContext';
-import { ServiceCategoryEnum } from '../types';
-import { catalogListings } from '../utils/serviceListings';
+import { ServiceCategoryEnum, type ServiceListing } from '../types';
+import { catalogListings, formatListingPrice } from '../utils/serviceListings';
 import { categoryLabel } from '../utils/serviceUtils';
 
-const filterClass = 'discovery-filter__input';
+const categories = Object.values(ServiceCategoryEnum);
+const ratingOptions = [{ value: '', label: 'Any rating' }, { value: '4.5', label: '4.5+' }, { value: '4', label: '4+' }, { value: '3', label: '3+' }];
+
+function initials(name: string) {
+  return name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase() || 'A';
+}
+
+function startingPrice(listing: ServiceListing) {
+  return formatListingPrice(listing).replace(/\s+(per|an)\s+.*$/i, '');
+}
+
+function ServiceCard({ listing }: { listing: ServiceListing }) {
+  const photo = listing.photos?.[0]?.id;
+  const href = `/services/${encodeURIComponent(listing.id)}`;
+  const verified = listing.verificationTier && listing.verificationTier !== 'Basic';
+  const topRated = !verified && listing.reviewCount >= 5 && (listing.averageRating ?? 0) >= 4.5;
+  return <article className="services-card">
+    <Link to={href} className="services-card__cover" aria-label={`View ${listing.title}`}>
+      {photo ? <img src={`/api/services/photos/${encodeURIComponent(photo)}`} alt={`${listing.title} service`} loading="lazy" /> : <span className="services-card__placeholder"><ServiceCategoryIcon category={listing.category} /><span>{categoryLabel(listing.category)}</span></span>}
+      <span className="services-card__heart" aria-hidden="true">♡</span>
+    </Link>
+    <div className="services-card__body">
+      <div className="services-card__seller">
+        <span className="services-card__avatar" aria-hidden="true">{initials(listing.providerName)}</span>
+        <Link to={`/providers/${encodeURIComponent(listing.providerId)}`} className="services-card__name">{listing.providerName}</Link>
+        {verified && <span className="services-card__badge"><BadgeCheck size={11} aria-hidden="true" />Verified</span>}
+        {topRated && <span className="services-card__badge services-card__badge--top">Top rated</span>}
+      </div>
+      <Link to={href} className="services-card__title">{listing.title}</Link>
+      <p className="services-card__rating">{listing.averageRating != null ? <><Star size={12} fill="currentColor" aria-hidden="true" /><strong>{listing.averageRating.toFixed(1)}</strong><span>({listing.reviewCount})</span></> : <span>New</span>}</p>
+      <p className="services-card__price"><span>From</span> <strong>{startingPrice(listing)}</strong></p>
+      <p className="services-card__note"><MapPin size={12} aria-hidden="true" />{listing.location}</p>
+    </div>
+  </article>;
+}
 
 export default function Services() {
   const { currentUser, isLoading } = useAuth();
   const [params, setParams] = useSearchParams();
+  const scroller = useRef<HTMLDivElement>(null);
   const viewerKey = currentUser ? `${currentUser.id}:${currentUser.profile?.role ?? 'new'}` : 'guest';
   const { data, isPending, isError, error, refetch } = useQuery({ ...catalogListings(params, viewerKey), enabled: !isLoading });
+  const rawCategory = params.get('category');
+  const selectedCategory = categories.find(category => category === rawCategory);
+  const sort = params.get('sort') ?? 'newest';
+  const verified = params.get('verified') === 'true';
+  const minRating = params.get('minRating') ?? '';
   const page = Number(params.get('page') ?? 1);
   const totalPages = data ? Math.ceil(data.total / data.pageSize) : 0;
+  const listings = data?.listings ?? [];
+  const filtersActive = Boolean(selectedCategory || verified || minRating || sort !== 'newest');
 
-  function search(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const filters = new URLSearchParams();
-    for (const name of ['search', 'category', 'location', 'sort', 'minRating', 'verified']) {
-      const value = String(fields.get(name) ?? '').trim();
-      if (value && !(name === 'sort' && value === 'newest')) filters.set(name, value);
-    }
-    setParams(filters);
+  function update(name: string, value: string) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(name, value); else next.delete(name);
+    next.delete('page');
+    setParams(next);
+  }
+
+  function resetFilters() {
+    const next = new URLSearchParams(params);
+    for (const key of ['category', 'sort', 'minRating', 'verified', 'page']) next.delete(key);
+    setParams(next);
   }
 
   function changePage(nextPage: number) {
     const next = new URLSearchParams(params);
-    if (nextPage === 1) next.delete('page');
-    else next.set('page', String(nextPage));
+    if (nextPage <= 1) next.delete('page'); else next.set('page', String(nextPage));
     setParams(next);
   }
 
-  return <main className="discovery-page"><div className="discovery-shell">
-    <div className="discovery-intro"><div><Link to="/" className="discovery-back">← Back home</Link><p className="discovery-kicker">THE SERVICE DIRECTORY / EXPLORE</p><h1>Find a service provider.</h1><p>Browse providers in Durban.</p></div></div>
-    <div className="discovery-layout"><details className="discovery-filters"><summary className="discovery-filter__heading"><span><SlidersHorizontal aria-hidden="true" /> REFINE YOUR SEARCH</span><ChevronDown className="discovery-filter__chevron" aria-hidden="true" /></summary>{params.size > 0 && <button className="discovery-filter__clear" type="button" onClick={() => setParams({})}>Clear all</button>}
-      <form key={params.toString()} onSubmit={search} className="discovery-filter"><label>What are you looking for?<input name="search" type="search" maxLength={120} defaultValue={params.get('search') ?? ''} placeholder="Service or provider" className={filterClass} /></label><FilterSelect label="Category" name="category" defaultValue={params.get('category') ?? ''} options={[{ value: '', label: 'All categories' }, ...Object.values(ServiceCategoryEnum).map(category => ({ value: category, label: categoryLabel(category) }))]} /><label>Location<input name="location" maxLength={150} defaultValue={params.get('location') ?? ''} placeholder="City or town" className={filterClass} /></label><FilterSelect label="Minimum rating" name="minRating" defaultValue={params.get('minRating') ?? ''} options={[{ value: '', label: 'Any rating' }, { value: '4.5', label: '4.5+ stars' }, { value: '4', label: '4+ stars' }, { value: '3', label: '3+ stars' }]} /><FilterSelect label="Verification" name="verified" defaultValue={params.get('verified') ?? ''} options={[{ value: '', label: 'Any provider' }, { value: 'true', label: 'Verified providers only' }]} /><FilterSelect label="Sort results" name="sort" defaultValue={params.get('sort') ?? 'newest'} options={[{ value: 'newest', label: 'Newest first' }, { value: 'price_asc', label: 'Lowest starting price' }, { value: 'price_desc', label: 'Highest starting price' }, { value: 'rating', label: 'Most reviewed' }, { value: 'verified', label: 'Verified providers first' }]} /><p className="-mt-3 text-xs text-emerald-300/70">Starting prices may use different units, such as per hour or per project.</p><button type="submit" className="discovery-filter__button"><Search aria-hidden="true" /> Find services <ArrowRight aria-hidden="true" /></button></form>
-      <div className="discovery-filter__note"><span>01 / FIND</span><p>Find services in your area.</p><span>SEARCH BY CATEGORY OR LOCATION</span></div>
-    </details><section className="discovery-results"><div className="discovery-results__head"><div><p className="discovery-kicker">BROWSE SERVICES</p><h2>Available services</h2></div><div>{data && <span role="status">{data.total} {data.total === 1 ? 'SERVICE' : 'SERVICES'} FOUND</span>}{currentUser?.profile?.role === 'provider' && <Link to="/provider-dashboard/listings">Manage listings ↗</Link>}</div></div>
-      {isPending && <p role="status" className="discovery-empty">Loading services…</p>}{isError && <div role="alert" className="discovery-empty"><p>{error.message}</p><button type="button" onClick={() => refetch()}>Try again</button></div>}
-      {!isError && data && <>{data.listings.length === 0 && <p className="discovery-empty">{data.total > 0 ? 'There are no services on this page.' : params.size > 0 ? 'No services match your search. Try clearing the filters.' : 'No services have been published yet.'}</p>}<div className="discovery-results__grid">{data.listings.map(listing => <ServiceListingCard key={listing.id} listing={listing} bookable={currentUser?.profile?.role !== 'provider' && currentUser?.profile?.role !== 'admin'} />)}</div>{(page > 1 || page < totalPages) && <nav aria-label="Search result pages" className="mt-6 flex flex-wrap items-center gap-3">{page > 1 && <button className="btn-secondary" onClick={() => changePage(Math.min(page - 1, totalPages || 1))}>Previous</button>}{page <= totalPages && <span className="text-sm text-emerald-300">Page {page} of {totalPages}</span>}{page < totalPages && <button className="btn-secondary" onClick={() => changePage(page + 1)}>Next</button>}</nav>}</>}
-    </section></div>
-  </div></main>;
+  function scrollCategories(direction: number) {
+    scroller.current?.scrollBy({ left: direction * 320, behavior: 'smooth' });
+  }
+
+  return <main className="services-page">
+    <div className="services-shell">
+      <nav className="services-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/" aria-label="Home"><Home size={13} aria-hidden="true" /></Link>
+        <ChevronRight size={12} aria-hidden="true" />
+        <Link to="/services">Services</Link>
+        <ChevronRight size={12} aria-hidden="true" />
+        <span>{selectedCategory ? categoryLabel(selectedCategory) : 'All services'}</span>
+      </nav>
+
+      <header className="services-head">
+        <h1>{selectedCategory ? categoryLabel(selectedCategory) : 'Find a service provider.'}</h1>
+        <p>Find the best local services for the job you need.<span className="services-head__divider" aria-hidden="true" /><Link to="/#how-title">How Atlasveld works</Link></p>
+      </header>
+
+      <div className="services-categories-wrap">
+        <button type="button" className="services-cat-arrow" aria-label="Scroll categories left" onClick={() => scrollCategories(-1)}><ChevronLeft size={17} aria-hidden="true" /></button>
+        <div className="services-categories" ref={scroller}>
+          <button type="button" className={`services-cat${!selectedCategory ? ' is-active' : ''}`} onClick={() => update('category', '')}><span className="services-cat__icon"><Grid2X2 size={22} aria-hidden="true" /></span>All services</button>
+          {categories.map(category => <button key={category} type="button" className={`services-cat${selectedCategory === category ? ' is-active' : ''}`} onClick={() => update('category', category)}><span className="services-cat__icon"><ServiceCategoryIcon category={category} /></span>{categoryLabel(category)}</button>)}
+        </div>
+        <button type="button" className="services-cat-arrow" aria-label="Scroll categories right" onClick={() => scrollCategories(1)}><ChevronRight size={17} aria-hidden="true" /></button>
+      </div>
+
+      <div className="services-toolbar">
+        <button type="button" className={`services-pill${!filtersActive ? ' is-active' : ''}`} onClick={resetFilters}><SlidersHorizontal size={15} aria-hidden="true" />All</button>
+        <label className="services-pill services-pill--select">Budget<select value={sort === 'price_asc' || sort === 'price_desc' ? sort : ''} onChange={event => update('sort', event.target.value)}><option value="">Any budget</option><option value="price_asc">Lowest price</option><option value="price_desc">Highest price</option></select><ChevronDown size={14} aria-hidden="true" /></label>
+        <label className="services-pill services-pill--select">Rating<select value={minRating} onChange={event => update('minRating', event.target.value)}>{ratingOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select><ChevronDown size={14} aria-hidden="true" /></label>
+        <span className="services-toolbar__divider" aria-hidden="true" />
+        <button type="button" className={`services-pill${verified ? ' is-active' : ''}`} onClick={() => update('verified', verified ? '' : 'true')}>Verified talent</button>
+        <button type="button" className={`services-pill${sort === 'rating' ? ' is-active' : ''}`} onClick={() => update('sort', sort === 'rating' ? '' : 'rating')}>Top rated</button>
+      </div>
+
+      <div className="services-results-head">
+        <span>{data ? `${data.total.toLocaleString()} ${data.total === 1 ? 'result' : 'results'}` : 'Loading results…'}</span>
+        <label className="services-sort">Sort by:<select value={['newest', 'rating', 'price_asc', 'price_desc'].includes(sort) ? sort : 'newest'} onChange={event => update('sort', event.target.value)}><option value="newest">Best match</option><option value="rating">Top rated</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option></select><ChevronDown size={14} aria-hidden="true" /></label>
+      </div>
+
+      {isPending && <div className="services-grid" aria-hidden="true">{Array.from({ length: 8 }).map((_, index) => <div className="services-card services-card--skeleton" key={index}><span className="services-card__cover" /><span className="services-card__line" /><span className="services-card__line services-card__line--short" /></div>)}</div>}
+      {isError && <div className="services-state" role="alert"><p>{error.message}</p><button type="button" onClick={() => refetch()}>Try again</button></div>}
+      {!isPending && !isError && listings.length === 0 && <div className="services-state"><p>No services match your search.</p><button type="button" onClick={resetFilters}>Clear filters</button></div>}
+      {listings.length > 0 && <div className="services-grid">{listings.map(listing => <ServiceCard key={listing.id} listing={listing} />)}</div>}
+      {totalPages > 1 && <nav className="services-pagination" aria-label="Search result pages"><button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>Previous</button><span>Page {page} of {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => changePage(page + 1)}>Next <ArrowRight size={14} aria-hidden="true" /></button></nav>}
+    </div>
+  </main>;
 }

@@ -17,3 +17,6 @@ import './styles/typography.css';
 import './styles/warm-fixes.css';
 import './styles/blue-theme.css';
 import './styles/clean-terracotta.css';
+import './styles/workspace-theme.css';
+import './styles/messages-page.css';
+import './styles/services-page.css';

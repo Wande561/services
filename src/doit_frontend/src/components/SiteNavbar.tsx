@@ -1,7 +1,7 @@
 import BrandMark from './BrandMark';
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, ChevronRight, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Mail, Heart, Search, Settings, ShieldCheck, Store, LifeBuoy, X, Wrench, Scissors, Sparkles, Zap, Sprout, PawPrint, BookOpen, Hammer, Dumbbell, Grid2X2 } from 'lucide-react';
+import { ArrowRight, ArrowRightLeft, ArrowUpRight, Bell, Briefcase, Building2, CalendarDays, ChevronDown, ChevronRight, ClipboardList, FileText, Home, LayoutDashboard, LogOut, Menu, Scale, MessageSquare, Heart, Search, Settings, ShieldCheck, Store, LifeBuoy, X, Wrench, Scissors, Sparkles, Zap, Sprout, PawPrint, BookOpen, Hammer, Dumbbell, Grid2X2 } from 'lucide-react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import type { OnboardingInput } from '../types';
@@ -14,6 +14,7 @@ import { ServiceCategoryEnum } from '../types';
 import { categoryLabel } from '../utils/serviceUtils';
 import { ServiceCategoryIcon } from './ServiceCategoryIcon';
 import NotificationMenu from './NotificationMenu';
+import InboxMenu from './InboxMenu';
 
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300';
 function CategorySectionIcon({ featured }: { featured?: boolean }) {
@@ -113,7 +114,7 @@ export default function SiteNavbar() {
       <div className="client-navbar__inner">
         <Link to="/dashboard" className="client-navbar__brand">ATLASVELD</Link>
         <nav className="client-navbar__links" aria-label="Main navigation"><CategoriesMenu /><ClientSearch /></nav>
-        <div className="client-navbar__actions"><NotificationMenu /><Link className="client-navbar__icon" to="/messages" aria-label="Messages"><Mail aria-hidden="true" />{!!unread?.messages && <span className="client-navbar__dot" />}</Link><Link className="client-navbar__icon" to="/favourites" aria-label="Favourites"><Heart aria-hidden="true" /></Link><NavLink to="/quotes" className={({ isActive }) => `client-navbar__link client-navbar__activity${isActive || pathname === '/bookings' ? ' is-active' : ''}`}>Activity</NavLink>
+        <div className="client-navbar__actions"><NotificationMenu /><InboxMenu /><Link className="client-navbar__icon" to="/favourites" aria-label="Favourites"><Heart aria-hidden="true" /></Link><NavLink to="/quotes" className={({ isActive }) => `client-navbar__link client-navbar__activity${isActive || pathname === '/bookings' ? ' is-active' : ''}`}>Activity</NavLink>
         <details ref={accountMenuRef} className="client-navbar__menu"><summary aria-label="Account and navigation menu"><span className="client-navbar__avatar" aria-hidden="true">{(currentUser?.name || currentUser?.email || 'A').trim().charAt(0).toUpperCase()}</span></summary><div className="client-navbar__dropdown" onClick={event => { if ((event.target as HTMLElement).closest('a') && !(event.target as HTMLElement).closest('.client-category-menu')) event.currentTarget.parentElement?.removeAttribute('open'); }}><div className="client-navbar__mobile-links"><ClientSearch />{primary.map(({ to, label, end, count }) => to === '/services' ? <CategoriesMenu key={to} /> : <NavLink key={to} to={to} end={end}>{label}{!!count && ` (${count > 99 ? '99+' : count})`}</NavLink>)}</div><div className="client-profile-menu__header"><strong>{currentUser?.name || 'My account'}</strong><span title={currentUser?.email}>{currentUser?.email}</span><button className="client-profile-menu__switch" type="button" onClick={() => void selectRole('provider')}>{canBeProvider ? 'Switch to provider' : 'Become a provider'}</button></div><div className="client-profile-menu__group"><NavLink to="/settings">Account settings</NavLink><Link to="/dashboard?view=payments">Payments</Link><NavLink to="/reliability">Reliability and credits</NavLink><NavLink to="/complaints">Help and support</NavLink>{currentUser?.isVerificationAdmin && <NavLink to="/admin">Admin centre</NavLink>}</div><div className="client-profile-menu__group client-profile-menu__signout"><button type="button" onClick={() => void logout()}><LogOut size={17} aria-hidden="true" /> Sign out</button></div>{roleError && <p role="alert">{roleError}</p>}{error && <p role="alert">{error}</p>}</div></details></div>
       </div>
     </header>;
