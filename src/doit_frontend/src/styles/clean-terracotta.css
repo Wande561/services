@@ -522,6 +522,34 @@ html, html[data-theme='dark'] { color-scheme: light !important; }
 }
 .landing-page .landing-footer { display: block; padding: 56px clamp(20px, 4vw, 55px) 48px; border: 0; background: #087f80 !important; }
 html:has(.landing-page), body:has(.landing-page), .page-stage:has(.landing-page) { background: #087f80 !important; }
+/* Sign-in panel over the landing page. */
+.auth-backdrop { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.auth-backdrop__page { position: relative; z-index: 0; height: 100%; overflow: hidden; }
+.auth-backdrop::after { content: ''; position: absolute; z-index: 1; inset: 0; background: #07131b66; }
+.app-theme .page-stage main.auth-page { position: relative; z-index: 1; display: grid; place-items: center; min-height: 100vh; padding: 30px 20px; background: transparent !important; }
+.page-stage .auth-shell { width: min(1000px, 100%); max-width: 1000px; }
+.page-stage .auth-back { margin-bottom: 14px; color: #fff !important; }
+.page-stage .auth-back svg { color: #fff !important; }
+.app-theme .page-stage .auth-layout { grid-template-columns: 1fr 1fr; min-height: 660px; margin-top: 0; border: 0 !important; border-radius: 12px; background: #fff !important; box-shadow: 0 24px 70px #0005 !important; }
+.app-theme .page-stage .auth-story { display: flex; flex-direction: column; justify-content: space-between; padding: 45px; background: linear-gradient(180deg, #061e23b8, #061e230d 45%, #061e23b8), url('/signin-portrait.jpg') center / cover no-repeat !important; }
+.page-stage .auth-story::after { display: none; }
+.app-theme .page-stage .auth-story h1 { max-width: 300px; margin: 0; color: #fff !important; font-size: clamp(23px, 1.7vw, 28px) !important; font-weight: 700; line-height: 1.15; }
+.app-theme .page-stage .auth-story__benefits { display: grid; gap: 14px; margin: 30px 0 0; padding: 0; list-style: none; }
+.app-theme .page-stage .auth-story__benefits li { display: flex; gap: 10px; color: #fff !important; font-size: 16px; line-height: 1.45; }
+.app-theme .page-stage .auth-story__benefits li span { color: #fff !important; }
+.page-stage .auth-story > p:not(.discovery-kicker) { margin-top: 16px; color: #fff !important; font-size: 15px; line-height: 1.6; }
+.page-stage .auth-card { display: flex; flex-direction: column; align-self: stretch; padding: clamp(35px, 4vw, 48px); background: #fff !important; }
+.app-theme .page-stage .auth-card h2 { margin: 14px 0 0; font-size: 27px; line-height: 1.2; }
+.page-stage .auth-card__switch { margin-top: 10px; font-size: 15px; }
+.page-stage .auth-card__switch button { padding: 0; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.page-stage .auth-methods { display: grid; gap: 25px; margin-top: 58px; }
+.page-stage .auth-card:has(.auth-email-choice) .auth-methods { margin-top: auto; margin-bottom: auto; }
+.page-stage .auth-methods .auth-google { position: relative; justify-content: center; min-height: 45px; border: 1px solid #d8dce0; border-radius: 7px; background: #fff; color: #171717 !important; font-size: 15px; font-weight: 600; }
+.page-stage .auth-google__mark { position: absolute; left: 16px; width: 20px; height: 20px; }
+.page-stage .auth-email-choice { justify-self: center; padding: 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.page-stage .auth-verification-note { margin: 0; color: #737b83; font-size: 13px; line-height: 1.5; }
+.page-stage .auth-card .auth-form { margin-top: 28px; }
+@media (max-width: 700px) { .app-theme .page-stage .auth-layout { grid-template-columns: 1fr; } .app-theme .page-stage .auth-story { min-height: 230px; padding: 28px; background-position: center 40% !important; } .page-stage .auth-card { padding: 28px; } }
 .page-stage .landing-page .landing-footer nav { background: transparent !important; }
 .page-stage .landing-page .landing-footer :is(span, p, small, a, svg) { color: #fff !important; }
 .landing-page .landing-footer__inner { display: grid; grid-template-columns: minmax(220px, 1.7fr) repeat(3, minmax(110px, 1fr)); gap: 32px; max-width: 1360px; margin: 0 auto; }
