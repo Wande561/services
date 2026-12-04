@@ -6,7 +6,7 @@ import PresenceStatus from '../components/PresenceStatus';
 import { Search, SlidersHorizontal, Star, Tag } from 'lucide-react';
 import { bookingHistoryPath, conversations, formatInboxTime, inboxKey, messagePath, messageThread, readMessages, sendMessage } from '../utils/inbox';
 
-function ConversationPanel({ accountId, bookingId }: { accountId: string; bookingId: string }) {
+function ConversationPanel({ accountId, bookingId, starred, onToggleStar }: { accountId: string; bookingId: string; starred: boolean; onToggleStar: () => void }) {
   const thread = useInfiniteQuery(messageThread(accountId, bookingId));
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState('');
@@ -54,11 +54,10 @@ function ConversationPanel({ accountId, bookingId }: { accountId: string; bookin
       )}
       {openingPage && !thread.isError && (
         <>
-          <header className="border-b border-gray-700 p-4">
-            <h2 className="break-words text-lg font-semibold">{openingPage.contactName}</h2>
-            <PresenceStatus userId={openingPage.contactId} />
-            <Link to={openingPage.activeBookingId ? bookingHistoryPath(openingPage.activeBookingId) : openingPage.quoteRequestId ? `/quotes?${new URLSearchParams({ request: openingPage.quoteRequestId })}` : bookingHistoryPath(bookingId)}
-              className="mt-1 block break-words text-sm text-orange-300 hover:underline">{openingPage.serviceTitle}</Link>
+          <header className="message-panel__header">
+            <span className="messages-thread__avatar" aria-hidden="true">{initials(openingPage.contactName)}</span>
+            <div className="message-panel__contact"><h2>{openingPage.contactName}</h2><PresenceStatus userId={openingPage.contactId} /></div>
+            <button type="button" className="message-panel__star" aria-label={starred ? 'Remove star from conversation' : 'Star conversation'} aria-pressed={starred} onClick={onToggleStar}><Star size={18} fill={starred ? 'currentColor' : 'none'} aria-hidden="true" /></button>
           </header>
           <div ref={messageList} className="max-h-[55vh] min-h-44 space-y-3 overflow-y-auto p-4">
             {thread.hasNextPage && (
@@ -80,9 +79,9 @@ function ConversationPanel({ accountId, bookingId }: { accountId: string; bookin
             ))}
           </div>
           {openingPage.closed ? <p className="border-t border-gray-700 p-4 text-sm text-gray-300">This conversation is closed. You can message again when another quotation is requested or booking is created.</p> : <form className="space-y-3 border-t border-gray-700 p-4" onSubmit={submit}>
-            <label className="block text-sm font-medium" htmlFor="message-body">Message</label>
+            <label className="sr-only" htmlFor="message-body">Message</label>
             <textarea id="message-body" rows={3} required maxLength={2000} value={draft} disabled={send.isPending}
-              onChange={event => setDraft(event.target.value)} className="w-full rounded-lg border border-gray-600 bg-gray-900 p-3" />
+              onChange={event => setDraft(event.target.value)} placeholder="Write a message…" className="w-full rounded-lg border border-gray-600 bg-gray-900 p-3" />
             {send.isError && <p role="alert" className="text-sm text-red-300">{send.error.message}</p>}
             {readFailed && <p role="alert" className="text-sm text-red-300">
               Could not mark messages as read.{' '}
@@ -96,6 +95,15 @@ function ConversationPanel({ accountId, bookingId }: { accountId: string; bookin
       )}
     </section>
   );
+}
+
+function ConversationOverview({ accountId, bookingId }: { accountId: string; bookingId: string }) {
+  const { currentUser } = useAuth();
+  const thread = useInfiniteQuery(messageThread(accountId, bookingId));
+  const details = thread.data?.pages[0];
+  if (!details || thread.isError) return null;
+  const destination = details.activeBookingId ? bookingHistoryPath(details.activeBookingId) : details.quoteRequestId ? `/quotes?${new URLSearchParams({ request: details.quoteRequestId })}` : null;
+  return <aside className="messages-overview" aria-label="Conversation overview"><h2>Overview</h2><div className="messages-overview__section"><h3>Service</h3><p>{details.serviceTitle}</p>{destination && <Link to={destination}>{details.activeBookingId ? 'View booking' : 'View quote request'}</Link>}</div><div className="messages-overview__section"><h3>About</h3><div className="messages-overview__person"><span className="messages-thread__avatar" aria-hidden="true">{initials(details.contactName)}</span><div><strong>{details.contactName}</strong><PresenceStatus userId={details.contactId} /></div></div>{currentUser?.profile?.role === 'client' && <Link to={`/providers/${encodeURIComponent(details.contactId)}`}>View profile</Link>}</div></aside>;
 }
 
 function initials(name: string) {
@@ -141,7 +149,7 @@ export default function Messages() {
 
   return (
     <main className="messages-page">
-      <div className="messages-shell">
+      <div className={`messages-shell${bookingId ? ' messages-shell--active' : ''}`}>
         <aside className="messages-sidebar">
           <header className="messages-sidebar__head">
             <h1>Inbox</h1>
@@ -177,7 +185,7 @@ export default function Messages() {
           </div>
         </aside>
         <section className="messages-pane">
-          {bookingId ? <ConversationPanel key={bookingId} accountId={accountId} bookingId={bookingId} /> : <div className="messages-empty-state">
+          {bookingId ? <ConversationPanel key={bookingId} accountId={accountId} bookingId={bookingId} starred={starred.has(bookingId)} onToggleStar={() => toggleStar(bookingId)} /> : <div className="messages-empty-state">
             <div className="messages-empty-state__art" aria-hidden="true"><svg viewBox="0 0 250 160" fill="none">
               <circle cx="66" cy="101" r="36" fill="#f3f5f5" /><circle cx="66" cy="90" r="13" fill="#e1e4e4" /><path d="M44 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
               <circle cx="186" cy="101" r="36" fill="#f3f5f5" /><circle cx="186" cy="90" r="13" fill="#e1e4e4" /><path d="M164 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
@@ -187,6 +195,7 @@ export default function Messages() {
             <p>Your inbox will appear here</p>
           </div>}
         </section>
+        {bookingId && <ConversationOverview accountId={accountId} bookingId={bookingId} />}
       </div>
     </main>
   );

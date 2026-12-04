@@ -347,3 +347,139 @@
   color: #087f80 !important;
 }
 :is([data-shell='workspace'], [data-shell='client']) .withdraw-dialog__close { color: #536261 !important; }
+
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.listing-detail .listing-detail__favorite button.text-emerald-300 { color: #171717 !important; }
+
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.listing-detail .listing-detail__info { background: transparent !important; border: 0 !important; border-radius: 0; box-shadow: none !important; }
+
+/* Quote request page */
+.app-theme .page-stage main.request-page { width: min(1440px, calc(100% - 48px)); min-height: calc(100vh - 100px); margin: 0 auto; padding: 38px 0 80px; font-family: Arial, sans-serif; }
+.app-theme .request-page .request-shell { max-width: none; grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr); gap: clamp(36px, 5vw, 80px); }
+.app-theme .request-page .request-intro { position: static; }
+.app-theme .request-page .discovery-back { font-size: 15px; font-weight: 600; }
+.app-theme .request-page .request-intro .discovery-kicker { margin-top: 36px; }
+.app-theme .page-stage .request-page .request-intro h1 { margin: 14px 0; font-family: 'DM Sans', Arial, sans-serif; font-size: clamp(32px, 3vw, 42px) !important; line-height: 1.15; letter-spacing: -.02em; }
+.app-theme .request-page .request-intro > p:not(.discovery-kicker) { max-width: 420px; color: #596460 !important; font-size: 16px; line-height: 1.6; }
+.app-theme .request-page .request-intro__note { margin-top: 28px; padding: 20px; border: 1px solid #e1e7e5; border-radius: 10px; background: #fff; }
+.app-theme .request-page .request-intro__note span { color: #697571 !important; font-size: 12px; letter-spacing: .06em; }
+.app-theme .request-page .request-intro__note p { margin-top: 12px; font-size: 15px; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.request-page .request-form { padding: clamp(22px, 2.5vw, 32px); gap: 20px; border: 1px solid #e1e7e5; border-radius: 12px; background: #fff !important; box-shadow: none !important; }
+.app-theme .request-page .request-form__head { border-color: #e6eae9; }
+.app-theme .page-stage .request-page .request-form__head h2 { margin-top: 8px; font-family: Arial, sans-serif; font-size: 24px !important; font-weight: 700; line-height: 1.2; }
+.app-theme .request-page .request-form__head > p:last-child { margin-top: 8px; color: #687370 !important; font-size: 15px; }
+.app-theme .request-page .request-form label, .app-theme .request-page .appointment-fields legend, .app-theme .request-page .appointment-fields__label { font-size: 15px; font-weight: 600; }
+.app-theme .request-page .quote-optional, .app-theme .request-page .appointment-fields { border-color: #dce3e1; border-radius: 8px; }
+.app-theme .request-page .quote-optional summary { font-size: 15px; }
+.app-theme .request-page .quote-optional summary span { color: #687370 !important; font-size: 13px; }
+.app-theme .request-page .request-form :is(textarea, input:not([type='radio']):not([type='file']), .date-picker__trigger, .time-picker__trigger) { border: 1px solid #cfd9d6 !important; border-radius: 7px; background: #fff !important; color: #222325 !important; font-size: 15px; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.request-page .request-form button[type=submit] { min-height: 46px; padding: 11px 20px; border-radius: 7px; background: #087f80 !important; color: #fff !important; font-size: 15px; font-weight: 600; }
+@media (max-width: 760px) { .app-theme .page-stage main.request-page { width: calc(100% - 32px); padding: 24px 0 60px; } .app-theme .request-page .request-shell { grid-template-columns: minmax(0, 1fr); gap: 28px; } .app-theme .request-page .request-intro .discovery-kicker { margin-top: 24px; } }
+.app-theme .request-page .request-shell { display: block; max-width: 900px; }
+.app-theme .request-page .request-intro { margin-bottom: 24px; }
+
+/* Keep the quote request focused on the required details. */
+.app-theme .request-page .request-shell { max-width: 720px; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.request-page .request-form { padding: 0; gap: 20px; border: 0; border-radius: 0; box-shadow: none !important; }
+.app-theme .request-page .request-form__head { padding-bottom: 18px; }
+.app-theme .request-page .request-form__head h2 { margin-top: 0; }
+.app-theme .request-page .request-form textarea { min-height: 88px; }
+.app-theme .request-page .quote-optional { padding: 12px 0; border: 0; border-top: 1px solid #e6eae9; border-radius: 0; }
+.app-theme .request-page .appointment-fields { padding: 14px; }
+.app-theme .request-page .request-form > p.text-sm { color: #687370 !important; line-height: 1.5; }
+
+/* Two columns keep the full set of quote options visible. */
+.app-theme .request-page .request-shell { max-width: 900px; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.request-page .request-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px 24px; padding: clamp(22px, 2.5vw, 32px); border: 1px solid #e1e7e5; border-radius: 12px; }
+.app-theme .request-page .request-form > * { grid-column: 1 / -1; }
+.app-theme .request-page .request-form > .request-form__column { grid-column: auto; }
+.app-theme .request-page .quote-optional { padding: 14px 16px; border: 1px solid #dce3e1; border-radius: 8px; }
+@media (max-width: 700px) { :is([data-shell='workspace'], [data-shell='client']) .page-stage main.request-page .request-form { grid-template-columns: minmax(0, 1fr); } .app-theme .request-page .request-form > .request-form__column { grid-column: 1; } }
+.app-theme .request-page .request-provider { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+.app-theme .request-page .request-provider__avatar { display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%; background: #dcefeb; color: #075d5d !important; font-size: 18px; font-weight: 700; }
+.app-theme .request-page .request-provider__details { display: grid; gap: 4px; min-width: 0; }
+.app-theme .request-page .request-provider__name { color: #171717 !important; font-size: 16px; font-weight: 700; text-decoration: none; }
+.app-theme .request-page .request-provider__service { color: #687370 !important; font-size: 14px; }
+.app-theme .request-page .request-provider__link { margin-left: auto; color: #171717 !important; font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+:is([data-shell="workspace"], [data-shell="client"]) .page-stage main.request-page .request-provider__verified { color: #087f80 !important; font-weight: 600; }
+
+/* Simple date and time menus, rendered in a portal. */
+body > :is(.date-picker__popover, .time-picker__popover) { padding: 16px; border: 1px solid #dce4e2; border-radius: 10px; background: #fff; color: #222325; box-shadow: 0 12px 32px #18262626; font-family: Arial, sans-serif; }
+body > .date-picker__popover .date-picker__heading span, body > .time-picker__popover .time-picker__head { color: #687370; }
+body > .date-picker__popover .date-picker__heading strong { color: #222325; font-family: Arial, sans-serif; font-size: 18px; font-weight: 600; }
+body > .date-picker__popover .date-picker__nav button { border: 1px solid #e1e7e5; border-radius: 6px; background: #fff; color: #222325; }
+body > .date-picker__popover .date-picker__nav button:hover:not(:disabled) { background: #eef7f5; border-color: #aacdc6; }
+body > .date-picker__popover .date-picker__weekdays span { color: #687370; font-size: 12px; font-weight: 600; }
+body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid, .time-picker__grid) button { border: 1px solid transparent; border-radius: 6px; background: transparent; color: #222325; font-size: 14px; font-weight: 500; }
+body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid, .time-picker__grid) button:hover:not(:disabled), body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid, .time-picker__grid) button[data-active='true']:not(:disabled) { background: #e8f4f1; border-color: transparent; color: #075d5d; }
+body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid, .time-picker__grid) button[aria-selected='true'] { background: #087f80; color: #fff; }
+body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid, .time-picker__grid) button[aria-selected='true'][data-active='true'] { outline: 2px solid #a6d8cf; outline-offset: 2px; }
+body > .date-picker__popover .date-picker__grid button:disabled { background: transparent; color: #b8c0bd; }
+body > .date-picker__popover .date-picker__foot { color: #687370; font-size: 12px; }
+.activity-embedded-quotes .quotes-shell, .activity-embedded-bookings > div { max-width: none; }
+.activity-embedded-quotes .quote-sent { margin-bottom: 16px; }
+.activity-embedded-quotes .quote-sent + .mt-5, .activity-embedded-quotes > .quotes-shell > .mt-5 { margin-top: 0; }
+
+/* Quote requests inside Activity */
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-sent { display: flex; gap: 12px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid #cce7e1; border-radius: 8px; background: #f2faf7 !important; box-shadow: none !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-sent > span { width: 32px; height: 32px; border-radius: 50%; background: #dcefeb !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-sent svg { color: #087f80 !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-sent strong { font-size: 15px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-sent p { color: #52635e !important; font-size: 14px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card { padding: 22px; border: 1px solid #e2e9e7 !important; border-radius: 9px; background: #fff !important; box-shadow: none !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card__eyebrow { margin-bottom: 6px; color: #687370 !important; font-size: 11px; letter-spacing: .04em; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card__title h2 { font-family: Arial, sans-serif !important; font-size: 20px !important; font-weight: 700 !important; line-height: 1.25 !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card__status { padding: 6px 10px; border: 0; background: #edf5f3; color: #075d5d !important; font-size: 13px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card > p.text-emerald-300 { color: #596460 !important; font-size: 14px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card > p.font-editorial { color: #222325 !important; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-progress { margin-top: 20px; padding: 16px 0; border: 0 !important; border-top: 1px solid #e8edeb !important; border-bottom: 1px solid #e8edeb !important; border-radius: 0; background: transparent !important; box-shadow: none !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-progress > p { color: #687370 !important; font-size: 11px; letter-spacing: .04em; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-progress li { font-size: 13px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-contact .btn-secondary, .app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-withdraw { padding: 9px 13px; border: 1px solid #d2dcda; border-radius: 6px; background: #fff !important; color: #222325 !important; font-size: 14px; font-weight: 600; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-contact .btn-secondary:hover, .app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-withdraw:hover { background: #f4f8f7 !important; }
+@media (max-width: 600px) { .app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card { padding: 16px; } }
+
+/* Give bookings and quotes the full activity content width. */
+.app-theme .page-stage main.client-activity .client-activity__layout { grid-template-columns: minmax(0, 1fr); }
+.app-theme .page-stage main.client-activity .client-activity__aside { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 900px) { .app-theme .page-stage main.client-activity .client-activity__aside { grid-template-columns: minmax(0, 1fr); } }
+.app-theme .page-stage main.client-activity .client-activity__main { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 900px) { .app-theme .page-stage main.client-activity .client-activity__main { grid-template-columns: minmax(0, 1fr); } }
+.quote-client-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.quote-client-actions > div { margin-top: 0; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-client-actions > a { display: inline-flex; align-items: center; min-height: 40px; padding: 9px 13px; border: 1px solid #d2dcda; border-radius: 6px; background: #fff !important; color: #222325 !important; font-size: 14px; font-weight: 600; text-decoration: none; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-client-actions > a, .app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-client-actions .quote-withdraw { border-color: #087f80; background: #087f80 !important; color: #fff !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-client-actions > a:hover, .app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-client-actions .quote-withdraw:hover { background: #066b6c !important; }
+.quote-progress__steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin: 14px 0 0; padding: 0; list-style: none; }
+.quote-progress__steps li { display: flex; align-items: center; gap: 9px; min-width: 0; color: #687370; font-size: 14px; line-height: 1.35; }
+.quote-progress__marker { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border: 1px solid #d7e2df; border-radius: 50%; color: #687370; font-size: 12px; font-weight: 600; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quote-progress__steps li.is-complete .quote-progress__marker { border-color: #087f80; background: #087f80; color: #fff !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quote-progress__steps li.is-complete > span:last-child { color: #222325; font-weight: 600; }
+@media (max-width: 400px) { .quote-progress__steps { grid-template-columns: minmax(0, 1fr); } }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-progress > p { color: #171717 !important; font-weight: 700; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quote-progress__label { color: #171717 !important; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__verified { display: inline-flex; align-items: center; gap: 6px; margin: 16px 0 0; color: #087f80 !important; font-size: 13px; font-weight: 600; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__verified svg { color: #087f80 !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__details { display: grid; gap: 12px; margin-top: 16px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__detail-label { color: #687370 !important; font-size: 12px; font-weight: 600; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__description { margin: 5px 0 0; color: #222325 !important; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__meta { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__meta span { display: inline-flex; align-items: center; gap: 7px; color: #596460 !important; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__meta svg { flex: none; color: #687370 !important; }
+.quotation-card__verified { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 600; }
+.quotation-card__details { display: grid; gap: 12px; margin-top: 16px; }
+.quotation-card__detail-label { font-size: 12px; font-weight: 600; }
+.quotation-card__description { margin: 5px 0 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quotation-card__meta { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.quotation-card__meta span { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card .quotation-card__party { color: #171717 !important; font-size: 14px; font-weight: 400; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__verified { display: inline-flex; align-items: center; gap: 5px; margin: 14px 0 0; color: #087f80 !important; font-size: 13px; font-weight: 600; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__details { gap: 10px; margin-top: 14px; padding: 14px 16px; border: 1px solid #e6ecea; border-radius: 8px; background: #fafcfb; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__detail-label { color: #596460 !important; font-size: 13px; font-weight: 600; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__description { margin: 4px 0 0; font-size: 15px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__meta { gap: 8px 18px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__meta span { font-size: 13px; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quote-progress { border: 0 !important; padding: 12px 0; box-shadow: none !important; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .quotation-card__party .quotation-card__verified { margin: 0 0 0 10px; vertical-align: middle; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card__status { display: inline-flex; align-items: center; gap: 7px; padding: 4px 0; border: 0; border-radius: 0; background: transparent; color: #32504b !important; font-size: 13px; font-weight: 500; }
+.app-theme[data-shell='client'] .page-stage main.client-activity .activity-embedded-quotes .quotation-card__status::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #087f80; }

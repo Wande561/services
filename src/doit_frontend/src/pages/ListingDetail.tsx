@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon, MapPin, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon, MapPin, Star } from 'lucide-react';
 import FavoriteButton from '../components/FavoriteButton';
 import PresenceStatus from '../components/PresenceStatus';
 import { apiRequest } from '../utils/apiRequest';
@@ -43,11 +43,11 @@ export default function ListingDetail() {
       <div className="listing-detail__info">
         <div className="listing-detail__tags"><span>{categoryLabel(service.category)}</span><span><MapPin aria-hidden="true" /> {service.location}</span></div>
         <h1>{service.title}</h1>
-        <div className="listing-detail__provider"><div className="listing-detail__provider-icon"><Sparkles aria-hidden="true" /></div><div><span>PROVIDED BY</span><Link to={`/providers/${encodeURIComponent(service.providerId)}`}>{service.providerName} <ArrowRight aria-hidden="true" /></Link><PresenceStatus userId={service.providerId} /></div></div>
-        {service.verificationTier !== 'Basic' && <p className="listing-detail__verified">✓ {service.verificationTier === 'BusinessVerified' ? 'Business verified' : 'Identity verified'} provider</p>}
+        <div className="listing-detail__provider"><div><span>Your Atlas</span><Link to={`/providers/${encodeURIComponent(service.providerId)}`}>{service.providerName} <ArrowRight aria-hidden="true" /></Link><PresenceStatus userId={service.providerId} /></div></div>
+        {service.verificationTier !== 'Basic' && <p className="listing-detail__verified">✓ Verified</p>}
         {service.description && <div className="listing-detail__description"><h2>About this service</h2><p>{service.description}</p></div>}
         <div className="listing-detail__price"><span>ESTIMATED PRICE</span><strong>{formatListingPrice(service)}</strong></div>
-        <div className="listing-detail__actions">{currentUser?.profile?.role !== 'provider' && currentUser?.profile?.role !== 'admin' && <Link className="listing-detail__primary" to={bookingPath(service.id)}>Request a quote <ArrowRight aria-hidden="true" /></Link>}<Link className="listing-detail__reviews" to={reviewsPath(service.id)}>View reviews <ArrowRight aria-hidden="true" /></Link></div>
+        <div className="listing-detail__actions">{currentUser?.profile?.role !== 'provider' && currentUser?.profile?.role !== 'admin' && <Link className="listing-detail__primary" to={bookingPath(service.id)}>Request a quote <ArrowRight aria-hidden="true" /></Link>}<div className="listing-detail__review-summary"><div className="listing-detail__rating">{service.averageRating != null && service.reviewCount > 0 ? <><Star size={17} fill="currentColor" aria-hidden="true" /><strong>{service.averageRating.toFixed(1)}</strong><span>({service.reviewCount} {service.reviewCount === 1 ? 'review' : 'reviews'})</span></> : <span>No reviews yet</span>}</div><Link className="listing-detail__reviews" to={reviewsPath(service.id)}>View reviews <ArrowRight aria-hidden="true" /></Link></div></div>
         <div className="listing-detail__favorite"><FavoriteButton kind="listings" id={service.id} /></div>
       </div>
     </article>}

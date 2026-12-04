@@ -68,7 +68,7 @@ function bookingActions(booking: Booking, role: AccountRole) {
   return actions;
 }
 
-export default function Bookings() {
+export default function Bookings({ embedded = false }: { embedded?: boolean }) {
   const { currentUser } = useAuth();
   const role = currentUser?.profile?.role;
   const location = useLocation();
@@ -95,10 +95,11 @@ export default function Bookings() {
   });
 
   if (!role || role === 'admin') return null;
+  const Container = embedded ? 'div' : 'main';
   return (
-    <main className="min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6">
+    <Container className={embedded ? "activity-embedded-bookings" : "min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6"}>
       <div className="mx-auto max-w-4xl">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        {!embedded && <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <Link to={accountHome(role)} className="text-sm text-orange-300 hover:underline">← Dashboard</Link>
             <p className="workspace-eyebrow">YOUR WORKSPACE / APPOINTMENTS</p><h1 className="mt-2 text-3xl font-bold">{role === 'provider' ? 'Bookings' : 'My bookings'}</h1>
@@ -106,8 +107,9 @@ export default function Bookings() {
           {selectedBooking ? <Link to="/bookings" className="btn-secondary">All bookings</Link> : role === 'provider'
             ? <Link to="/provider-dashboard/hours" className="btn-secondary">Working hours</Link>
             : <Link to="/services" className="btn-secondary">Browse services</Link>}
-        </div>
+        </div>}
 
+        {embedded && selectedBooking && <Link to="/activity" className="client-activity__text-link">← All activity</Link>}
         {location.state?.bookingRequested && <p role="status" className="mb-4 text-green-300">Request sent.</p>}
         {bookings.isPending && <p role="status" className="text-gray-300">Loading bookings…</p>}
         {bookings.isError && (
@@ -144,6 +146,6 @@ export default function Bookings() {
           ))}
         </div>
       </div>
-    </main>
+    </Container>
   );
 }

@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AppContext';
 import PresenceStatus from '../components/PresenceStatus';
 import HistoryCard from '../components/HistoryCard';
 import AppointmentFields, { appointmentValue } from '../components/AppointmentFields';
-import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Image, WalletCards, CircleHelp, X } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Image, WalletCards, CircleHelp, X } from 'lucide-react';
 import { apiRequest } from '../utils/apiRequest';
 import { useViewedUpdates } from '../utils/useViewedUpdates';
 import { inboxKey, quoteMessagePath } from '../utils/inbox';
@@ -25,7 +25,7 @@ function QuoteProgress({ request }: { request: QuoteRequest }) {
     { label: 'Quote accepted', complete: accepted },
     { label: 'Booking created', complete: Boolean(request.booking) },
   ];
-  return <div className="quote-progress mt-4 rounded-xl border border-home-line bg-home-canvas/60 p-4"><p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Quote to booking</p><ol className="mt-3 grid gap-3 sm:grid-cols-4">{steps.map((step, index) => <li key={step.label} className="flex items-center gap-2 text-sm"><span aria-hidden="true" className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs ${step.complete ? 'border-emerald-300 bg-emerald-300 text-home-canvas' : 'border-home-line text-emerald-300/70'}`}>{step.complete ? '✓' : index + 1}</span><span className={step.complete ? 'text-home-text' : 'text-emerald-300/70'}>{step.label}</span></li>)}</ol>{request.status === 'RevisionRequested' && <p role="status" className="mt-3 text-sm text-amber-200">The client requested changes. The provider can send a revised quotation.</p>}{request.status === 'DepositPending' && <p role="status" className="mt-3 text-sm text-amber-200">The client accepted the quote. Confirm the deposit to finish setting up the booking.</p>}{closed && !withdrawn(request) && <p role="status" className="mt-3 text-sm text-amber-200">{request.status === 'Declined' ? 'This quotation was declined.' : 'The requested appointment time is unavailable.'}</p>}</div>;
+  return <div className="quote-progress mt-4 rounded-xl border border-home-line bg-home-canvas/60 p-4"><p className="quote-progress__label">Quote to booking</p><ol className="quote-progress__steps">{steps.map((step, index) => <li key={step.label} className={step.complete ? 'is-complete' : ''}><span aria-hidden="true" className="quote-progress__marker">{step.complete ? '✓' : index + 1}</span><span>{step.label}<span className="sr-only">{step.complete ? ', complete' : ', not complete'}</span></span></li>)}</ol>{request.status === 'RevisionRequested' && <p role="status" className="mt-3 text-sm text-amber-200">The client requested changes. The provider can send a revised quotation.</p>}{request.status === 'DepositPending' && <p role="status" className="mt-3 text-sm text-amber-200">The client accepted the quote. Confirm the deposit to finish setting up the booking.</p>}{closed && !withdrawn(request) && <p role="status" className="mt-3 text-sm text-amber-200">{request.status === 'Declined' ? 'This quotation was declined.' : 'The requested appointment time is unavailable.'}</p>}</div>;
 }
 function WithdrawRequest({ request }: { request: QuoteRequest }) {
   const cache = useQueryClient();
@@ -121,35 +121,36 @@ function DepositActions({ request, refresh }: { request: QuoteRequest; refresh: 
       {confirm.isError && <p role="alert" className="text-red-300">{confirm.error.message}</p>}
   </div>;
 }
-export default function Quotes() {
+export default function Quotes({ embedded = false }: { embedded?: boolean }) {
   const { currentUser } = useAuth(); const role = currentUser?.profile?.role; const query = useQuery(quotes(currentUser?.id ?? '')); const client = useQueryClient();
   const [params] = useSearchParams(); const selected = params.get('request'); const location = useLocation();
   const viewed = query.data?.filter(request => !selected || request.id === selected) ?? [];
   useViewedUpdates(currentUser?.id ?? '', 'quotes', viewed.map(request => request.id), viewed.flatMap(request => request.booking ? [request.booking.id] : []), query.dataUpdatedAt);
   const refresh = () => client.invalidateQueries({ queryKey: quoteKey });
-  return <main className="quotes-page min-h-screen px-5 py-12"><div className="quotes-shell mx-auto max-w-4xl"><div className="workspace-heading quotes-heading"><p>YOUR WORKSPACE / QUOTATIONS</p><h1>{role === 'provider' ? 'Quote requests' : 'My quotes'}</h1><span>{role === 'provider' ? 'Respond to quote requests.' : 'Follow your requests and review quotations from providers.'}</span></div>
-    {location.state?.sent && <div role="status" className="quote-sent"><span><CheckCircle2 aria-hidden="true" /></span><div><strong>Request sent!</strong><p>Your quote request was sent to the provider.</p></div></div>}
-    {selected && <Link to="/quotes" className="mt-3 inline-block text-sm text-emerald-300 underline">← All quotes</Link>}
+  const Container = embedded ? 'div' : 'main';
+  return <Container className={embedded ? "activity-embedded-quotes" : "quotes-page min-h-screen px-5 py-12"}><div className="quotes-shell mx-auto max-w-4xl">{!embedded && <div className="workspace-heading quotes-heading"><p>YOUR WORKSPACE / QUOTATIONS</p><h1>{role === 'provider' ? 'Quote requests' : 'My quotes'}</h1><span>{role === 'provider' ? 'Respond to quote requests.' : 'Follow your requests and review quotations from providers.'}</span></div>}
+    {!embedded && location.state?.sent && <div role="status" className="quote-sent"><span><CheckCircle2 aria-hidden="true" /></span><div><strong>Request sent!</strong><p>Your quote request was sent to the provider.</p></div></div>}
+    {selected && <Link to={embedded ? "/activity" : "/quotes"} className="mt-3 inline-block text-sm text-emerald-300 underline">← All quotes</Link>}
     {query.isPending && <p className="mt-5">Loading quotes…</p>}{query.isError && <p role="alert" className="mt-5 text-red-300">{query.error.message}</p>}
     {query.data?.filter(request => !selected || request.id === selected).length === 0 && <p className="mt-5 text-emerald-300">{selected ? 'Quote request not found.' : 'No quote requests yet.'}</p>}
     <div className="mt-5 space-y-5">{query.data?.filter(request => !selected || request.id === selected).map(request => <HistoryCard key={request.id} collapsed={request.status === 'Accepted' || request.status === 'Declined'} title={request.listing.title} subtitle={role === 'provider' ? request.client.user.name || 'Client' : request.provider.businessName || 'Provider'} status={request.booking ? 'Booking created' : withdrawn(request) ? 'Request withdrawn' : statuses[request.status]} initiallyOpen={!!selected}><article className="quote-request-card quotation-card rounded-xl border border-home-line bg-home-surface p-6">
-      <div className="quotation-card__title"><div><p className="quotation-card__eyebrow">QUOTATION REQUEST</p><h2>{request.listing.title}</h2></div>{request.status !== 'DepositPending' && <span className="quotation-card__status">{withdrawn(request) ? 'Request withdrawn' : statuses[request.status]}</span>}</div>
-      <p className="mt-2 text-sm text-emerald-300">{role === 'provider' ? `Client: ${request.client.user.name || 'Client'}` : `Provider: ${request.provider.businessName || 'Provider'}`}</p>
-      {role && role !== 'admin' && <div className="quote-contact"><PresenceStatus userId={role === 'provider' ? request.clientId : request.providerId} /><Link to={quoteMessagePath(request.id)} className="btn-secondary">Message {role === 'provider' ? 'client' : 'provider'}</Link></div>}
+      <div className="quotation-card__title"><div><h2>{request.listing.title}</h2></div>{request.status !== 'DepositPending' && <span className="quotation-card__status">{withdrawn(request) ? 'Request withdrawn' : statuses[request.status]}</span>}</div>
+      <p className="mt-2 text-sm quotation-card__party">{role === 'provider' ? `Client: ${request.client.user.name || 'Client'}` : `Atlas: ${request.provider.businessName || 'Atlas'}`}{role === 'client' && request.provider.verificationTier !== 'Basic' && <span className="quotation-card__verified"><CheckCircle2 size={15} aria-hidden="true" />Verified</span>}</p>
+      {role && role !== 'admin' && <div className="quote-contact"><PresenceStatus userId={role === 'provider' ? request.clientId : request.providerId} />{role === 'provider' && <Link to={quoteMessagePath(request.id)} className="btn-secondary">Message client</Link>}</div>}
       <QuoteProgress request={request} />
-      {role === 'client' && request.provider.verificationTier !== 'Basic' && <p className="mt-1 text-sm font-semibold text-emerald-300">{request.provider.verificationTier === 'IdentityVerified' ? '✓ Identity verified' : '✓ Business verified'}</p>}
+      
       {role === 'provider' && request.client.verificationTier === 'IdentityVerified' && <p className="mt-1 text-sm font-semibold text-emerald-300">✓ Identity verified client</p>}
       {role === 'provider' && request.clientRating && <p className="mt-1 text-sm text-emerald-300">Client rating: {request.clientRating.reviewCount ? `${request.clientRating.averageRating?.toFixed(1)} out of 5 · ${request.clientRating.reviewCount} ${request.clientRating.reviewCount === 1 ? 'review' : 'reviews'}` : 'No ratings yet'}</p>}
-      <p className="mt-3 whitespace-pre-wrap font-editorial text-xl text-white">{request.description}</p><p className="mt-2 text-sm text-emerald-300">Preferred: {quoteTime(request.preferredAt)} · Location: {request.location}</p>
+      <div className="quotation-card__details"><div><span className="quotation-card__detail-label">Request details</span><p className="quotation-card__description">{request.description}</p></div><div className="quotation-card__meta"><span><CalendarDays size={16} aria-hidden="true" />{quoteTime(request.preferredAt)}</span><span><MapPin size={16} aria-hidden="true" />{request.location}</span></div></div>
       {request.additionalInfo && <p className="mt-2 whitespace-pre-wrap text-sm text-emerald-300">Additional information: {request.additionalInfo}</p>}
       {request.photos.length > 0 && <div className="quote-photos">{request.photos.map((photo, index) => <a key={photo.id} href={`/api/quotes/${request.id}/photos/${photo.id}`} target="_blank" rel="noreferrer" className="quote-photo"><img src={`/api/quotes/${request.id}/photos/${photo.id}`} alt={photo.isListingReference ? 'Listing photo chosen as reference' : `Client photo ${index + 1}`} /><span><Image size={14} aria-hidden="true" />{photo.isListingReference ? 'Listing reference' : 'Client photo'}<ArrowUpRight size={14} aria-hidden="true" /></span></a>)}</div>}
       {request.changeRequest && <p className="mt-3 whitespace-pre-wrap text-sm text-emerald-300">Requested changes: {request.changeRequest}</p>}
       {request.versions.map((version, index) => <details key={version.id} open={index === 0} className="mt-4 border-t border-home-line pt-4"><summary className="cursor-pointer font-editorial text-xl text-white">Quotation {version.version}{index === 0 ? ' · Latest' : ''}</summary><div className="mt-3"><QuoteDetails version={version} request={request} role={role === 'client' || role === 'provider' ? role : undefined} refresh={refresh} latest={index === 0} /></div></details>)}
       {role === 'provider' && (request.status === 'Pending' || request.status === 'RevisionRequested') && <OfferForm request={request} refresh={refresh} />}
-      {role === 'client' && request.status === 'Pending' && request.versions.length === 0 && <WithdrawRequest request={request} />}
+      {role === 'client' && <div className="quote-client-actions"><Link to={quoteMessagePath(request.id)} className="btn-secondary">Message Atlas</Link>{request.status === 'Pending' && request.versions.length === 0 && <WithdrawRequest request={request} />}</div>}
       {role === 'client' && request.status === 'Quoted' && request.versions[0] && <ResponseForm request={request} refresh={refresh} />}
       {request.status === 'SlotUnavailable' && <p className="mt-4 text-sm text-red-300">This appointment is no longer available. Please contact the other party about a new time or any payment made.</p>}
       {request.status === 'Accepted' && <div className="quote-booked"><span><CheckCircle2 size={18} aria-hidden="true" /> Quotation accepted</span>{request.booking ? <Link className="dashboard-view-link" to={`/bookings?booking=${encodeURIComponent(request.booking.id)}`}>View booking <ArrowUpRight size={15} aria-hidden="true" /></Link> : <p>This quote was accepted before booking creation was enabled.</p>}</div>}
     </article></HistoryCard>)}</div>
-  </div></main>;
+  </div></Container>;
 }

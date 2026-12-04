@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Check, ChevronDown, Clock3 } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { sastInputTime } from '../utils/quotes';
 import DatePicker from './DatePicker';
 
@@ -49,7 +49,7 @@ function TimePicker({ name, label, count, initial }: { name: string; label: stri
   return <div className="time-picker">
     <select ref={control} className="time-picker__native" name={name} value={value} onChange={event => setValue(event.target.value)} onFocus={() => trigger.current?.focus()} required aria-label={`Appointment ${label.toLowerCase()}`} aria-hidden="true" tabIndex={-1}><option value="" />{initial && !options.includes(Number(initial)) && <option value={initial}>{initial}</option>}{options.map(option => <option key={option} value={pad(option)}>{pad(option)}</option>)}</select>
     <button ref={trigger} type="button" className="time-picker__trigger" role="combobox" aria-required="true" aria-label={`Appointment ${label.toLowerCase()}${value ? `: ${value}` : ''}`} aria-expanded={open} aria-controls={`${id}-list`} aria-activedescendant={open ? `${id}-${active}` : undefined} aria-haspopup="listbox" onClick={() => open ? setOpen(false) : show()} onKeyDown={keydown}><span>{value || label}</span><ChevronDown size={16} aria-hidden="true" /></button>
-    {open && createPortal(<div ref={list} className={`time-picker__popover ${position.above ? 'is-above' : ''}`} style={{ left: position.left, top: position.top, width: position.width }}><div className="time-picker__head"><span><Clock3 size={15} aria-hidden="true" /> SELECT {label.toUpperCase()}</span><small>24 HOUR</small></div><div id={`${id}-list`} role="listbox" aria-label={`Choose ${label.toLowerCase()}`} className={`time-picker__grid ${count === 24 ? 'is-hours' : 'is-minutes'}`}>{options.map((option, i) => <button key={option} id={`${id}-${i}`} type="button" role="option" aria-selected={value === pad(option)} tabIndex={-1} data-active={active === i} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}>{pad(option)}{value === pad(option) && <Check size={11} aria-hidden="true" />}</button>)}</div></div>, document.body)}
+    {open && createPortal(<div ref={list} className={`time-picker__popover ${position.above ? 'is-above' : ''}`} style={{ left: position.left, top: position.top, width: position.width }}><div id={`${id}-list`} role="listbox" aria-label={`Choose ${label.toLowerCase()}`} className={`time-picker__grid ${count === 24 ? 'is-hours' : 'is-minutes'}`}>{options.map((option, i) => <button key={option} id={`${id}-${i}`} type="button" role="option" aria-selected={value === pad(option)} tabIndex={-1} data-active={active === i} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}>{pad(option)}{value === pad(option) && <Check size={11} aria-hidden="true" />}</button>)}</div></div>, document.body)}
   </div>;
 }
 export default function AppointmentFields({ prefix, minDate, defaultValue }: { prefix: string; minDate: string; defaultValue?: string }) {

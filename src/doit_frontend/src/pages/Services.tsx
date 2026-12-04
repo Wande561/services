@@ -1,14 +1,25 @@
 import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Grid2X2, Home, MapPin, SlidersHorizontal, Star } from 'lucide-react';
+import { ArrowRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Home, SlidersHorizontal, Star } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ServiceCategoryIcon } from '../components/ServiceCategoryIcon';
+import FavoriteButton from '../components/FavoriteButton';
 import { useAuth } from '../contexts/AppContext';
 import { ServiceCategoryEnum, type ServiceListing } from '../types';
-import { catalogListings, formatListingPrice } from '../utils/serviceListings';
+import { catalogListings } from '../utils/serviceListings';
 import { categoryLabel } from '../utils/serviceUtils';
+import { reviewsPath } from '../utils/reviews';
 
 const categories = Object.values(ServiceCategoryEnum);
+const categoryPhotos: Partial<Record<ServiceCategoryEnum, string>> = {
+  [ServiceCategoryEnum.Plumbing]: '/landing-plumbing.jpg',
+  [ServiceCategoryEnum.HairStyling]: '/landing-hairstyling.jpg',
+  [ServiceCategoryEnum.HouseCleaning]: '/landing-house-cleaning.jpg',
+  [ServiceCategoryEnum.Electrical]: '/landing-electrical.jpg',
+  [ServiceCategoryEnum.Gardening]: '/landing-gardening.jpg',
+  [ServiceCategoryEnum.PetGrooming]: '/landing-pet-grooming.jpg',
+  [ServiceCategoryEnum.PersonalTraining]: '/landing-personal-training.jpg',
+};
 const ratingOptions = [{ value: '', label: 'Any rating' }, { value: '4.5', label: '4.5+' }, { value: '4', label: '4+' }, { value: '3', label: '3+' }];
 
 function initials(name: string) {
@@ -16,7 +27,7 @@ function initials(name: string) {
 }
 
 function startingPrice(listing: ServiceListing) {
-  return formatListingPrice(listing).replace(/\s+(per|an)\s+.*$/i, '');
+  return `R ${new Intl.NumberFormat('en-ZA', { minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(listing.priceCents / 100)}`;
 }
 
 function ServiceCard({ listing }: { listing: ServiceListing }) {
@@ -25,10 +36,9 @@ function ServiceCard({ listing }: { listing: ServiceListing }) {
   const verified = listing.verificationTier && listing.verificationTier !== 'Basic';
   const topRated = !verified && listing.reviewCount >= 5 && (listing.averageRating ?? 0) >= 4.5;
   return <article className="services-card">
-    <Link to={href} className="services-card__cover" aria-label={`View ${listing.title}`}>
+    <div className="services-card__visual"><Link to={href} className="services-card__cover" aria-label={`View ${listing.title}`}>
       {photo ? <img src={`/api/services/photos/${encodeURIComponent(photo)}`} alt={`${listing.title} service`} loading="lazy" /> : <span className="services-card__placeholder"><ServiceCategoryIcon category={listing.category} /><span>{categoryLabel(listing.category)}</span></span>}
-      <span className="services-card__heart" aria-hidden="true">♡</span>
-    </Link>
+    </Link><div className="services-card__heart"><FavoriteButton kind="listings" id={listing.id} /></div></div>
     <div className="services-card__body">
       <div className="services-card__seller">
         <span className="services-card__avatar" aria-hidden="true">{initials(listing.providerName)}</span>
@@ -37,9 +47,9 @@ function ServiceCard({ listing }: { listing: ServiceListing }) {
         {topRated && <span className="services-card__badge services-card__badge--top">Top rated</span>}
       </div>
       <Link to={href} className="services-card__title">{listing.title}</Link>
-      <p className="services-card__rating">{listing.averageRating != null ? <><Star size={12} fill="currentColor" aria-hidden="true" /><strong>{listing.averageRating.toFixed(1)}</strong><span>({listing.reviewCount})</span></> : <span>New</span>}</p>
+      {listing.description && <p className="services-card__description">{listing.description}</p>}
+      <Link to={reviewsPath(listing.id)} className="services-card__rating">{listing.averageRating != null ? <><Star size={14} fill="currentColor" aria-hidden="true" /><strong>{listing.averageRating.toFixed(1)}</strong><span>({listing.reviewCount})</span></> : <span>No reviews yet</span>}</Link>
       <p className="services-card__price"><span>From</span> <strong>{startingPrice(listing)}</strong></p>
-      <p className="services-card__note"><MapPin size={12} aria-hidden="true" />{listing.location}</p>
     </div>
   </article>;
 }
@@ -86,25 +96,24 @@ export default function Services() {
   return <main className="services-page">
     <div className="services-shell">
       <nav className="services-breadcrumb" aria-label="Breadcrumb">
-        <Link to="/" aria-label="Home"><Home size={13} aria-hidden="true" /></Link>
-        <ChevronRight size={12} aria-hidden="true" />
+        <Link to="/" aria-label="Home"><Home size={16} strokeWidth={1.8} aria-hidden="true" /></Link>
+        <span className="services-breadcrumb__separator" aria-hidden="true">/</span>
         <Link to="/services">Services</Link>
-        <ChevronRight size={12} aria-hidden="true" />
+        <span className="services-breadcrumb__separator" aria-hidden="true">/</span>
         <span>{selectedCategory ? categoryLabel(selectedCategory) : 'All services'}</span>
       </nav>
 
       <header className="services-head">
-        <h1>{selectedCategory ? categoryLabel(selectedCategory) : 'Find a service provider.'}</h1>
-        <p>Find the best local services for the job you need.<span className="services-head__divider" aria-hidden="true" /><Link to="/#how-title">How Atlasveld works</Link></p>
+        <h1>{selectedCategory ? categoryLabel(selectedCategory) : 'Find an Atlas'}</h1>
+        <p>Find the best local services for the job you need.</p>
       </header>
 
+      <div className="services-categories-controls"><button type="button" className="services-cat-arrow" aria-label="Scroll categories left" onClick={() => scrollCategories(-1)}><ChevronLeft size={17} aria-hidden="true" /></button><button type="button" className="services-cat-arrow" aria-label="Scroll categories right" onClick={() => scrollCategories(1)}><ChevronRight size={17} aria-hidden="true" /></button></div>
       <div className="services-categories-wrap">
-        <button type="button" className="services-cat-arrow" aria-label="Scroll categories left" onClick={() => scrollCategories(-1)}><ChevronLeft size={17} aria-hidden="true" /></button>
         <div className="services-categories" ref={scroller}>
-          <button type="button" className={`services-cat${!selectedCategory ? ' is-active' : ''}`} onClick={() => update('category', '')}><span className="services-cat__icon"><Grid2X2 size={22} aria-hidden="true" /></span>All services</button>
-          {categories.map(category => <button key={category} type="button" className={`services-cat${selectedCategory === category ? ' is-active' : ''}`} onClick={() => update('category', category)}><span className="services-cat__icon"><ServiceCategoryIcon category={category} /></span>{categoryLabel(category)}</button>)}
+          <button type="button" className={`services-cat${!selectedCategory ? ' is-active' : ''}`} onClick={() => update('category', '')}><span className="services-cat__icon"><img src="/landing-service-gallery.png" alt="" /></span>All services</button>
+          {categories.map(category => <button key={category} type="button" className={`services-cat${selectedCategory === category ? ' is-active' : ''}`} onClick={() => update('category', category)}><span className="services-cat__icon">{categoryPhotos[category] ? <img src={categoryPhotos[category]} alt="" /> : <ServiceCategoryIcon category={category} />}</span>{categoryLabel(category)}</button>)}
         </div>
-        <button type="button" className="services-cat-arrow" aria-label="Scroll categories right" onClick={() => scrollCategories(1)}><ChevronRight size={17} aria-hidden="true" /></button>
       </div>
 
       <div className="services-toolbar">
