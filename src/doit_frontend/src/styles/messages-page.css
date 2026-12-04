@@ -80,3 +80,51 @@
   .messages-pane .message-panel { min-height: 60vh; }
   .messages-overview { grid-column: auto; border-left: 0; }
 }
+
+/* Keep the inbox aligned with the floating navigation and free of overlays. */
+.app-theme .page-stage main.messages-page { width: min(1440px, calc(100% - 48px)) !important; max-width: 1440px !important; margin: 24px auto 36px !important; padding: 0 !important; }
+.app-theme .messages-page .messages-shell { border: 1px solid #e2e8e6; border-radius: 12px; overflow: hidden; }
+.app-theme .messages-page .messages-shell--active { height: calc(100vh - 160px); min-height: 560px; }
+.app-theme .messages-page .messages-sidebar__head { min-height: 76px; padding: 18px 20px; }
+.app-theme .messages-page .messages-filters { padding: 0 20px 16px; }
+.app-theme .messages-page .messages-pane .message-panel > header { min-height: 76px; }
+.app-theme .messages-page .messages-pane .message-panel form textarea { min-height: 64px; font-size: 15px; line-height: 1.5; }
+.app-theme .messages-page .messages-pane .message-panel form .btn-primary:not(:disabled) { background: #087f80 !important; color: #fff !important; }
+@media (max-width: 1050px) { .app-theme .messages-page .messages-shell--active { height: auto; } }
+@media (max-width: 760px) { .app-theme .page-stage main.messages-page { width: calc(100% - 24px) !important; margin: 16px auto 24px !important; } .app-theme .messages-page .messages-sidebar__head { min-height: 64px; } }
+.app-theme .messages-page .messages-sidebar__head { border-bottom: 1px solid #e8eceb; }
+.app-theme .messages-page .messages-filters { padding-top: 16px; border-bottom: 1px solid #e8eceb; }
+.app-theme .messages-page .messages-sidebar__body { padding-top: 4px; }
+.app-theme .messages-page .messages-thread-list { gap: 0; }
+.app-theme .messages-page .messages-thread + .messages-thread { border-top: 1px solid #e8eceb; border-radius: 0; }
+.app-theme .messages-page .messages-filters button { border-color: #087f80; }
+.app-theme .messages-page .messages-sidebar__tools button, .app-theme .messages-page .messages-sidebar__tools button svg, .app-theme .messages-page .messages-thread__time { color: #087f80 !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-sidebar__tools button svg { color: #008080 !important; stroke: #008080 !important; opacity: 1; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-thread__time { color: #008080 !important; opacity: 1; }
+
+/* Teal inbox background */
+.app-theme .page-stage main.messages-page :is(.messages-shell, .messages-sidebar, .messages-pane, .message-panel, .message-panel > header, .message-panel > div, .message-panel form, .messages-overview) { background: #087f80 !important; }
+.app-theme .page-stage main.messages-page .messages-shell { border-color: #087f80; }
+.app-theme .page-stage main.messages-page :is(.messages-sidebar__head, .messages-sidebar, .messages-filters, .messages-thread + .messages-thread, .message-panel > header, .message-panel form, .messages-overview, .messages-overview__section) { border-color: #ffffff52 !important; }
+.app-theme[data-shell] .page-stage main.messages-page :is(.messages-sidebar__head h1, .messages-sidebar__tools button svg, .messages-thread__name strong, .messages-thread__preview, .messages-thread__time, .messages-overview h2, .messages-overview h3, .messages-overview p, .messages-overview a, .messages-overview__person strong, .message-panel > header h2) { color: #fff !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-sidebar__tools button svg { stroke: #fff !important; }
+.app-theme .page-stage main.messages-page :is(.messages-thread:hover .messages-thread__link, .messages-thread.is-active .messages-thread__link) { background: #ffffff24; }
+.app-theme .page-stage main.messages-page .messages-filters button { border-color: #fff; background: #fff; color: #075d5d !important; }
+.app-theme .page-stage main.messages-page .messages-filters button.is-active { background: #d7efeb; }
+.app-theme .page-stage main.messages-page .messages-thread__avatar { background: #d7efeb; color: #075d5d !important; }
+.app-theme .page-stage main.messages-page .messages-pane .message-panel form textarea { background: #fff !important; color: #182626 !important; }
+.app-theme[data-shell] .page-stage main.messages-page :is(.message-panel__contact, .messages-overview__person) > :is(span, div) { color: #fff !important; }
+.app-theme[data-shell] .page-stage main.messages-page :is(.message-panel__contact, .messages-overview__person) :is(.text-xs, .text-gray-400, .text-emerald-300) { color: #e3f5f1 !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-sidebar__head { background: #087f80 !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-pane .message-panel form textarea { background: #087f80 !important; border-color: #b4ded8 !important; color: #fff !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-pane .message-panel form textarea::placeholder { color: #e3f5f1 !important; opacity: 1; }
+.app-theme[data-shell] .page-stage main.messages-page .message-panel__star { background: #087f80 !important; border-color: #b4ded8; }
+.app-theme[data-shell] .page-stage main.messages-page .message-panel__star svg { color: #fff !important; }
+.app-theme[data-shell] .page-stage main.messages-page :is(.messages-sidebar__head, .messages-sidebar, .messages-filters, .messages-thread + .messages-thread, .message-panel > header, .message-panel form, .messages-overview, .messages-overview__section) { border-color: #171717 !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview { padding: 0 20px 24px; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview h2 { display: flex; align-items: center; min-height: 76px; margin: 0 0 20px; border-bottom: 1px solid #171717; color: #fff !important; font-size: 18px; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview__section { margin: 0 0 20px; padding: 0 0 20px; border-bottom: 1px solid #171717; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview__section:last-child { margin-bottom: 0; border-bottom: 0 !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview__section h3 { margin: 0 0 12px; color: #fff !important; font-size: 15px; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview__section :is(p, a, strong) { color: #fff !important; }
+.app-theme[data-shell] .page-stage main.messages-page .messages-overview__person :is(.text-xs, .text-gray-400, .text-emerald-300) { color: #e3f5f1 !important; }
