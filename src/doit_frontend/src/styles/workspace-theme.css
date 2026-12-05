@@ -931,23 +931,13 @@ textarea { resize: none !important; }
 .app-theme .page-stage main.notifications-page .notifications-header .notifications-intro { margin-top: 8px; color: #687370 !important; font-size: 15px; line-height: 1.5; }
 :is([data-shell='workspace'], [data-shell='client']) .page-stage main.notifications-page .notifications-header .btn-secondary { min-height: 40px; padding: 9px 14px; border: 1px solid #b9c4c1 !important; border-radius: 7px; background: #fff !important; color: #224f10 !important; font-size: 14px; font-weight: 600; }
 .app-theme .page-stage main.notifications-page .notifications-header .btn-secondary:disabled { color: #8c9991 !important; opacity: .65; }
-.app-theme .page-stage main.notifications-page .notifications-empty { display: flex; align-items: center; gap: 15px; padding: 22px; border: 1px solid #d8e0dd; border-radius: 9px; background: #fff; }
-.app-theme .page-stage main.notifications-page .notifications-empty__icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #eaf2e6; }
-.app-theme .page-stage main.notifications-page .notifications-empty__icon svg { width: 21px; height: 21px; color: #224f10 !important; }
-.app-theme .page-stage main.notifications-page .notifications-empty strong { color: #171717 !important; font-size: 16px; font-weight: 700; }
-.app-theme .page-stage main.notifications-page .notifications-empty p { margin: 5px 0 0; color: #687370 !important; font-size: 14px; line-height: 1.4; }
 .app-theme .page-stage main.notifications-page .notifications-list { border: 1px solid #d8e0dd; border-radius: 9px; }
 :is([data-shell='workspace'], [data-shell='client']) .page-stage main.notifications-page .notifications-list li { border-bottom: 1px solid #e1e7e3 !important; border-radius: 0; background: #fff !important; box-shadow: none !important; }
 .app-theme .page-stage main.notifications-page .notifications-list li:last-child { border-bottom: 0 !important; }
 .app-theme .page-stage main.notifications-page .notifications-list li > a > svg { background: #eaf2e6; color: #224f10 !important; }
 .app-theme .page-stage main.notifications-page .notifications-list li > button { color: #224f10 !important; font-size: 13px; }
-@media (max-width: 600px) { .app-theme .page-stage main.notifications-page { width: calc(100% - 32px); padding: 24px 0 56px; } .app-theme .page-stage main.notifications-page .notifications-header { align-items: flex-start; } .app-theme .page-stage main.notifications-page .notifications-header .btn-secondary { min-height: 38px; } .app-theme .page-stage main.notifications-page .notifications-empty { padding: 18px; } }
+@media (max-width: 600px) { .app-theme .page-stage main.notifications-page { width: calc(100% - 32px); padding: 24px 0 56px; } .app-theme .page-stage main.notifications-page .notifications-header { align-items: flex-start; } .app-theme .page-stage main.notifications-page .notifications-header .btn-secondary { min-height: 38px; } }
 
-/* Notifications: a calmer, more intentional empty state */
+/* Notifications header */
 .app-theme .page-stage main.notifications-page .notifications-header { border-bottom: 0; margin-bottom: 12px; }
-.app-theme .page-stage main.notifications-page .notifications-empty { min-height: 290px; flex-direction: column; justify-content: center; gap: 18px; padding: 48px 24px; text-align: center; border: 1px solid #e0e8dc; border-radius: 16px; background: #f7faf5; }
-.app-theme .page-stage main.notifications-page .notifications-empty__icon { width: 68px; height: 68px; background: #e4efdf; }
-.app-theme .page-stage main.notifications-page .notifications-empty__icon svg { width: 29px; height: 29px; stroke-width: 1.7; }
-.app-theme .page-stage main.notifications-page .notifications-empty strong { display: block; font-size: 19px; }
-.app-theme .page-stage main.notifications-page .notifications-empty p { margin-top: 8px; font-size: 15px; }
-@media (max-width: 600px) { .app-theme .page-stage main.notifications-page .notifications-header { gap: 16px; padding-bottom: 18px; } .app-theme .page-stage main.notifications-page .notifications-empty { min-height: 250px; padding: 36px 20px; } }
+@media (max-width: 600px) { .app-theme .page-stage main.notifications-page .notifications-header { gap: 16px; padding-bottom: 18px; } }

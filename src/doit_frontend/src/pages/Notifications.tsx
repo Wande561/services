@@ -58,11 +58,6 @@ export default function Notifications() {
         {read.isError && <p role="alert" className="mb-3 text-red-300">{read.error.message}</p>}
         {quoteReadAll.isError && <p role="alert" className="mb-3 text-red-300">{quoteReadAll.error.message}</p>}
         {reliabilityReadAll.isError && <p role="alert" className="mb-3 text-red-300">{reliabilityReadAll.error.message}</p>}
-        {alerts.isSuccess && quoteNotices.isSuccess && reliability.isSuccess && items.length === 0 && quoteNotices.data.length === 0 && reliability.data.alerts.length === 0 && (
-          <div className="notifications-empty">
-            <span className="notifications-empty__icon"><Bell aria-hidden="true" /></span><div><strong>You’re all caught up</strong><p>When there’s an update, you’ll find it here.</p></div>
-          </div>
-        )}
         {quoteNotices.isError && <p role="alert" className="mb-3 text-red-300">Could not load quote notifications. <button type="button" className="underline" onClick={() => quoteNotices.refetch()}>Try again</button></p>}
         {reliability.isError && <p role="alert" className="mb-3 text-red-300">Could not load reliability updates.</p>}
         {(items.length > 0 || (quoteNotices.data?.length ?? 0) > 0 || (reliability.data?.alerts.length ?? 0) > 0) && <ul className="notifications-list">
