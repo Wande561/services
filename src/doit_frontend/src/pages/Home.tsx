@@ -1,5 +1,5 @@
 import LandingFooter from '../components/LandingFooter';
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronRight, MapPin, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronRight, MapPin, MessageCircle, Menu, X, Search, BriefcaseBusiness, CircleHelp, LogIn } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
@@ -40,6 +40,7 @@ const landingCategoryReplacements: Partial<Record<ServiceCategoryEnum, string>> 
 export default function Home() {
   const { currentUser, isLoading } = useAuth();
   const [openMenu, setOpenMenu] = useState<'services' | 'providers' | 'learn' | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [landingRole, setLandingRole] = useState<'client' | 'provider'>('client');
   const [howAudience, setHowAudience] = useState<'hiring' | 'work'>('hiring');
   const [category, setCategory] = useState<ServiceCategoryEnum>(ServiceCategoryEnum.Plumbing);
@@ -47,7 +48,29 @@ export default function Home() {
   const offerButton = useRef<HTMLButtonElement>(null);
   const getStartedButton = useRef<HTMLAnchorElement>(null);
   const photoContainer = useRef<HTMLDivElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (currentUser && pendingQuote) sessionStorage.removeItem('pendingQuote'); }, [currentUser, pendingQuote]);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const drawer = mobileMenuRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    drawer?.querySelector<HTMLButtonElement>('button')?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setMobileMenuOpen(false); return; }
+      if (event.key !== 'Tab' || !drawer) return;
+      const items = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)'));
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items[items.length - 1].focus(); }
+      else if (!event.shiftKey && document.activeElement === items[items.length - 1]) { event.preventDefault(); items[0].focus(); }
+    };
+    const desktop = window.matchMedia('(min-width: 761px)');
+    const closeOnDesktop = () => { if (desktop.matches) setMobileMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); desktop.removeEventListener('change', closeOnDesktop); mobileTriggerRef.current?.focus(); };
+  }, [mobileMenuOpen]);
   useEffect(() => {
     const container = photoContainer.current;
     const offer = offerButton.current;
@@ -75,12 +98,17 @@ export default function Home() {
   if (isLoading) return <main className="landing-loading" role="status">Loading ATLASVELD…</main>;
   if (currentUser) return <Navigate to={currentUser.isVerificationAdmin && currentUser.profile ? '/admin' : pendingQuote ? accountDestination(currentUser.profile?.role, new URLSearchParams(pendingQuote)) : accountHome(currentUser.profile?.role)} replace />;
   return <div className="landing-page"><header className="landing-nav"><nav aria-label="Welcome navigation" className="landing-nav__links" onKeyDown={event => { if (event.key === 'Escape') setOpenMenu(null); }}>
+        <button ref={mobileTriggerRef} type="button" className="landing-mobile-trigger" aria-label="Open navigation" aria-expanded={mobileMenuOpen} aria-controls="landing-mobile-navigation" onClick={() => { setOpenMenu(null); setMobileMenuOpen(true); }}><Menu aria-hidden="true" /></button>
         <div className="landing-menu-buttons">{([{ id: 'services', label: 'Find services' }, { id: 'providers', label: 'Offer services' }, { id: 'learn', label: 'How it works' }] as const).map(item => <button ref={item.id === 'providers' ? offerButton : undefined} key={item.id} type="button" className="landing-menu-trigger" aria-expanded={openMenu === item.id} aria-controls={`landing-menu-${item.id}`} onClick={() => setOpenMenu(openMenu === item.id ? null : item.id)}>{item.label}<ChevronDown size={14} aria-hidden="true" /></button>)}</div>
         <Link to="/" className="landing-nav__brand"><span className="atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span></Link><div className="landing-nav__actions"><Link to="/signin" className="landing-nav__signin">Sign in</Link><Link ref={getStartedButton} to="/signin?role=client" className="landing-nav__join">Get started <ArrowRight size={15} aria-hidden="true" /></Link><Link to="/complaints" className="landing-nav__support">Help &amp; support</Link></div>
         {openMenu && <div id={`landing-menu-${openMenu}`} className="landing-mega">
           {openMenu === 'services' ? <><div className="landing-mega__categories"><p>CATEGORIES</p>{Object.values(ServiceCategoryEnum).map(item => <button key={item} type="button" className={category === item ? 'is-selected' : ''} onMouseEnter={() => setCategory(item)} onFocus={() => setCategory(item)} onClick={() => setCategory(item)} aria-pressed={category === item}>{categoryLabel(item)}<ChevronRight size={15} aria-hidden="true" /></button>)}</div><div className="landing-mega__content"><p>FIND A SERVICE</p><h2>{categoryLabel(category)}</h2><span>Browse providers and request a quote.</span><Link to={`/signin?${new URLSearchParams({ role: 'client', category })}`}>Browse {categoryLabel(category)} <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/signin?role=client">Browse all services <ArrowRight size={15} aria-hidden="true" /></Link></div></> : openMenu === 'providers' ? <><div className="landing-mega__intro"><p>FOR PROVIDERS</p><h2>Offer your services</h2><span>List your services and respond to client requests.</span></div><div className="landing-mega__content"><p>GET STARTED</p><Link to="/signin?role=provider">Create a provider account <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/signin">Sign in to your account <ArrowRight size={15} aria-hidden="true" /></Link></div></> : <><div className="landing-mega__intro"><p>ABOUT ATLASVELD</p><h2>Find and offer services</h2><span>Browse services, request quotes and manage bookings.</span></div><div className="landing-mega__content"><p>LEARN MORE</p><a href="#how-title" onClick={() => setOpenMenu(null)}>How to book a service <ArrowRight size={15} aria-hidden="true" /></a><a href="#how-title" onClick={() => { setHowAudience('work'); setOpenMenu(null); }}>For service providers <ArrowRight size={15} aria-hidden="true" /></a></div></>}
         </div>}
-      </nav></header><main className="landing-wrap">
+      </nav></header>{mobileMenuOpen && <div className="landing-mobile-overlay" onClick={() => setMobileMenuOpen(false)}><div id="landing-mobile-navigation" ref={mobileMenuRef} className="landing-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" onClick={event => event.stopPropagation()}>
+        <div className="landing-mobile-drawer__head"><Link to="/" className="landing-mobile-drawer__brand atlas-wordmark" onClick={() => setMobileMenuOpen(false)}>ATLAS<span className="atlas-wordmark__v">V</span>ELD</Link><button type="button" aria-label="Close navigation" onClick={() => setMobileMenuOpen(false)}><X aria-hidden="true" /></button></div>
+        <nav className="landing-mobile-drawer__links" aria-label="Mobile navigation"><Link to="/signin?role=client" onClick={() => setMobileMenuOpen(false)}><Search aria-hidden="true" />Find services</Link><Link to="/signin?role=provider" onClick={() => setMobileMenuOpen(false)}><BriefcaseBusiness aria-hidden="true" />Offer services</Link><a href="#how-title" onClick={() => { setHowAudience('hiring'); setMobileMenuOpen(false); }}><CircleHelp aria-hidden="true" />How it works</a><Link to="/complaints" onClick={() => setMobileMenuOpen(false)}><MessageCircle aria-hidden="true" />Help &amp; support</Link></nav>
+        <div className="landing-mobile-drawer__footer"><Link to="/signin?role=client" className="landing-mobile-drawer__join" onClick={() => setMobileMenuOpen(false)}>Get started</Link><Link to="/signin" className="landing-mobile-drawer__signin" onClick={() => setMobileMenuOpen(false)}><LogIn aria-hidden="true" />Sign in</Link></div>
+      </div></div>}<main className="landing-wrap">
     <section className="landing-hero">
       <div className="landing-hero__copy"><div className="landing-actions"><div className="landing-role-toggle" role="group" aria-label="Choose how to use ATLASVELD"><button type="button" aria-pressed={landingRole === 'client'} onClick={() => setLandingRole('client')}>Find a service</button><button type="button" aria-pressed={landingRole === 'provider'} onClick={() => setLandingRole('provider')}>Offer your services</button></div></div><h1 className="landing-hero__headline">The right person is<br />already nearby.</h1><p className="landing-lead">{landingRole === 'client' ? <><span className="landing-inline-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span> helps you find them before your weekend disappears.</> : <><span className="landing-inline-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span> puts your work in front of the people nearby who need it.</>}</p></div>
 
