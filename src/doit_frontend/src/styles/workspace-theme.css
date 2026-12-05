@@ -942,3 +942,12 @@ textarea { resize: none !important; }
 .app-theme .page-stage main.notifications-page .notifications-list li > a > svg { background: #eaf2e6; color: #224f10 !important; }
 .app-theme .page-stage main.notifications-page .notifications-list li > button { color: #224f10 !important; font-size: 13px; }
 @media (max-width: 600px) { .app-theme .page-stage main.notifications-page { width: calc(100% - 32px); padding: 24px 0 56px; } .app-theme .page-stage main.notifications-page .notifications-header { align-items: flex-start; } .app-theme .page-stage main.notifications-page .notifications-header .btn-secondary { min-height: 38px; } .app-theme .page-stage main.notifications-page .notifications-empty { padding: 18px; } }
+
+/* Notifications: a calmer, more intentional empty state */
+.app-theme .page-stage main.notifications-page .notifications-header { border-bottom: 0; margin-bottom: 12px; }
+.app-theme .page-stage main.notifications-page .notifications-empty { min-height: 290px; flex-direction: column; justify-content: center; gap: 18px; padding: 48px 24px; text-align: center; border: 1px solid #e0e8dc; border-radius: 16px; background: #f7faf5; }
+.app-theme .page-stage main.notifications-page .notifications-empty__icon { width: 68px; height: 68px; background: #e4efdf; }
+.app-theme .page-stage main.notifications-page .notifications-empty__icon svg { width: 29px; height: 29px; stroke-width: 1.7; }
+.app-theme .page-stage main.notifications-page .notifications-empty strong { display: block; font-size: 19px; }
+.app-theme .page-stage main.notifications-page .notifications-empty p { margin-top: 8px; font-size: 15px; }
+@media (max-width: 600px) { .app-theme .page-stage main.notifications-page .notifications-header { gap: 16px; padding-bottom: 18px; } .app-theme .page-stage main.notifications-page .notifications-empty { min-height: 250px; padding: 36px 20px; } }
