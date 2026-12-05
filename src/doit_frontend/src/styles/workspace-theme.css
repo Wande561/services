@@ -873,3 +873,18 @@ textarea { resize: none !important; }
   .app-theme .client-navbar--provider .client-navbar__mobile-links > a.active :is(span, svg) { color: #224f10 !important; }
   .app-theme .client-navbar--provider .client-navbar__mobile-links > a:focus-visible { outline: 2px solid #224f10; outline-offset: -2px; }
 }
+
+/* Compact verification banner on mobile */
+.verification-copy--mobile { display: none; }
+@media (max-width: 600px) {
+  .app-theme .page-stage .client-verification-prompt { min-height: 0; gap: 20px; padding: 22px; border-radius: 12px; box-shadow: 0 8px 24px #10111426; }
+  .app-theme .page-stage .client-verification-prompt .client-verification-prompt__eyebrow { margin-bottom: 10px; font-size: 12px; letter-spacing: .04em; }
+  .app-theme .page-stage .client-verification-prompt .client-verification-prompt__copy h2 { font-size: 20px; line-height: 1.25; }
+  .app-theme .page-stage .client-verification-prompt .client-verification-prompt__description { margin-top: 9px; font-size: 14px; font-weight: 400; line-height: 1.5; }
+  .app-theme .page-stage .client-verification-prompt .client-verification-prompt__description span { color: #fff !important; }
+  .verification-copy--desktop { display: none; }
+  .verification-copy--mobile { display: inline; }
+  .app-theme .page-stage .client-verification-prompt__copy > a { min-height: 40px; margin-top: 16px; padding: 10px 15px; font-size: 14px; }
+  .app-theme .page-stage .client-verification-prompt__copy > a::after { content: none; }
+  .app-theme .page-stage .client-verification-prompt__portraits { max-width: 300px; height: 135px; }
+}
