@@ -230,7 +230,3 @@
 /* Inbox tools keep a green background when selected or pressed. */
 .app-theme[data-shell] .page-stage main.messages-page .messages-sidebar__tools button:is(:hover, :active, [aria-pressed='true']) { background: #3b7028 !important; color: #fff !important; }
 .app-theme[data-shell] .page-stage main.messages-page:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) .messages-shell .messages-sidebar__tools button:is(:hover, :active, [aria-pressed='true']) svg { color: #fff !important; stroke: #fff !important; }
-
-/* Green inbox search field */
-.app-theme[data-shell] .page-stage main.messages-page:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) .messages-search input { border: 2px solid #a8b6b3 !important; background: #224f10 !important; color: #fff !important; }
-.app-theme[data-shell] .page-stage main.messages-page:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) .messages-search input::placeholder { color: #e4efe0 !important; opacity: 1; }
