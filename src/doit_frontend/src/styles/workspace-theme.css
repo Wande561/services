@@ -922,3 +922,23 @@ textarea { resize: none !important; }
   .app-theme .mobile-nav-drawer__signout svg { width: 17px; height: 17px; }
   .app-theme .mobile-nav-drawer :is(a, button):focus-visible, .app-theme .mobile-nav-trigger:focus-visible { outline: 2px solid #224f10; outline-offset: 2px; }
 }
+
+/* Notifications */
+.app-theme .page-stage main.notifications-page { width: min(900px, calc(100% - 48px)); min-height: calc(100vh - 100px); margin: 0 auto; padding: 38px 0 80px; background: #fff !important; font-family: Arial, sans-serif; }
+.app-theme .page-stage main.notifications-page .notifications-shell { max-width: none; }
+.app-theme .page-stage main.notifications-page .notifications-header { align-items: center; gap: 16px; margin-bottom: 24px; padding-bottom: 22px; border-bottom: 1px solid #d8e0dd; }
+.app-theme .page-stage main.notifications-page .notifications-header h1 { margin: 0; color: #171717 !important; font-family: Arial, sans-serif; font-size: clamp(28px, 2.5vw, 36px) !important; font-weight: 700; line-height: 1.2; }
+.app-theme .page-stage main.notifications-page .notifications-header .notifications-intro { margin-top: 8px; color: #687370 !important; font-size: 15px; line-height: 1.5; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.notifications-page .notifications-header .btn-secondary { min-height: 40px; padding: 9px 14px; border: 1px solid #b9c4c1 !important; border-radius: 7px; background: #fff !important; color: #224f10 !important; font-size: 14px; font-weight: 600; }
+.app-theme .page-stage main.notifications-page .notifications-header .btn-secondary:disabled { color: #8c9991 !important; opacity: .65; }
+.app-theme .page-stage main.notifications-page .notifications-empty { display: flex; align-items: center; gap: 15px; padding: 22px; border: 1px solid #d8e0dd; border-radius: 9px; background: #fff; }
+.app-theme .page-stage main.notifications-page .notifications-empty__icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #eaf2e6; }
+.app-theme .page-stage main.notifications-page .notifications-empty__icon svg { width: 21px; height: 21px; color: #224f10 !important; }
+.app-theme .page-stage main.notifications-page .notifications-empty strong { color: #171717 !important; font-size: 16px; font-weight: 700; }
+.app-theme .page-stage main.notifications-page .notifications-empty p { margin: 5px 0 0; color: #687370 !important; font-size: 14px; line-height: 1.4; }
+.app-theme .page-stage main.notifications-page .notifications-list { border: 1px solid #d8e0dd; border-radius: 9px; }
+:is([data-shell='workspace'], [data-shell='client']) .page-stage main.notifications-page .notifications-list li { border-bottom: 1px solid #e1e7e3 !important; border-radius: 0; background: #fff !important; box-shadow: none !important; }
+.app-theme .page-stage main.notifications-page .notifications-list li:last-child { border-bottom: 0 !important; }
+.app-theme .page-stage main.notifications-page .notifications-list li > a > svg { background: #eaf2e6; color: #224f10 !important; }
+.app-theme .page-stage main.notifications-page .notifications-list li > button { color: #224f10 !important; font-size: 13px; }
+@media (max-width: 600px) { .app-theme .page-stage main.notifications-page { width: calc(100% - 32px); padding: 24px 0 56px; } .app-theme .page-stage main.notifications-page .notifications-header { align-items: flex-start; } .app-theme .page-stage main.notifications-page .notifications-header .btn-secondary { min-height: 38px; } .app-theme .page-stage main.notifications-page .notifications-empty { padding: 18px; } }

@@ -3,11 +3,11 @@ import { Bell, CalendarDays, MessageSquare, Receipt, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import type { AppNotification } from '../types';
-import { accountHome } from '../utils/accountRoutes';
 import { apiRequest } from '../utils/apiRequest';
 import { myReliability, reliabilityKey } from '../utils/reliability';
 import { quoteAlerts, quoteKey } from '../utils/quotes';
 import { bookingHistoryPath, formatInboxTime, inboxKey, inboxUnread, messagePath, quoteMessagePath, notifications, readNotifications } from '../utils/inbox';
+import LandingFooter from '../components/LandingFooter';
 
 export function notificationLabel(notification: AppNotification) {
   switch (notification.kind) {
@@ -41,12 +41,11 @@ export default function Notifications() {
   const items = alerts.data?.pages.flatMap(page => page.items) ?? [];
 
   return (
-    <main className="polished-page notifications-page min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6">
+    <><main className="polished-page notifications-page min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6">
       <div className="notifications-shell">
         <header className="workspace-page-header notifications-header">
           <div>
-            <Link to={accountHome(currentUser?.profile?.role)} className="text-sm text-orange-300 hover:underline">← Dashboard</Link>
-            <p className="workspace-eyebrow">YOUR WORKSPACE / UPDATES</p><h1 className="mt-2 text-3xl font-bold">Notifications</h1><p className="mt-2 text-sm text-emerald-300">The latest on your bookings, quotes and messages.</p>
+            <h1 className="mt-2 text-3xl font-bold">Notifications</h1><p className="notifications-intro">Updates about your bookings, quotes and messages.</p>
           </div>
           <button type="button" className="btn-secondary disabled:opacity-50"
             disabled={read.isPending || quoteReadAll.isPending || reliabilityReadAll.isPending || !(unread.data?.notifications || items.some(alert => !alert.read) || quoteNotices.data?.some(alert => !alert.readAt) || reliability.data?.alerts.some(alert => !alert.readAt))}
@@ -60,13 +59,13 @@ export default function Notifications() {
         {quoteReadAll.isError && <p role="alert" className="mb-3 text-red-300">{quoteReadAll.error.message}</p>}
         {reliabilityReadAll.isError && <p role="alert" className="mb-3 text-red-300">{reliabilityReadAll.error.message}</p>}
         {alerts.isSuccess && quoteNotices.isSuccess && reliability.isSuccess && items.length === 0 && quoteNotices.data.length === 0 && reliability.data.alerts.length === 0 && (
-          <div className="flex items-center gap-3 rounded-xl border border-gray-700 bg-gray-800 p-5 text-gray-300">
-            <Bell aria-hidden="true" className="h-5 w-5" /> No notifications yet.
+          <div className="notifications-empty">
+            <span className="notifications-empty__icon"><Bell aria-hidden="true" /></span><div><strong>No notifications yet</strong><p>Your updates will appear here.</p></div>
           </div>
         )}
         {quoteNotices.isError && <p role="alert" className="mb-3 text-red-300">Could not load quote notifications. <button type="button" className="underline" onClick={() => quoteNotices.refetch()}>Try again</button></p>}
         {reliability.isError && <p role="alert" className="mb-3 text-red-300">Could not load reliability updates.</p>}
-        <ul className="notifications-list">
+        {(items.length > 0 || (quoteNotices.data?.length ?? 0) > 0 || (reliability.data?.alerts.length ?? 0) > 0) && <ul className="notifications-list">
           {reliability.data?.alerts.map(alert => <li key={alert.id} className="notification-row notification-row--reliability flex flex-wrap items-start justify-between gap-3 rounded-xl border border-gray-700 bg-gray-800 p-4"><Link to="/reliability" className="flex items-start gap-3"><Bell aria-hidden="true" className="mt-1 h-5 w-5 text-emerald-300" /><span className="notification-row__content"><span className="block font-medium">{alert.message}{!alert.readAt && <span className="ml-2 text-xs text-emerald-300">Unread</span>}</span><span className="block text-xs text-gray-400">{formatInboxTime(alert.createdAt)}</span></span></Link></li>)}
           {quoteNotices.data?.map(alert => <li key={alert.id} className="notification-row flex flex-wrap items-start justify-between gap-3 rounded-xl border border-gray-700 bg-gray-800 p-4">
             <Link to={`/quotes?${new URLSearchParams({ request: alert.requestId })}`} onClick={() => { if (!alert.readAt) quoteRead.mutate(alert.id); }} className="flex items-start gap-3">
@@ -93,10 +92,10 @@ export default function Notifications() {
               </li>
             );
           })}
-        </ul>
+        </ul>}
         {alerts.hasNextPage && <button type="button" disabled={alerts.isFetching} className="btn-secondary mt-5"
           onClick={() => alerts.fetchNextPage()}>Load older notifications</button>}
       </div>
-    </main>
+    </main><div className="landing-page client-dashboard-footer"><LandingFooter /></div></>
   );
 }
