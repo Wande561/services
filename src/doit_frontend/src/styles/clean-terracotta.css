@@ -1215,3 +1215,23 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
   .landing-page .landing-mobile-drawer__signin svg { width: 17px; height: 17px; }
   .landing-page :is(.landing-mobile-trigger, .landing-mobile-drawer a, .landing-mobile-drawer button):focus-visible { outline: 2px solid #224f10; outline-offset: 2px; }
 }
+
+/* Popular services on mobile */
+@media (max-width: 700px) {
+  .app-theme .page-stage .client-popular { padding: 16px 0 28px; }
+  .app-theme .page-stage .client-popular__heading { align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .app-theme .page-stage .client-popular__heading h2 { max-width: 245px; font-size: 19px !important; line-height: 1.35; }
+  .app-theme .page-stage .client-popular__controls a { display: inline-block; margin: 2px 0 0; color: #224f10 !important; font-size: 14px; }
+  .app-theme .page-stage .client-popular__categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow: visible; margin-bottom: 18px; }
+  .app-theme .page-stage .client-popular__categories button { min-width: 0; min-height: 44px; gap: 8px; padding: 7px 10px; border: 1px solid #e0e7e1; border-radius: 8px; background: #fff; font-size: 13px; white-space: normal; }
+  .app-theme .page-stage .client-popular__categories button.is-active { border-color: #b8d0b1; background: #eaf2e6; color: #224f10 !important; }
+  .app-theme .page-stage .client-popular__categories button svg, .app-theme .page-stage .client-popular__category-photo { width: 26px; height: 26px; }
+  .app-theme .page-stage .client-popular__rail { gap: 12px; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .app-theme .page-stage .client-popular__card { flex: 0 0 calc((100% - 12px) / 2); min-width: 0; scroll-snap-align: start; }
+  .app-theme .page-stage .client-popular__image { aspect-ratio: 1 / 1; border-radius: 8px; }
+  .app-theme .page-stage .client-popular__provider { min-width: 0; margin: 10px 0 5px; font-size: 13px; overflow-wrap: anywhere; }
+  .app-theme .page-stage .client-popular__title { font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+  .app-theme .page-stage .client-popular__rating { margin: 8px 0; font-size: 13px; }
+  .app-theme .page-stage .client-popular__price { margin-top: 8px; font-size: 15px; }
+  .app-theme .page-stage .client-popular__empty { width: 100%; }
+}
