@@ -4,7 +4,9 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import PresenceStatus from '../components/PresenceStatus';
 import { Search, SlidersHorizontal, Star, Tag } from 'lucide-react';
-import { bookingHistoryPath, conversations, formatInboxTime, inboxKey, messagePath, messageThread, readMessages, sendMessage } from '../utils/inbox';
+import { conversations, formatInboxTime, inboxKey, messagePath, messageThread, readMessages, sendMessage } from '../utils/inbox';
+
+const messageTime = new Intl.DateTimeFormat('en-ZA', { timeZone: 'Africa/Johannesburg', hour: '2-digit', minute: '2-digit', hour12: false });
 
 function ConversationPanel({ accountId, bookingId, starred, onToggleStar }: { accountId: string; bookingId: string; starred: boolean; onToggleStar: () => void }) {
   const thread = useInfiniteQuery(messageThread(accountId, bookingId));
@@ -72,7 +74,7 @@ function ConversationPanel({ accountId, bookingId, starred, onToggleStar }: { ac
                 <div className={`message-bubble max-w-[85%] rounded-xl px-3 py-2 ${message.mine ? 'is-mine bg-orange-900/60' : 'bg-gray-700'}`}>
                   <p className="whitespace-pre-wrap break-words">{message.body}</p>
                   <p className="mt-1 text-xs text-gray-300">
-                    {formatInboxTime(message.createdAt)}{message.mine && message.read ? ' · Read' : ''}
+                    {messageTime.format(new Date(message.createdAt))}{message.mine && message.read ? ' · Read' : ''}
                   </p>
                 </div>
               </div>
@@ -95,15 +97,6 @@ function ConversationPanel({ accountId, bookingId, starred, onToggleStar }: { ac
       )}
     </section>
   );
-}
-
-function ConversationOverview({ accountId, bookingId }: { accountId: string; bookingId: string }) {
-  const { currentUser } = useAuth();
-  const thread = useInfiniteQuery(messageThread(accountId, bookingId));
-  const details = thread.data?.pages[0];
-  if (!details || thread.isError) return null;
-  const destination = details.activeBookingId ? bookingHistoryPath(details.activeBookingId) : details.quoteRequestId ? `/quotes?${new URLSearchParams({ request: details.quoteRequestId })}` : null;
-  return <aside className="messages-overview" aria-label="Conversation overview"><h2>Overview</h2><div className="messages-overview__section"><h3>Service</h3><p>{details.serviceTitle}</p>{destination && <Link to={destination}>{details.activeBookingId ? 'View booking' : 'View quote request'}</Link>}</div><div className="messages-overview__section"><h3>About</h3><div className="messages-overview__person"><span className="messages-thread__avatar" aria-hidden="true">{initials(details.contactName)}</span><div><strong>{details.contactName}</strong><PresenceStatus userId={details.contactId} /></div></div>{currentUser?.profile?.role === 'client' && <Link to={`/providers/${encodeURIComponent(details.contactId)}`}>View profile</Link>}</div></aside>;
 }
 
 function initials(name: string) {
@@ -160,6 +153,7 @@ export default function Messages() {
           </header>
           {searchOpen && <div className="messages-search"><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search inbox" aria-label="Search inbox" maxLength={120} autoFocus /></div>}
           <div className="messages-filters">
+            <button type="button" className={filter === 'all' ? 'is-active' : ''} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All</button>
             <button type="button" className={filter === 'unread' ? 'is-active' : ''} aria-pressed={filter === 'unread'} onClick={() => setFilter(current => current === 'unread' ? 'all' : 'unread')}>Unread</button>
             <button type="button" className={filter === 'starred' ? 'is-active' : ''} aria-pressed={filter === 'starred'} onClick={() => setFilter(current => current === 'starred' ? 'all' : 'starred')}><Star size={13} aria-hidden="true" /> Starred</button>
             <button type="button" className="messages-filters__clear" aria-label="Clear filters" onClick={reset}><Tag size={14} aria-hidden="true" /></button>
@@ -189,13 +183,12 @@ export default function Messages() {
             <div className="messages-empty-state__art" aria-hidden="true"><svg viewBox="0 0 250 160" fill="none">
               <circle cx="66" cy="101" r="36" fill="#f3f5f5" /><circle cx="66" cy="90" r="13" fill="#e1e4e4" /><path d="M44 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
               <circle cx="186" cy="101" r="36" fill="#f3f5f5" /><circle cx="186" cy="90" r="13" fill="#e1e4e4" /><path d="M164 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
-              <circle cx="126" cy="94" r="39" fill="#0f9d94" /><circle cx="126" cy="82" r="14" fill="#fff" /><path d="M102 136c0-15 11-25 24-25s24 10 24 25" fill="#fff" />
+              <circle cx="126" cy="94" r="39" fill="#224f10" /><circle cx="126" cy="82" r="14" fill="#fff" /><path d="M102 136c0-15 11-25 24-25s24 10 24 25" fill="#fff" />
               <rect x="145" y="46" width="50" height="28" rx="14" fill="#fff" stroke="#e9eceb" /><circle cx="161" cy="60" r="2.4" fill="#363b3d" /><circle cx="170" cy="60" r="2.4" fill="#363b3d" /><circle cx="179" cy="60" r="2.4" fill="#363b3d" />
             </svg></div>
             <p>Your inbox will appear here</p>
           </div>}
         </section>
-        {bookingId && <ConversationOverview accountId={accountId} bookingId={bookingId} />}
       </div>
     </main>
   );

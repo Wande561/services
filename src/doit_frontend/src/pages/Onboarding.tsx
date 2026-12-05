@@ -1,4 +1,3 @@
-import BrandMark from '../components/BrandMark';
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
@@ -6,7 +5,7 @@ import { ServiceCategoryEnum, type AccountRole } from '../types';
 import { accountDestination } from '../utils/accountRoutes';
 import { serviceCategoryToString } from '../utils/serviceUtils';
 import FilterSelect from '../components/FilterSelect';
-import { ArrowRight, BriefcaseBusiness, Sparkles, UserRound } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, UserRound } from 'lucide-react';
 
 const inputClass = 'mt-1 w-full rounded-lg border border-white/20 bg-gray-900 p-3 text-white focus:border-orange-400';
 const roles = [
@@ -76,10 +75,10 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
 
   return (
     <main className="onboarding-page min-h-screen text-white">
-      <header className="onboarding-header"><a href="/" className="onboarding-brand"><BrandMark size="large" /><span>Service<em>Connect</em></span></a><button type="button" disabled={busy} onClick={logout}>Sign out <ArrowRight size={15} aria-hidden="true" /></button></header>
-      <div className="onboarding-layout"><aside className="onboarding-story"><span className="onboarding-story__icon"><Sparkles size={19} aria-hidden="true" /></span><p>YOUR PROFILE</p><h1>Set up your <em>profile.</em></h1><span>Add your details to use ServiceConnect.</span><div className="onboarding-story__foot">SERVICECONNECT</div></aside>
+      <header className="onboarding-header"><a href="/" className="onboarding-brand"><span>ATLAS<span className="onboarding-brand__v">V</span>ELD</span></a><button type="button" disabled={busy} onClick={logout}>Sign out <ArrowRight size={15} aria-hidden="true" /></button></header>
+      <div className="onboarding-layout">
       <div className="onboarding-shell">
-        <div className="onboarding-intro"><p>YOUR ACCOUNT / GETTING STARTED</p><h2>Set up your profile.</h2><span>Enter your details below.</span></div>
+        <div className="onboarding-intro"><h2>Set up your profile.</h2><span>Enter your details below.</span></div>
         <form onSubmit={submit} className="onboarding-form">
           <fieldset disabled={busy} className="space-y-5">
             <fieldset>

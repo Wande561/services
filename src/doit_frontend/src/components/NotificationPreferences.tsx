@@ -17,8 +17,7 @@ export default function NotificationPreferences({ accountId }: { accountId: stri
   const cache = useQueryClient();
   const preferences = useQuery({ queryKey: ['notifications', 'preferences', accountId], queryFn: ({ signal }) => apiRequest<Preferences>('/notifications/preferences', { signal }), enabled: !!accountId });
   const update = useMutation({ mutationFn: ({ key, value }: { key: keyof Preferences; value: boolean }) => apiRequest<Preferences>('/notifications/preferences', { method: 'PATCH', data: { [key]: value } }), onSuccess: data => { cache.setQueryData(['notifications', 'preferences', accountId], data); cache.invalidateQueries({ queryKey: inboxKey }); } });
-  return <section id="notification-settings" className="account-card"><div className="account-card__head"><div><span className="account-section-label">YOUR PREFERENCES</span><h2>Notifications</h2><p>Choose the updates you want to see or receive.</p></div><span className="account-card__icon"><Bell aria-hidden="true" /></span></div>
-    <p className="preferences-note">Quote activity and account safety updates always appear.</p>
+  return <section id="notification-settings" className="account-card"><div className="account-card__head"><div><h2>Notifications</h2><p>Choose the updates you want to see or receive.</p></div><span className="account-card__icon"><Bell aria-hidden="true" /></span></div>
     {preferences.isPending && <p className="preferences-note">Loading preferences…</p>}
     {preferences.isError && <p role="alert" className="account-error">{preferences.error.message}</p>}
     {preferences.data && <div className="preferences-list">{options.map(({ key, title, detail }) => <label key={key} className="preferences-row"><span><strong>{title}</strong><small>{detail}</small></span><input type="checkbox" role="switch" checked={preferences.data[key]} disabled={update.isPending} onChange={event => update.mutate({ key, value: event.currentTarget.checked })} /></label>)}</div>}

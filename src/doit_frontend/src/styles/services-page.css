@@ -8,7 +8,7 @@
 .app-theme .page-stage .services-breadcrumb svg { display: block; color: #222325 !important; }
 .services-head { margin-top: 14px; }
 .app-theme .page-stage .services-head h1 { display: inline-block; max-width: 80%; margin: 0; color: #222325 !important; font-family: 'DM Sans', Arial, sans-serif !important; font-size: clamp(28px, 2.1vw, 34px) !important; font-weight: 700 !important; line-height: 1.2 !important; letter-spacing: -.02em; transform: scaleX(1.22); transform-origin: left center; }
-.app-theme .page-stage .services-head p { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; color: #687384 !important; font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 500; line-height: 1.5; }
+.app-theme .page-stage .services-head p { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; color: #171717 !important; font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 500; line-height: 1.5; }
 .app-theme .page-stage .services-head p a { display: inline-flex; align-items: center; gap: 5px; color: #222325 !important; font-weight: 400; text-decoration: none; white-space: nowrap; }
 .app-theme .page-stage .services-head p a:hover { text-decoration: underline; }
 .services-head p a svg { width: 15px; height: 15px; flex: none; }
@@ -55,7 +55,7 @@
 .app-theme .services-card__heart button svg { width: 23px; height: 23px; color: #fff !important; filter: drop-shadow(0 1px 2px #000b); }
 .services-card__body { padding-top: 12px; }
 .services-card__seller { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.services-card__avatar { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #e1f3f1; color: #087f80 !important; font-size: 9px; font-weight: 700; }
+.services-card__avatar { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #eaf2e6; color: #224f10 !important; font-size: 9px; font-weight: 700; }
 .services-card__name { overflow: hidden; color: #404145 !important; font-size: 15px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .services-card__name:hover { text-decoration: underline; }
 .services-card__badge { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-left: auto; padding: 4px 8px; border-radius: 4px; background: #f2f7ff; color: #2f6bdb !important; font-size: 12px; font-weight: 700; }

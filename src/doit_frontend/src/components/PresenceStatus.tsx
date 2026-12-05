@@ -24,5 +24,5 @@ export default function PresenceStatus({ userId }: { userId?: string }) {
   if (!presence) return null;
   const minutes = presence.lastSeenAt ? Math.max(0, Math.floor((now - new Date(presence.lastSeenAt).getTime()) / 60_000)) : null;
   const online = presence.online && minutes !== null && minutes < 2;
-  return <span className={`inline-flex items-center gap-1.5 text-xs ${online ? 'text-emerald-300' : 'text-gray-400'}`}><span aria-hidden="true" className={`h-2 w-2 rounded-full ${online ? 'bg-emerald-400' : 'bg-gray-500'}`} />{online ? 'Online' : lastSeenLabel(presence.lastSeenAt, now)}</span>;
+  return <span className={`presence-status inline-flex items-center gap-1.5 text-xs ${online ? 'text-emerald-300' : 'text-gray-400'}`}><span aria-hidden="true" className={`h-2 w-2 rounded-full ${online ? 'bg-emerald-400' : 'bg-gray-500'}`} />{online ? 'Online' : lastSeenLabel(presence.lastSeenAt, now)}</span>;
 }

@@ -1,3 +1,4 @@
+import LandingFooter from '../components/LandingFooter';
 import { useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Home, SlidersHorizontal, Star } from 'lucide-react';
@@ -93,7 +94,7 @@ export default function Services() {
     scroller.current?.scrollBy({ left: direction * 320, behavior: 'smooth' });
   }
 
-  return <main className="services-page">
+  return <><main className="services-page">
     <div className="services-shell">
       <nav className="services-breadcrumb" aria-label="Breadcrumb">
         <Link to="/" aria-label="Home"><Home size={16} strokeWidth={1.8} aria-hidden="true" /></Link>
@@ -136,5 +137,5 @@ export default function Services() {
       {listings.length > 0 && <div className="services-grid">{listings.map(listing => <ServiceCard key={listing.id} listing={listing} />)}</div>}
       {totalPages > 1 && <nav className="services-pagination" aria-label="Search result pages"><button type="button" disabled={page <= 1} onClick={() => changePage(page - 1)}>Previous</button><span>Page {page} of {totalPages}</span><button type="button" disabled={page >= totalPages} onClick={() => changePage(page + 1)}>Next <ArrowRight size={14} aria-hidden="true" /></button></nav>}
     </div>
-  </main>;
+  </main><div className="landing-page client-dashboard-footer"><LandingFooter /></div></>;
 }
