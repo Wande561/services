@@ -217,10 +217,11 @@
 /* Edge-to-edge mobile inbox, below the navbar. */
 @media (max-width: 760px) {
   body:has(main.messages-page), #root:has(main.messages-page), .app-theme:has(main.messages-page) { background: #224f10 !important; }
-  .app-theme .page-stage:has(> main.messages-page) { min-height: calc(100vh - 68px); min-height: calc(100dvh - 68px); background: #224f10 !important; }
-  .app-theme .page-stage main.messages-page { width: 100% !important; max-width: none !important; min-height: calc(100vh - 68px); min-height: calc(100dvh - 68px); margin: 0 !important; background: #224f10 !important; }
-  .app-theme .page-stage main.messages-page .messages-shell { min-height: calc(100vh - 68px); min-height: calc(100dvh - 68px); border: 0 !important; border-radius: 0; }
-  .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-sidebar { min-height: calc(100vh - 68px); min-height: calc(100dvh - 68px); }
+  .app-theme:has(> .page-stage > main.messages-page) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  .app-theme:has(> .page-stage > main.messages-page) > .client-navbar { margin-top: 0; }
+  .app-theme .page-stage:has(> main.messages-page) { display: flex; flex: 1; flex-direction: column; min-height: 0; background: #224f10 !important; }
+  .app-theme .page-stage main.messages-page { display: flex; flex: 1; flex-direction: column; width: 100% !important; max-width: none !important; min-height: 0; margin: 0 !important; background: #224f10 !important; }
+  .app-theme .page-stage main.messages-page .messages-shell { flex: 1; min-height: 0; border: 0 !important; border-radius: 0; }
   .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-sidebar__body { max-height: none; }
   .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-pane { display: none; }
   .app-theme .page-stage main.messages-page .messages-pane textarea { resize: none !important; }
