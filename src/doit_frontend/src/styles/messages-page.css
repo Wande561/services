@@ -216,9 +216,11 @@
 
 /* Edge-to-edge mobile inbox, below the navbar. */
 @media (max-width: 760px) {
+  .app-theme .page-stage:has(> main.messages-page) { min-height: calc(100vh - 80px); min-height: calc(100dvh - 80px); background: #224f10 !important; }
   .app-theme .page-stage main.messages-page { width: 100% !important; max-width: none !important; min-height: calc(100vh - 80px); min-height: calc(100dvh - 80px); margin: 0 !important; background: #224f10 !important; }
   .app-theme .page-stage main.messages-page .messages-shell { min-height: calc(100vh - 80px); min-height: calc(100dvh - 80px); border: 0 !important; border-radius: 0; }
   .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-sidebar { min-height: calc(100vh - 80px); min-height: calc(100dvh - 80px); }
   .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-sidebar__body { max-height: none; }
   .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-pane { display: none; }
+  .app-theme .page-stage main.messages-page .messages-pane textarea { resize: none !important; }
 }
