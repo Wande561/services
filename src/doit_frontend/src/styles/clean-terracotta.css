@@ -1160,7 +1160,7 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .app-theme .page-stage[data-page='onboarding'] .onboarding-role__icon { border-radius: 50%; background: #eaf2e6; color: #224f10 !important; }
 .app-theme .page-stage[data-page='onboarding'] .onboarding-role span span:last-child { color: #687370 !important; font-size: 13px; font-weight: 400; }
 .app-theme .page-stage[data-page='onboarding'] .onboarding-form input[type='checkbox'] { accent-color: #224f10; }
-.app-theme .page-stage[data-page='onboarding'] .onboarding-submit { min-height: 48px; border-radius: 7px; background: #224f10 !important; color: #fff !important; font-size: 15px; font-weight: 600; }
+.app-theme .page-stage[data-page='onboarding'] .onboarding-submit { min-height: 48px; justify-content: center; border-radius: 7px; background: #224f10 !important; color: #fff !important; font-size: 15px; font-weight: 600; }
 .app-theme .page-stage[data-page='onboarding'] .onboarding-submit svg { color: #fff !important; }
 @media (max-width: 700px) { .app-theme .page-stage[data-page='onboarding'] .onboarding-page { padding: 0 16px 40px; } .app-theme .page-stage[data-page='onboarding'] .onboarding-layout { margin-top: 24px; } }
 .app-theme .page-stage[data-page='onboarding'] .onboarding-brand > span, .app-theme .page-stage[data-page='onboarding'] .onboarding-brand__v { color: #224f10 !important; }
