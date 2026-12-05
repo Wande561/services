@@ -862,3 +862,14 @@ textarea { resize: none !important; }
 .app-theme .page-stage main.account-page .account-categories label.is-selected :is(span, svg) { color: #fff !important; }
 .app-theme .page-stage main.account-page .account-categories label:focus-within { outline: 2px solid #224f10; outline-offset: 3px; }
 .app-theme .page-stage main.account-page .account-categories svg { width: 15px; height: 15px; stroke-width: 2.5; }
+
+/* Mobile Atlas navigation */
+@media (max-width: 1100px) {
+  .app-theme .client-navbar--provider .client-navbar__dropdown { width: min(320px, calc(100vw - 32px)); max-height: min(75dvh, 620px); padding: 10px; border: 1px solid #dce5df; border-radius: 12px; background: #fff; box-shadow: 0 12px 32px #14201f26; }
+  .app-theme .client-navbar--provider .client-navbar__mobile-links { display: grid; gap: 3px; margin-bottom: 4px; padding-bottom: 10px; border-bottom: 1px solid #e2e8e3; }
+  .app-theme .client-navbar--provider .client-navbar__mobile-links > a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; border-radius: 8px; color: #25312a !important; font-size: 15px; font-weight: 500; line-height: 1.35; }
+  .app-theme .client-navbar--provider .client-navbar__mobile-links > a svg { flex: none; width: 19px; height: 19px; color: #637269 !important; stroke-width: 1.8; }
+  .app-theme .client-navbar--provider .client-navbar__mobile-links > a.active { background: #eaf2e6 !important; color: #224f10 !important; font-weight: 700; }
+  .app-theme .client-navbar--provider .client-navbar__mobile-links > a.active :is(span, svg) { color: #224f10 !important; }
+  .app-theme .client-navbar--provider .client-navbar__mobile-links > a:focus-visible { outline: 2px solid #224f10; outline-offset: -2px; }
+}
