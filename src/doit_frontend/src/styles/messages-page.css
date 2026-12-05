@@ -226,3 +226,7 @@
   .app-theme .page-stage main.messages-page .messages-shell:not(.messages-shell--active) .messages-pane { display: none; }
   .app-theme .page-stage main.messages-page .messages-pane textarea { resize: none !important; }
 }
+
+/* Inbox tools keep a green background when selected or pressed. */
+.app-theme[data-shell] .page-stage main.messages-page .messages-sidebar__tools button:is(:hover, :active, [aria-pressed='true']) { background: #3b7028 !important; color: #fff !important; }
+.app-theme[data-shell] .page-stage main.messages-page:not(.client-home):not(.auth-page):not(.onboarding-page):not(.landing-wrap) .messages-shell .messages-sidebar__tools button:is(:hover, :active, [aria-pressed='true']) svg { color: #fff !important; stroke: #fff !important; }
