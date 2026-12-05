@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Eye, Globe2 } from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import type { WorkspaceSummary } from '../types';
 import { updateWorkspace, workspaceKey } from '../utils/workspaces';
 
@@ -16,7 +16,7 @@ export default function WorkspacePublicSettings({ summary, canManage }: { summar
   });
   if (!canManage) return null;
   return <section className="workspace-card workspace-public-settings">
-    <div className="workspace-card__head"><div><p className="workspace-kicker">PUBLIC PROFILE</p><h2>How clients see this business</h2><p>Publish a public page with your services, team and reviews.</p></div><Globe2 size={20} /></div>
+    <div className="workspace-card__head"><div><h2>How clients see this business</h2><p>Publish a public page with your services, team and reviews.</p></div></div>
     <div className="workspace-public-settings__state"><span className={summary.workspace.isPublished ? 'is-live' : ''}>{summary.workspace.isPublished ? 'Published' : 'Draft'}</span><Link to={`/workspaces/${summary.workspace.id}`} className="workspace-link">{summary.workspace.isPublished ? 'View public page' : 'Preview page'} <Eye size={14} /></Link></div>
     <label className="workspace-public-settings__description">Public description<textarea maxLength={3000} value={publicDescription} onChange={event => setPublicDescription(event.target.value)} placeholder="Tell clients what this business does and what makes it different." /></label>
     <div className="workspace-public-settings__actions">

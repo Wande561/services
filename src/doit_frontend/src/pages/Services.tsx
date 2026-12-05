@@ -5,6 +5,7 @@ import { ArrowRight, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, Home, S
 import { Link, useSearchParams } from 'react-router-dom';
 import { ServiceCategoryIcon } from '../components/ServiceCategoryIcon';
 import FavoriteButton from '../components/FavoriteButton';
+import ListingPhotoPlaceholder from '../components/ListingPhotoPlaceholder';
 import { useAuth } from '../contexts/AppContext';
 import { ServiceCategoryEnum, type ServiceListing } from '../types';
 import { catalogListings } from '../utils/serviceListings';
@@ -38,7 +39,7 @@ function ServiceCard({ listing }: { listing: ServiceListing }) {
   const topRated = !verified && listing.reviewCount >= 5 && (listing.averageRating ?? 0) >= 4.5;
   return <article className="services-card">
     <div className="services-card__visual"><Link to={href} className="services-card__cover" aria-label={`View ${listing.title}`}>
-      {photo ? <img src={`/api/services/photos/${encodeURIComponent(photo)}`} alt={`${listing.title} service`} loading="lazy" /> : <span className="services-card__placeholder"><ServiceCategoryIcon category={listing.category} /><span>{categoryLabel(listing.category)}</span></span>}
+      {photo ? <img src={`/api/services/photos/${encodeURIComponent(photo)}`} alt={`${listing.title} service`} loading="lazy" /> : <ListingPhotoPlaceholder />}
     </Link><div className="services-card__heart"><FavoriteButton kind="listings" id={listing.id} /></div></div>
     <div className="services-card__body">
       <div className="services-card__seller">

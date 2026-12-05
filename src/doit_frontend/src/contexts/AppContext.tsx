@@ -14,6 +14,7 @@ interface AuthState {
   completeOnboarding: (input: OnboardingInput) => Promise<void>;
   switchRole: (input: OnboardingInput) => Promise<void>;
   updateProfile: (input: Omit<OnboardingInput, 'role'>) => Promise<void>;
+  updatePhoto: (photo: string | null) => Promise<void>;
   logout: () => Promise<void>;
   googleLogin: (keepSignedIn?: boolean) => void;
 }
@@ -57,6 +58,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const user = await apiRequest<Account>('/auth/profile', { method: 'PATCH', data: input });
     setCurrentUser(user);
   };
+  const updatePhoto = async (photo: string | null) => {
+    const user = await apiRequest<Account>('/auth/photo', { method: 'PATCH', data: { photo } });
+    setCurrentUser(user);
+  };
   const logout = async () => {
     setError(null);
     try { await apiRequest('/auth/logout', { method: 'POST' }); queryClient.clear(); setCurrentUser(null); }
@@ -70,7 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [currentUser]);
 
   const auth: AuthState = {
-    currentUser, isAuthenticated: !!currentUser, isLoading, error, login, register, completeOnboarding, switchRole, updateProfile, logout, googleLogin,
+    currentUser, isAuthenticated: !!currentUser, isLoading, error, login, register, completeOnboarding, switchRole, updateProfile, updatePhoto, logout, googleLogin,
   };
   const categories = getServiceCategoryStrings();
   const value = {

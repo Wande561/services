@@ -33,6 +33,7 @@ export interface Account {
   id: string;
   email: string;
   name: string | null;
+  photoUpdatedAt?: string | null;
   profile: AccountProfile | null;
 }
 

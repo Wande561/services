@@ -7,11 +7,11 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AppContext';
 import BookingNotes from '../components/BookingNotes';
+import LandingFooter from '../components/LandingFooter';
 import WorkspaceAnalytics from '../components/WorkspaceAnalytics';
 import WorkspaceCalendar from '../components/WorkspaceCalendar';
 import WorkspaceFinance from '../components/WorkspaceFinance';
 import WorkspaceMessages from '../components/WorkspaceMessages';
-import WorkspaceNotifications from '../components/WorkspaceNotifications';
 import WorkspaceTasks from '../components/WorkspaceTasks';
 import WorkspacePublicSettings from '../components/WorkspacePublicSettings';
 import type { WorkspaceBooking, WorkspaceMember, WorkspaceRole, WorkspaceSummary } from '../types';
@@ -72,13 +72,13 @@ function ActivationForm({ defaultName, defaultLocation, attachDefault, onCreated
     onError: (err: Error) => setError(err.message),
   });
   return <form className={`workspace-activation ${compact ? 'workspace-activation--compact' : ''}`} onSubmit={(event: FormEvent) => { event.preventDefault(); mutation.mutate(); }}>
-    {!compact && <div className="workspace-activation__intro"><span className="workspace-activation__icon"><Building2 aria-hidden="true" /></span><div><p className="workspace-kicker">OPTIONAL BUSINESS WORKSPACE</p><h2>Manage your team</h2><p>Add team members and assign work, or continue using ServiceConnect as a solo provider.</p></div></div>}
+    {!compact && <div className="workspace-activation__intro"><div><h2>Manage your team</h2><p>Add team members and assign work, or continue using Atlasveld on your own.</p></div></div>}
     <div className="workspace-form-grid">
       <label>Workspace name<input required maxLength={120} value={name} onChange={event => setName(event.target.value)} placeholder="e.g. Wande Cleaning Services" /></label>
       <label>Location<input maxLength={150} value={location} onChange={event => setLocation(event.target.value)} placeholder="City or town" /></label>
     </div>
     <label>Description<textarea maxLength={500} value={description} onChange={event => setDescription(event.target.value)} placeholder="What does this business do?" /></label>
-    {attachDefault && <label className="workspace-check"><input type="checkbox" checked={attachExisting} onChange={event => setAttachExisting(event.target.checked)} /><span><strong>Bring my existing services and bookings into this workspace</strong><small>You can add another workspace later.</small></span></label>}
+    {attachDefault && <label className="workspace-check"><input type="checkbox" checked={attachExisting} onChange={event => setAttachExisting(event.target.checked)} /><span><strong>Bring my existing services and bookings into this workspace</strong></span></label>}
     {error && <p className="workspace-error" role="alert">{error}</p>}
     <button className="workspace-primary" disabled={mutation.isPending}>{mutation.isPending ? 'Creating…' : compact ? 'Create workspace' : 'Activate workspace'} <ArrowUpRight size={16} aria-hidden="true" /></button>
   </form>;
@@ -101,7 +101,7 @@ function Overview({ summary, canTeamView, canManage }: { summary: WorkspaceSumma
     <WorkspacePublicSettings summary={summary} canManage={canManage} />
     <div className="workspace-columns">
       <section className="workspace-card">
-        <div className="workspace-card__head"><div><p className="workspace-kicker">NEXT UP</p><h2>Upcoming appointments</h2></div><Link to={`/workspace?workspace=${summary.workspace.id}&tab=bookings`}>All bookings <ArrowUpRight size={15} /></Link></div>
+        <div className="workspace-card__head"><div><h2>Upcoming appointments</h2></div><Link to={`/workspace?workspace=${summary.workspace.id}&tab=bookings`}>All bookings <ArrowUpRight size={15} /></Link></div>
         {!summary.upcoming.length && <p className="workspace-empty">No upcoming appointments yet.</p>}
         <div className="workspace-list">{summary.upcoming.map(booking => <div key={booking.id} className="workspace-list__row">
           <span className="workspace-date"><strong>{new Date(booking.slot.startsAt).getDate()}</strong><small>{new Intl.DateTimeFormat('en-ZA', { timeZone: 'Africa/Johannesburg', month: 'short' }).format(new Date(booking.slot.startsAt))}</small></span>
@@ -109,15 +109,15 @@ function Overview({ summary, canTeamView, canManage }: { summary: WorkspaceSumma
         </div>)}</div>
       </section>
       <section className="workspace-card">
-        <div className="workspace-card__head"><div><p className="workspace-kicker">YOUR TEAM</p><h2>Who is working</h2></div><Link to={`/workspace?workspace=${summary.workspace.id}&tab=team`}>Manage team <ArrowUpRight size={15} /></Link></div>
+        <div className="workspace-card__head"><div><h2>Who is working</h2></div><Link to={`/workspace?workspace=${summary.workspace.id}&tab=team`}>Manage team <ArrowUpRight size={15} /></Link></div>
         {!summary.team.length && <p className="workspace-empty">{canTeamView ? 'Invite your first team member.' : 'Team details are private for your role.'}</p>}
         <div className="workspace-team-preview">{summary.team.slice(0, 6).map(member => <div key={member.id} className="workspace-person"><span className="workspace-avatar">{initials(member)}</span><span><strong>{member.name || member.email}</strong><small>{member.role} · {member.status}</small></span></div>)}</div>
       </section>
     </div>
     <section className="workspace-card">
-      <div className="workspace-card__head"><div><p className="workspace-kicker">RECENT ACTIVITY</p><h2>Workspace activity</h2></div></div>
+      <div className="workspace-card__head"><div><h2>Workspace activity</h2></div></div>
       {!summary.activity.length && <p className="workspace-empty">Team and booking activity will appear here.</p>}
-      <ul className="workspace-activity">{summary.activity.map(item => <li key={item.id}><span className="workspace-activity__dot" /><span><strong>{item.message}</strong><small>{item.actor?.name || 'Workspace'} · {when(item.createdAt)}</small></span></li>)}</ul>
+      <ul className="workspace-activity">{summary.activity.map(item => <li key={item.id}><span className="workspace-activity__dot" /><span><strong>{item.message}</strong><small>{when(item.createdAt)}</small></span></li>)}</ul>
     </section>
   </div>;
 }
@@ -245,7 +245,7 @@ export default function Workspace() {
 
   if (!workspaces.data?.length) {
     if (!isProvider) return <main className="workspace-page"><div className="workspace-shell workspace-no-access"><span className="workspace-activation__icon"><Building2 aria-hidden="true" /></span><h1>No workspace yet</h1><p>You have not been added to a business workspace. Ask the business owner to invite your account, or switch to provider mode to create one.</p><Link className="workspace-primary" to="/settings">Go to settings <ArrowUpRight size={16} /></Link></div></main>;
-    return <main className="workspace-page"><div className="workspace-shell"><ActivationForm defaultName={currentUser?.profile?.businessName || currentUser?.name || ''} defaultLocation={currentUser?.profile?.location || ''} attachDefault onCreated={created} /></div></main>;
+    return <><main className="workspace-page workspace-setup-page"><div className="workspace-shell"><ActivationForm defaultName={currentUser?.profile?.businessName || currentUser?.name || ''} defaultLocation={currentUser?.profile?.location || ''} attachDefault onCreated={created} /></div></main><div className="landing-page client-dashboard-footer"><LandingFooter /></div></>;
   }
 
   const can = (permission: string) => summary.data?.access.permissions.includes(permission) ?? false;
@@ -263,14 +263,13 @@ export default function Workspace() {
   ] : [{ key: 'overview' as const, label: 'Overview' }, { key: 'bookings' as const, label: 'Bookings' }];
   const visibleTab = tabs.some(item => item.key === tab) ? tab : 'overview';
 
-  return <main className="workspace-page"><div className="workspace-shell">
+  return <><main className="workspace-page workspace-active-page"><div className="workspace-shell">
     <header className="workspace-head">
-      <div><p className="workspace-kicker">BUSINESS WORKSPACE</p><h1>{current?.name || 'Workspace'}</h1><p>{current?.description || 'Manage your team and bookings.'}</p></div>
+      <div><h1>{current?.name || 'Workspace'}</h1><p>{current?.description || 'Manage your team and bookings.'}</p></div>
       <div className="workspace-head__actions">
         {workspaces.data.length > 1 && <select aria-label="Choose workspace" value={selectedId} onChange={event => choose(event.target.value)}>{workspaces.data.map(workspace => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}</select>}
         {isProvider && <button type="button" className="workspace-secondary" onClick={() => setCreating(value => !value)}><Plus size={15} /> New workspace</button>}
-        <WorkspaceNotifications workspaceId={selectedId} />
-        <Link to={isProvider ? '/provider-dashboard' : '/dashboard'} className="workspace-secondary">{isProvider ? 'Provider dashboard' : 'My dashboard'} <ArrowUpRight size={15} /></Link>
+        <Link to={isProvider ? '/provider-dashboard' : '/dashboard'} className="workspace-secondary">{isProvider ? 'Provider dashboard' : 'My dashboard'}</Link>
       </div>
     </header>
     {creating && <ActivationForm compact defaultName="" defaultLocation={currentUser?.profile?.location || ''} attachDefault={false} onCreated={created} />}
@@ -288,7 +287,7 @@ export default function Workspace() {
     {summary.data && visibleTab === 'messages' && <WorkspaceMessages workspaceId={selectedId} summary={summary.data} canPost={can('chat.post')} canManageAnnouncements={can('announcements.manage')} memberId={summary.data.access.memberId} />}
     {summary.data && visibleTab === 'finance' && <WorkspaceFinance workspaceId={selectedId} />}
     {summary.data && visibleTab === 'analytics' && <WorkspaceAnalytics workspaceId={selectedId} />}
-  </div></main>;
+  </div></main><div className="landing-page client-dashboard-footer"><LandingFooter /></div></>;
 }
 
 export function WorkspaceAccept() {

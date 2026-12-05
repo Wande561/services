@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, NotFoundException, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { AccountRole, Prisma, ServiceCategory } from '@prisma/client';
 import { createHash, randomBytes, scrypt as scryptCallback, timingSafeEqual } from 'crypto';
 import { promisify } from 'util';
@@ -6,6 +6,7 @@ import { OAuth2Client } from 'google-auth-library';
 import { MailService } from './mail.service';
 import { PrismaService } from './prisma.service';
 import { requiredText } from './request-validation';
+import { imageData } from './photo-validation';
 
 const scrypt = promisify(scryptCallback);
 export const sessionLifetime = 24 * 60 * 60 * 1000;
@@ -230,7 +231,7 @@ export class AuthService {
       select: {
         expiresAt: true,
         user: {
-          select: { id: true, email: true, name: true, isVerificationAdmin: true, isSuspended: true, createdAt: true, profile: { select: profileFields } },
+          select: { id: true, email: true, name: true, photoUpdatedAt: true, isVerificationAdmin: true, isSuspended: true, createdAt: true, profile: { select: profileFields } },
         },
       },
     });
@@ -238,6 +239,19 @@ export class AuthService {
     if (session.user.isSuspended) throw new ForbiddenException('This account is suspended. Please contact support.');
     const { isSuspended: _isSuspended, ...user } = session.user;
     return user;
+  }
+
+  async updatePhoto(token: string | undefined, photo: unknown) {
+    const user = await this.currentUser(token);
+    const parsed = photo === null ? null : imageData(photo);
+    await this.db.user.update({ where: { id: user.id }, data: { photoData: parsed?.image ?? null, photoMime: parsed?.mimeType ?? null, photoUpdatedAt: parsed ? new Date() : null } });
+    return this.currentUser(token);
+  }
+
+  async getPhoto(id: string) {
+    const user = await this.db.user.findUnique({ where: { id }, select: { photoData: true, photoMime: true, isSuspended: true } });
+    if (!user?.photoData || !user.photoMime || user.isSuspended) throw new NotFoundException('Photo not found');
+    return { data: user.photoData, mime: user.photoMime };
   }
 
   async recordPresence(token?: string) {

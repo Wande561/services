@@ -1,4 +1,4 @@
-import { Body, ConflictException, Controller, ForbiddenException, Get, Header, Patch, Post, Query, Req, Res } from '@nestjs/common';
+import { Body, ConflictException, Controller, ForbiddenException, Get, Header, Param, Patch, Post, Query, Req, Res } from '@nestjs/common';
 import { randomBytes, timingSafeEqual } from 'crypto';
 import type { Request, Response } from 'express';
 import { AuthService, persistentSessionLifetime, type OnboardingInput } from './auth.service';
@@ -58,6 +58,19 @@ export class AuthController {
 
   @Get('me')
   me(@Req() req: Request) { return this.auth.currentUser(req.cookies?.session); }
+
+  @Get('photo/:id')
+  async photo(@Param('id') id: string, @Res() res: Response) {
+    const photo = await this.auth.getPhoto(id);
+    res.set({ 'Content-Type': photo.mime, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    res.send(photo.data);
+  }
+
+  @Patch('photo')
+  updatePhoto(@Body() body: any, @Req() req: Request) {
+    checkFrontendOrigin(req.get('origin'));
+    return this.auth.updatePhoto(req.cookies?.session, body?.photo);
+  }
 
   @Post('onboarding')
   completeOnboarding(@Body() body: OnboardingInput, @Req() req: Request) {

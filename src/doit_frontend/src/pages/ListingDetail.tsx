@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Image as ImageIcon, MapPin, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, MapPin, Star } from 'lucide-react';
 import FavoriteButton from '../components/FavoriteButton';
+import ListingPhotoPlaceholder from '../components/ListingPhotoPlaceholder';
 import PresenceStatus from '../components/PresenceStatus';
 import { apiRequest } from '../utils/apiRequest';
 import { discoveryKey } from '../utils/discovery';
@@ -38,7 +39,7 @@ export default function ListingDetail() {
           </div>
           {photos.length > 1 && <div className="listing-detail__thumbnails" aria-label="Choose a photo">{photos.map((photo, index) => <button key={photo.id} type="button" onClick={() => setSelected(index)} aria-label={`Show photo ${index + 1}`} aria-pressed={index === selectedIndex}><img src={imageUrl(photo.id)} alt="" loading="lazy" /></button>)}</div>}
           {currentUser?.profile?.role !== 'provider' && currentUser?.profile?.role !== 'admin' && <Link to={bookingPath(service.id, photos[selectedIndex].id)} className="listing-detail__photo-link">Request a quote for this photo <ArrowRight aria-hidden="true" /></Link>}
-        </> : <div className="listing-detail__empty"><ImageIcon aria-hidden="true" /><span>No photos yet</span></div>}
+        </> : <ListingPhotoPlaceholder />}
       </section>
       <div className="listing-detail__info">
         <div className="listing-detail__tags"><span>{categoryLabel(service.category)}</span><span><MapPin aria-hidden="true" /> {service.location}</span></div>

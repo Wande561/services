@@ -5,6 +5,7 @@ import { ServiceCategoryEnum, type AccountRole } from '../types';
 import { accountDestination } from '../utils/accountRoutes';
 import { serviceCategoryToString } from '../utils/serviceUtils';
 import FilterSelect from '../components/FilterSelect';
+import ProfilePhoto from '../components/ProfilePhoto';
 import { ArrowRight, BriefcaseBusiness, UserRound } from 'lucide-react';
 
 const inputClass = 'mt-1 w-full rounded-lg border border-white/20 bg-gray-900 p-3 text-white focus:border-orange-400';
@@ -41,6 +42,7 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
   const [otherService, setOtherService] = useState(account.profile?.otherService ?? '');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,7 +77,7 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
 
   return (
     <main className="onboarding-page min-h-screen text-white">
-      <header className="onboarding-header"><a href="/" className="onboarding-brand"><span>ATLAS<span className="onboarding-brand__v">V</span>ELD</span></a><button type="button" disabled={busy} onClick={logout}>Sign out <ArrowRight size={15} aria-hidden="true" /></button></header>
+      <header className="onboarding-header"><a href="/" className="onboarding-brand"><span className="atlas-wordmark">ATLAS<span className="onboarding-brand__v atlas-wordmark__v">V</span>ELD</span></a><button type="button" disabled={busy} onClick={logout}>Sign out <ArrowRight size={15} aria-hidden="true" /></button></header>
       <div className="onboarding-layout">
       <div className="onboarding-shell">
         <div className="onboarding-intro"><h2>Set up your profile.</h2><span>Enter your details below.</span></div>
@@ -98,6 +100,7 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
               </div>
             </fieldset>
 
+            <ProfilePhoto onBusy={setPhotoBusy} />
             <label className="block">
               Full name
               <input className={inputClass} required maxLength={100} autoComplete="name"
@@ -137,7 +140,7 @@ function ProfileForm({ account }: { account: NonNullable<ReturnType<typeof useAu
             )}
 
             {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-            <button type="submit" className="onboarding-submit" disabled={busy}>
+            <button type="submit" className="onboarding-submit" disabled={busy || photoBusy}>
               {busy ? 'Saving…' : 'Save profile'} <ArrowRight size={17} aria-hidden="true" />
             </button>
           </fieldset>

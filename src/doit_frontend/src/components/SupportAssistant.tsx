@@ -137,7 +137,7 @@ export default function SupportAssistant({ role, visible }: { role: AccountRole;
 
   return <>
     {visible && <button ref={triggerRef} type="button" className="support-assistant-trigger" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-expanded={open} aria-controls="service-connect-ai-assistant">
-      <Sparkles size={18} aria-hidden="true" /><span>{role === 'provider' ? 'Provider Assistant' : 'AI Support'}</span>
+      <span>{role === 'provider' ? 'Provider Assistant' : 'AI Support'}</span>
     </button>}
     {open && <div className="support-assistant-overlay">
       <button type="button" className="support-assistant-backdrop" aria-label="Close assistant" onClick={() => { setOpen(false); triggerRef.current?.focus(); }} />

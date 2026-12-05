@@ -1,3 +1,4 @@
+import LandingFooter from '../components/LandingFooter';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
@@ -87,7 +88,7 @@ function ListingForm({ listing, profile, workspaces, defaultWorkspaceId, busy, e
   }
 
   return (
-    <form onSubmit={submit} className="mb-8 rounded-xl border border-gray-700 bg-gray-800 p-5 sm:p-6">
+    <form onSubmit={submit} className="listing-editor mb-8 rounded-xl border p-5 sm:p-6">
       <h2 className="mb-4 text-xl font-semibold">{listing ? 'Edit listing' : 'New listing'}</h2>
       <fieldset disabled={busy || reading} className="grid gap-4 sm:grid-cols-2">
         {!listing && workspaces.length > 0 && <label className="text-sm font-medium">Workspace<select name="workspaceId" className={inputClass} defaultValue={defaultWorkspaceId || workspaces[0]?.id}>{workspaces.map(workspace => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}</select></label>}
@@ -126,7 +127,7 @@ function ListingForm({ listing, profile, workspaces, defaultWorkspaceId, busy, e
         </label>
         <div className="sm:col-span-2">
           <p className="text-sm font-medium">Listing photos (optional)</p>
-          <p id="listing-photo-help" className="mt-1 text-sm text-gray-300">Select up to 20 JPEG, PNG or WebP images at once, 1 MB each. Hold Ctrl (or Command on Mac) to select multiple files. You can also add files in several selections before saving.</p>
+          <p id="listing-photo-help" className="mt-1 text-sm text-gray-300">Select up to 20 JPEG, PNG or WebP images at once, 1 MB each.</p>
           <p className="mt-1 text-sm text-emerald-300" aria-live="polite">{keepPhotoIds.length + photos.length} of 20 photos selected</p>
           {keepPhotoIds.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{keepPhotoIds.map(id => <div key={id} className="w-28"><img src={`/api/services/photos/${encodeURIComponent(id)}`} alt="Current listing photo" className="h-20 w-28 rounded-lg object-cover" /><button type="button" className="mt-1 text-sm text-emerald-300 underline" onClick={() => setKeepPhotoIds(ids => ids.filter(item => item !== id))}>Remove</button></div>)}</div>}
           <input aria-label="Add listing photos" aria-describedby="listing-photo-help" className={inputClass} type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={addPhotos} />
@@ -136,7 +137,7 @@ function ListingForm({ listing, profile, workspaces, defaultWorkspaceId, busy, e
         {(validationError || error) && <p role="alert" className="text-sm text-red-300 sm:col-span-2">{validationError || error}</p>}
         <div className="flex flex-wrap gap-3 sm:col-span-2">
           <button type="submit" className="btn-primary disabled:opacity-50">
-            {busy ? 'Saving…' : listing ? 'Save changes' : 'Save draft'}
+            {busy ? (listing ? 'Saving…' : 'Publishing…') : listing ? 'Save changes' : 'Publish'}
           </button>
           <button type="button" onClick={onCancel} className="btn-secondary">Cancel</button>
         </div>
@@ -169,10 +170,20 @@ export default function ManageListings() {
 
   const save = useMutation({
     mutationFn: ({ input, id }: { input: ServiceListingInput; id?: string }) => saveListing(input, id),
-    onSuccess: async (_, { id }) => {
+    onSuccess: async (saved, { id }) => {
+      if (!id) {
+        try {
+          await setListingPublication(saved.id, true);
+          setNotice('Listing published. Clients can now find it under Services.');
+        } catch (error) {
+          const reason = error instanceof Error ? error.message : 'Please try again.';
+          setNotice(`Your listing was saved as a draft, but could not be published. ${reason} Use Publish on the listing to try again.`);
+        }
+      } else {
+        setNotice('Listing updated.');
+      }
       await refreshListings();
       setEditing(null);
-      setNotice(id ? 'Listing updated.' : 'Draft saved. Select Publish below to make it visible to clients.');
     },
   });
   const publish = useMutation({
@@ -192,12 +203,11 @@ export default function ManageListings() {
   }
 
   return (
-    <main className="polished-page listings-manage-page min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6">
+    <><main className="polished-page listings-manage-page min-h-screen bg-gray-900 px-4 py-12 text-white sm:px-6">
       <div className="mx-auto max-w-5xl">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="listings-manage__header mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Link to="/provider-dashboard" className="text-sm text-orange-300 hover:underline">← Provider dashboard</Link>
-            <p className="workspace-eyebrow">YOUR BUSINESS / SERVICES</p><h1 className="mt-2 text-3xl font-bold sm:text-4xl">Your listings</h1>
+            <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Your listings</h1>
             <p className="mt-2 text-sm text-gray-300">Create a listing, then publish it to appear in the service catalog.</p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -231,7 +241,7 @@ export default function ManageListings() {
           </div>
         )}
         {query.data?.length === 0 && !editing && (
-          <p className="rounded-xl border border-gray-700 bg-gray-800 p-6 text-gray-300">You have no listings yet. Select New listing, save your service details, then select Publish so clients can find you.</p>
+          <div className="listings-manage__empty"><h2>No listings yet</h2><p>Create a listing and publish it so clients can find your services.</p></div>
         )}
         {workspaceFilter && <p className="mb-4 rounded-lg border border-gray-700 bg-gray-800 px-4 py-3 text-sm text-gray-300">Showing services for <strong className="text-white">{workspaceName || 'this workspace'}</strong>. <Link to="/provider-dashboard/listings" className="text-emerald-300 underline">Show all</Link></p>}
         {visibleListings.length > 0 && <div className="listing-filters" role="group" aria-label="Filter listings">{([['all', 'All', visibleListings.length], ['published', 'Published', visibleListings.filter(item => item.isPublished).length], ['draft', 'Drafts', visibleListings.filter(item => !item.isPublished).length]] as const).map(([value, label, count]) => <button type="button" key={value} className={filter === value ? 'is-active' : ''} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label} <span>{count}</span></button>)}</div>}
@@ -244,9 +254,9 @@ export default function ManageListings() {
                   {listing.isPublished ? 'Published · visible to clients' : 'Draft · not visible to clients'}
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" className="btn-secondary disabled:opacity-50" disabled={busy || editing !== null}
+                  <button type="button" className="btn-secondary listing-manage-edit disabled:opacity-50" disabled={busy || editing !== null}
                     onClick={() => openForm(listing)}>Edit</button>
-                  <button type="button" className="btn-primary disabled:opacity-50" disabled={busy || editing !== null}
+                  <button type="button" className="btn-primary listing-manage-publish disabled:opacity-50" disabled={busy || editing !== null}
                     onClick={() => { setNotice(''); publish.mutate(listing); }}>
                     {listing.isPublished ? 'Unpublish' : 'Publish'}
                   </button>
@@ -256,6 +266,6 @@ export default function ManageListings() {
           ))}
         </div>
       </div>
-    </main>
+    </main><div className="landing-page client-dashboard-footer"><LandingFooter /></div></>
   );
 }
