@@ -888,3 +888,37 @@ textarea { resize: none !important; }
   .app-theme .page-stage .client-verification-prompt__copy > a::after { content: none; }
   .app-theme .page-stage .client-verification-prompt__portraits { max-width: 300px; height: 135px; }
 }
+
+/* Mobile navigation drawer */
+.mobile-nav-trigger, .mobile-nav-overlay { display: none; }
+@media (max-width: 760px) {
+  .app-theme .client-navbar .client-navbar__inner { justify-content: flex-start; gap: 14px; min-height: 68px; padding: 0 16px; }
+  .app-theme .client-navbar .mobile-nav-trigger { display: grid; flex: none; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: #171717 !important; cursor: pointer; }
+  .app-theme .client-navbar .mobile-nav-trigger svg { width: 23px; height: 23px; color: inherit !important; }
+  .app-theme .client-navbar .client-navbar__brand { position: static; transform: none; font-size: 16px; }
+  .app-theme .client-navbar .client-navbar__actions { display: none; }
+  .app-theme .mobile-nav-overlay { position: fixed; z-index: 100; inset: 0; display: block; background: #10181380; }
+  .app-theme .mobile-nav-drawer { position: absolute; top: 0; bottom: 0; left: 0; display: flex; flex-direction: column; width: min(320px, 88vw); overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px max(20px, env(safe-area-inset-bottom)); background: #fff; box-shadow: 8px 0 32px #10181326; }
+  .app-theme .mobile-nav-drawer__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 18px; border-bottom: 1px solid #e0e7e2; }
+  .app-theme .mobile-nav-drawer__brand { color: #224f10 !important; font-family: 'Michroma', sans-serif; font-size: 16px; font-weight: 800; text-decoration: none; white-space: nowrap; -webkit-text-stroke: .35px currentColor; }
+  .app-theme .mobile-nav-drawer__brand span { display: inline-block; color: inherit !important; transform: scaleY(1.35); }
+  .app-theme .mobile-nav-drawer__head button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: #f3f6f3; cursor: pointer; }
+  .app-theme .mobile-nav-drawer__head button svg { width: 20px; height: 20px; }
+  .app-theme .mobile-nav-drawer__account { display: flex; align-items: center; gap: 12px; padding: 18px 2px; border-bottom: 1px solid #e0e7e2; }
+  .app-theme .mobile-nav-drawer__avatar { position: relative; display: grid; flex: none; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #eaf2e6; color: #224f10 !important; font-size: 16px; font-weight: 700; }
+  .app-theme .mobile-nav-drawer__avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .app-theme .mobile-nav-drawer__account strong, .app-theme .mobile-nav-drawer__account small { display: block; }
+  .app-theme .mobile-nav-drawer__account strong { color: #171717 !important; font-size: 15px; }
+  .app-theme .mobile-nav-drawer__account small { margin-top: 3px; color: #687370 !important; font-size: 13px; }
+  .app-theme .mobile-nav-drawer__links { display: grid; gap: 3px; padding: 14px 0; }
+  .app-theme .mobile-nav-drawer__links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 12px; border-radius: 8px; color: #25312a !important; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .app-theme .mobile-nav-drawer__links a svg { width: 19px; height: 19px; color: #687a6e !important; }
+  .app-theme .mobile-nav-drawer__links a.active { background: #eaf2e6; color: #224f10 !important; font-weight: 700; }
+  .app-theme .mobile-nav-drawer__links a.active :is(span, svg) { color: #224f10 !important; }
+  .app-theme .mobile-nav-drawer__footer { display: grid; gap: 8px; margin-top: auto; padding-top: 16px; border-top: 1px solid #e0e7e2; }
+  .app-theme .mobile-nav-drawer__footer button { min-height: 44px; padding: 10px 12px; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .app-theme .mobile-nav-drawer__switch { border: 1px solid #224f10; background: #224f10; color: #fff !important; }
+  .app-theme .mobile-nav-drawer__signout { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #d8e0dd; background: #fff; color: #171717 !important; }
+  .app-theme .mobile-nav-drawer__signout svg { width: 17px; height: 17px; }
+  .app-theme .mobile-nav-drawer :is(a, button):focus-visible, .app-theme .mobile-nav-trigger:focus-visible { outline: 2px solid #224f10; outline-offset: 2px; }
+}

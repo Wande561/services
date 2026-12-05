@@ -46,6 +46,8 @@ export default function SiteNavbar() {
   const [open, setOpen] = useState(false);
   const [roleError, setRoleError] = useState('');
   const accountMenuRef = useRef<HTMLDetailsElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const profileRole = currentUser?.profile?.role;
@@ -63,6 +65,27 @@ export default function SiteNavbar() {
     return () => document.removeEventListener('pointerdown', closeOutside);
   }, []);
   useEffect(() => { if (!open) return; const key = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); }; document.addEventListener('keydown', key); return () => document.removeEventListener('keydown', key); }, [open]);
+  useEffect(() => {
+    if (!open || !mobileDrawerRef.current) return;
+    const desktop = window.matchMedia('(min-width: 761px)');
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, [open]);
+  useEffect(() => {
+    if (!open || !mobileDrawerRef.current) return;
+    const drawer = mobileDrawerRef.current;
+    drawer.querySelector<HTMLButtonElement>('button')?.focus();
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const items = Array.from(drawer.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled)'));
+      if (!items.length) return;
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items[items.length - 1].focus(); }
+      else if (!event.shiftKey && document.activeElement === items[items.length - 1]) { event.preventDefault(); items[0].focus(); }
+    };
+    document.addEventListener('keydown', trapFocus);
+    return () => { document.removeEventListener('keydown', trapFocus); mobileMenuButtonRef.current?.focus(); };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
@@ -110,14 +133,30 @@ export default function SiteNavbar() {
   const providerNavigation = (role === 'provider' || role === 'client') && !adminMode;
   if ((role === 'client' || role === 'provider') && !adminMode) {
     const primary = links.filter(link => ['/services', '/quotes'].includes(link.to)).map(link => link.to === '/quotes' ? { ...link, to: '/activity', label: 'Activity' } : link.to === '/services' ? { ...link, label: 'Categories' } : link);
-    return <header className={`client-navbar${role === 'provider' ? ' client-navbar--provider' : ''}`}>
+    const mobileLinks = role === 'provider' ? [
+      { to: accountHome(role), label: 'Overview', icon: Home, end: true },
+      { to: '/workspace', label: 'Workspace', icon: Building2 },
+      { to: '/provider-dashboard/listings', label: 'Listings', icon: Store },
+      { to: '/provider-dashboard/insights', label: 'Business insights', icon: LayoutDashboard },
+    ] : [
+      { to: accountHome(role), label: 'Home', icon: Home, end: true },
+      { to: '/services', label: 'Find services', icon: Search },
+      { to: '/favourites', label: 'Favourites', icon: Heart },
+    ];
+    return <><header className={`client-navbar${role === 'provider' ? ' client-navbar--provider' : ''}`}>
       <div className="client-navbar__inner">
+        <button ref={mobileMenuButtonRef} type="button" className="mobile-nav-trigger" aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}><Menu aria-hidden="true" /></button>
         <Link to={accountHome(role)} className="client-navbar__brand">ATLAS<span className="client-navbar__brand-v">V</span>ELD</Link>
         <nav className="client-navbar__links" aria-label="Main navigation">{role === 'provider' ? <><NavLink to="/workspace" className={({ isActive }) => `client-navbar__link${isActive ? ' is-active' : ''}`}>Workspace</NavLink><NavLink to="/provider-dashboard/listings" className={({ isActive }) => `client-navbar__link${isActive ? ' is-active' : ''}`}>Listings</NavLink></> : <><CategoriesMenu /><ClientSearch /></>}</nav>
         <div className="client-navbar__actions">{role === 'provider' && <NavLink to="/provider-dashboard/insights" className={({ isActive }) => `client-navbar__link atlas-insights-link${isActive ? ' is-active' : ''}`}>Business insights</NavLink>}<NotificationMenu /><InboxMenu />{role === 'client' && <Link className="client-navbar__icon" to="/favourites" aria-label="Favourites"><Heart aria-hidden="true" /></Link>}<NavLink to="/activity" className={({ isActive }) => `client-navbar__link client-navbar__activity${isActive || pathname === '/bookings' || pathname === '/quotes' ? ' is-active' : ''}`}>Activity</NavLink>
         <details ref={accountMenuRef} className="client-navbar__menu"><summary aria-label="Account and navigation menu"><span className="client-navbar__avatar" aria-hidden="true">{currentUser && <AccountAvatar key={currentUser.photoUpdatedAt || 'none'} id={currentUser.id} name={currentUser.name || currentUser.email} version={currentUser.photoUpdatedAt ?? null} />}</span></summary><div className="client-navbar__dropdown" onClick={event => { if ((event.target as HTMLElement).closest('a') && !(event.target as HTMLElement).closest('.client-category-menu')) event.currentTarget.parentElement?.removeAttribute('open'); }}><div className="client-navbar__mobile-links">{role === 'provider' ? <><NavLink to="/workspace"><Building2 aria-hidden="true" /><span>Workspace</span></NavLink><NavLink to="/provider-dashboard/listings"><Store aria-hidden="true" /><span>Listings</span></NavLink><NavLink to="/provider-dashboard/insights"><LayoutDashboard aria-hidden="true" /><span>Business insights</span></NavLink><NavLink to="/activity"><ClipboardList aria-hidden="true" /><span>Activity</span></NavLink></> : <><ClientSearch />{primary.map(({ to, label, end, count }) => to === '/services' ? <CategoriesMenu key={to} /> : <NavLink key={to} to={to} end={end}>{label}{!!count && ` (${count > 99 ? '99+' : count})`}</NavLink>)}</>}</div><div className="client-profile-menu__header"><strong>{currentUser?.name || 'My account'}</strong><span title={currentUser?.email}>{currentUser?.email}</span><button className="client-profile-menu__switch" type="button" onClick={() => void selectRole(role === 'provider' ? 'client' : 'provider')}>{role === 'provider' ? 'Switch to client' : canBeProvider ? 'Switch to provider' : 'Become an Atlas'}</button></div><div className="client-profile-menu__group"><NavLink to="/settings">Account settings</NavLink><NavLink to="/complaints">Help and support</NavLink>{currentUser?.isVerificationAdmin && <NavLink to="/admin">Admin centre</NavLink>}</div><div className="client-profile-menu__group client-profile-menu__signout"><button type="button" onClick={() => void logout()}><LogOut size={17} aria-hidden="true" /> Sign out</button></div>{roleError && <p role="alert">{roleError}</p>}{error && <p role="alert">{error}</p>}</div></details></div>
       </div>
-    </header>;
+    </header>{open && <div className="mobile-nav-overlay" onClick={() => setOpen(false)}><div ref={mobileDrawerRef} id="mobile-navigation" className="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" onClick={event => event.stopPropagation()}>
+      <div className="mobile-nav-drawer__head"><Link to={accountHome(role)} onClick={() => setOpen(false)} className="mobile-nav-drawer__brand">ATLAS<span>V</span>ELD</Link><button type="button" aria-label="Close navigation" onClick={() => setOpen(false)}><X aria-hidden="true" /></button></div>
+      <div className="mobile-nav-drawer__account"><span className="mobile-nav-drawer__avatar">{currentUser && <AccountAvatar key={currentUser.photoUpdatedAt || 'none'} id={currentUser.id} name={currentUser.name || currentUser.email} version={currentUser.photoUpdatedAt ?? null} />}</span><span><strong>{currentUser?.name || 'My account'}</strong><small>{role === 'provider' ? 'Atlas account' : 'Client account'}</small></span></div>
+      <nav className="mobile-nav-drawer__links" aria-label="Mobile navigation">{[...mobileLinks, { to: '/activity', label: 'Activity', icon: ClipboardList }, { to: '/messages', label: 'Messages', icon: MessageSquare }, { to: '/notifications', label: 'Notifications', icon: Bell }, { to: '/settings', label: 'Account settings', icon: Settings }, { to: '/complaints', label: 'Help and support', icon: LifeBuoy }].map(({ to, label, icon: Icon, ...options }) => <NavLink key={to} to={to} end={'end' in options && options.end} onClick={() => setOpen(false)}><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}</nav>
+      <div className="mobile-nav-drawer__footer"><button type="button" className="mobile-nav-drawer__switch" onClick={() => void selectRole(role === 'provider' ? 'client' : 'provider')}>{role === 'provider' ? 'Switch to client' : canBeProvider ? 'Switch to Atlas' : 'Become an Atlas'}</button><button type="button" className="mobile-nav-drawer__signout" onClick={() => { setOpen(false); void logout(); }}><LogOut aria-hidden="true" /> Sign out</button>{(roleError || error) && <p role="alert">{roleError || error}</p>}</div>
+    </div></div>}</>;
   }
   const providerGroups = [
     { label: 'Workspace', paths: [role === 'provider' ? '/provider-dashboard' : '/dashboard', '/workspace', '/bookings', '/quotes', '/messages', '/services'] },
