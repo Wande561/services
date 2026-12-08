@@ -107,3 +107,95 @@
 .page-stage .landing-page .landing-nav .landing-nav__join:hover { background: #fff !important; border-color: #fff !important; color: #101411 !important; }
 .page-stage .landing-page .landing-nav .landing-nav__join svg { color: #101411 !important; }
 .page-stage .landing-page .landing-nav .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #303430; }
+
+/* Landing navbar: invisible over the opening section, white on scroll. */
+.page-stage .landing-page header.landing-nav:not(.landing-nav--scrolled),
+.page-stage .landing-page .landing-nav:not(.landing-nav--scrolled) > nav.landing-nav__links {
+  background: #000 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.page-stage .landing-page header.landing-nav.landing-nav--scrolled,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled > nav.landing-nav__links {
+  background: #fff !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e6eceb !important;
+  box-shadow: 0 8px 24px #142f2c0a !important;
+}
+.page-stage .landing-page .landing-nav.landing-nav--scrolled :is(.landing-menu-trigger, .landing-nav__signin, .landing-nav__support) { color: #111 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-menu-trigger svg { color: #111 !important; }
+.page-stage .landing-page .landing-nav--scrolled .landing-nav__brand .atlas-wordmark,
+.page-stage .landing-page .landing-nav--scrolled .landing-nav__brand span { color: #111 !important; }
+.page-stage .landing-page .landing-nav--scrolled .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #f2f4f4 !important; }
+.page-stage .landing-page .landing-nav--scrolled .landing-nav__join,
+.page-stage .landing-page .landing-nav--scrolled .landing-nav__join:hover {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: #fff !important;
+}
+.page-stage .landing-page .landing-nav--scrolled .landing-nav__join svg { color: #fff !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-mobile-trigger svg { color: #111 !important; }
+
+/* Keep the landing navbar black so it blends with the black page at every scroll position. */
+.page-stage .landing-page header.landing-nav,
+.page-stage .landing-page header.landing-nav.landing-nav--scrolled,
+.page-stage .landing-page .landing-nav > nav.landing-nav__links {
+  background: #000 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.page-stage .landing-page .landing-nav.landing-nav--scrolled :is(.landing-menu-trigger, .landing-nav__signin, .landing-nav__support) { color: #fff !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-menu-trigger svg { color: #fff !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__brand .atlas-wordmark,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__brand span { color: #fff !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #303430 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__join,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__join:hover {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: #111 !important;
+}
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__join svg { color: #111 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-mobile-trigger svg { color: #fff !important; }
+
+/* The inner nav must stay black in the scrolled state too. */
+.page-stage .landing-page .landing-nav.landing-nav--scrolled > nav.landing-nav__links {
+  background: #000 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* White navbar once the page is scrolled, with black text and a black CTA. */
+.page-stage .landing-page header.landing-nav.landing-nav--scrolled,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled > nav.landing-nav__links {
+  background: #fff !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e6eceb !important;
+  box-shadow: 0 8px 24px #142f2c0a !important;
+}
+.page-stage .landing-page .landing-nav.landing-nav--scrolled :is(.landing-menu-trigger, .landing-nav__signin, .landing-nav__support) { color: #111 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-menu-trigger svg { color: #111 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__brand .atlas-wordmark,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__brand span { color: #111 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #f2f4f4 !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__join,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__join:hover {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: #fff !important;
+}
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-nav__join svg { color: #fff !important; }
+.page-stage .landing-page .landing-nav.landing-nav--scrolled .landing-mobile-trigger svg { color: #111 !important; }
+
+/* Clean, slightly shorter white navbar with no divider line. */
+.page-stage .landing-page header.landing-nav.landing-nav--scrolled,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled > nav.landing-nav__links {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.page-stage .landing-page header.landing-nav.landing-nav--scrolled {
+  min-height: 68px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}

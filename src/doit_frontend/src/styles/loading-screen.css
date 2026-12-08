@@ -1,0 +1,87 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  overflow: hidden;
+  background: #000 !important;
+  color: #fff !important;
+  animation: loading-screen-fade .35s ease both;
+}
+.loading-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#ffffff0a 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  opacity: .55;
+  pointer-events: none;
+}
+.loading-screen__aura {
+  position: absolute;
+  width: min(560px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0f9d942c, transparent 66%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.loading-screen__brand {
+  position: relative;
+  z-index: 1;
+  color: #fff !important;
+  font-family: 'Michroma', sans-serif;
+  font-size: clamp(26px, 4.2vw, 46px);
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.loading-screen__brand span {
+  display: inline-block;
+  color: inherit !important;
+  transform: scaleY(1.35);
+  transform-origin: center;
+}
+.loading-screen__bar {
+  position: relative;
+  z-index: 1;
+  width: 180px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ffffff17;
+}
+.loading-screen__bar span {
+  display: block;
+  width: 44%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #fff 35%, #8fe8dd 65%, transparent);
+  animation: loading-screen-sweep 1.7s ease-in-out infinite;
+}
+.loading-screen p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #9aa6a4 !important;
+  font-family: 'Manrope', 'Source Sans 3', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+@keyframes loading-screen-sweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(330%); }
+}
+@keyframes loading-screen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen, .loading-screen__bar span { animation: none; }
+  .loading-screen__bar span { width: 100%; opacity: .6; }
+}

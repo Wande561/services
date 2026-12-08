@@ -3,6 +3,7 @@ import ServiceStory from '../components/ServiceStory';
 import LandingLocations from '../components/LandingLocations';
 import ImmersiveIntro from '../components/ImmersiveIntro';
 import LandingFooter from '../components/LandingFooter';
+import LoadingScreen from '../components/LoadingScreen';
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, MessageCircle, Menu, X, Search, BriefcaseBusiness, CircleHelp, LogIn } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
@@ -10,7 +11,6 @@ import { useAuth } from '../contexts/AppContext';
 import { accountDestination, accountHome } from '../utils/accountRoutes';
 import { ServiceCategoryEnum } from '../types';
 import { categoryLabel } from '../utils/serviceUtils';
-import { AccountsIcon, AiAgentIcon, BookingsIcon, ConnectionCheckIcon, MessagingIcon, PaymentsIcon, ProvidersIcon, VerificationIcon } from '../components/LandingIcons';
 
 const steps = [
   { number: '01', title: 'Say what you need.' },
@@ -22,26 +22,19 @@ const providerSteps = [
   { number: '02', title: 'Get requests that fit: jobs near you, in your skills.' },
   { number: '03', title: 'Do great work, collect reviews: your reputation grows with every job.' },
 ];
-const connectionDots = [
-  { key: 'upper-left', motion: 'up-left', className: 'landing-connections__dot--teal', style: { top: '21.1%', left: '15%' } },
-  { key: 'upper-right', motion: 'up-right', className: 'landing-connections__dot--amber', style: { top: '21.1%', left: '85%' } },
-  { key: 'mid-left', motion: 'left', className: 'landing-connections__dot--magenta', style: { top: '50%', left: '12%' } },
-  { key: 'lower-left', motion: 'down-left', className: 'landing-connections__dot--blue', style: { top: '64.5%', left: '15%' } },
-  { key: 'lower-right', motion: 'down-right', className: 'landing-connections__dot--green', style: { top: '64.5%', left: '85%' } },
-];
 
 export default function Home() {
   const { currentUser, isLoading } = useAuth();
   const [openMenu, setOpenMenu] = useState<'services' | 'providers' | 'learn' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
+  const [scrolled, setScrolled] = useState(false);
   const [howAudience, setHowAudience] = useState<'hiring' | 'work'>('hiring');
   const [category, setCategory] = useState<ServiceCategoryEnum>(ServiceCategoryEnum.Plumbing);
   const [pendingQuote] = useState(() => sessionStorage.getItem('pendingQuote'));
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -67,7 +60,7 @@ export default function Home() {
     desktop.addEventListener('change', closeOnDesktop);
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); desktop.removeEventListener('change', closeOnDesktop); mobileTriggerRef.current?.focus(); };
   }, [mobileMenuOpen]);
-  if (isLoading) return <main className="landing-loading" role="status">Loading ATLASVELD…</main>;
+  if (isLoading) return <LoadingScreen label="Loading Atlasveld…" />;
   if (currentUser) return <Navigate to={currentUser.isVerificationAdmin && currentUser.profile ? '/admin' : pendingQuote ? accountDestination(currentUser.profile?.role, new URLSearchParams(pendingQuote)) : accountHome(currentUser.profile?.role)} replace />;
   return <div className="landing-page"><header className={`landing-nav${scrolled ? ' landing-nav--scrolled' : ''}`}><nav aria-label="Welcome navigation" className="landing-nav__links" onKeyDown={event => { if (event.key === 'Escape') setOpenMenu(null); }}>
         <button ref={mobileTriggerRef} type="button" className="landing-mobile-trigger" aria-label="Open navigation" aria-expanded={mobileMenuOpen} aria-controls="landing-mobile-navigation" onClick={() => { setOpenMenu(null); setMobileMenuOpen(true); }}><Menu aria-hidden="true" /></button>
@@ -85,18 +78,9 @@ export default function Home() {
     <ServiceStory />
     <div className="landing-how__switch-row"><div className="landing-how__switch" role="group" aria-label="Choose how to use ATLASVELD"><button type="button" aria-pressed={howAudience === 'hiring'} onClick={() => setHowAudience('hiring')}>Become a Client</button><button type="button" aria-pressed={howAudience === 'work'} onClick={() => setHowAudience('work')}>Become an Atlas</button></div></div>
     <section className="landing-how" aria-labelledby="how-title"><div className="landing-how__content"><h2 id="how-title">How it works</h2><ul className="landing-how__list">{(howAudience === 'hiring' ? steps : providerSteps).map(({ number, title }) => <li key={number}><span className="landing-how__check" aria-hidden="true">{Number(number)}</span><div><h3>{title}</h3></div></li>)}</ul><Link className="landing-how__cta" to={`/signin?role=${howAudience === 'hiring' ? 'client' : 'provider'}`}>Get started for free <ArrowRight size={15} aria-hidden="true" /></Link></div><figure className="landing-how__media"><img src="/how-service-aurora.jpg" alt="" /><span className="landing-how__stars" aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <i key={index} />)}</span></figure></section>
-    <LandingLocations />
-    <LandingShowcase />
-    <section className="landing-connections" aria-label="Find and connect with service providers">
-      <div className="landing-connections__services">{[{ icon: AccountsIcon, title: 'Customer accounts', description: 'User profiles', tone: 'purple' }, { icon: ProvidersIcon, title: 'Service providers', description: 'Provider network', tone: 'blue' }, { icon: BookingsIcon, title: 'Bookings', description: 'Appointment management', tone: 'teal' }, { icon: MessagingIcon, title: 'Messaging', description: 'Customer-provider communication', tone: 'pink' }, { icon: PaymentsIcon, title: 'Payments', description: 'Deposit processing', tone: 'yellow' }].map(({ icon: Icon, title, tone }) => <div key={title} className={`landing-connections__service landing-connections__service--${tone}`}><Icon /><span className="landing-connections__service-copy"><strong>{title}</strong></span><ConnectionCheckIcon /></div>)}</div>
-      <div className="landing-connections__middle" aria-hidden="true"><svg viewBox="0 0 200 400" preserveAspectRatio="none"><path d="M0 35 100 200 0 117M0 200h200M0 283 100 200 0 365M200 35 100 200 200 117M200 283 100 200 200 365" /></svg>{connectionDots.map(dot => <span key={dot.key} className={`landing-connections__dot ${dot.className}`} style={dot.style} data-motion={dot.motion} />)}<div className="landing-connections__mark"><img src="/atlasveld-mark-black.png" alt="" /></div></div>
-      <div className="landing-connections__panel"><h2 className="landing-connections__panel-title"><span className="landing-connections__panel-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span><span className="landing-connections__panel-word">ECOSYSTEM</span></h2><div className="landing-connections__features">{[{ icon: MessagingIcon, title: 'Customer Support', text: 'Help when you need it.', tone: 'red' }, { icon: AccountsIcon, title: 'Community', text: 'Local clients and providers.', tone: 'terracotta' }, { icon: AiAgentIcon, title: 'AI Agent', text: 'Smarter assistance.', tone: 'lime' }, { icon: VerificationIcon, title: 'Verification', text: 'Trusted accounts and badges.', tone: 'plum' }].map(({ icon: Icon, title, tone }) => <div key={title} className={`landing-connections__feature landing-connections__feature--${tone}`}><Icon /><h3>{title}</h3></div>)}</div></div>
-    </section>
     <section className="landing-statement" aria-labelledby="landing-statement-title">
       <div className="landing-statement__art" aria-hidden="true"><img src="/landing-butterfly-transparent.png" alt="" /></div>
       <h2 id="landing-statement-title">GOOD PEOPLE.<br />GREAT WORK.</h2>
-      <p>Find local people with the skills you need, request a quote and get your next job done.</p>
-      <Link to="/signin?role=client" className="landing-statement__action">Find a service</Link>
     <div className="landing-end" aria-labelledby="booking-timeline-title">
       <h2 id="booking-timeline-title">Timeline</h2>
       <ol className="landing-end__timeline" aria-label="Booking a service">
@@ -107,5 +91,7 @@ export default function Home() {
       </ol>
     </div>
     </section>
+    <LandingLocations />
+    <LandingShowcase />
   </main><LandingFooter /></div>;
 }

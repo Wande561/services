@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
 import { accountDestination } from '../utils/accountRoutes';
 import Home from './Home';
+import LoadingScreen from '../components/LoadingScreen';
 
 export default function SignIn() {
   const { login, register, googleLogin, currentUser, isLoading } = useAuth();
@@ -60,7 +61,7 @@ export default function SignIn() {
   }
 
   if (isLoading) {
-    return <p role="status" className="bg-gray-900 min-h-screen p-8 text-white">Loading your account…</p>;
+    return <LoadingScreen label="Loading your account…" />;
   }
   if (currentUser) {
     return <Navigate to={currentUser.isVerificationAdmin && currentUser.profile ? '/admin' : accountDestination(currentUser.profile?.role, searchParams)} replace />;

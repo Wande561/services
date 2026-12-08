@@ -824,7 +824,7 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 @media (max-width: 700px) { .app-theme .page-stage .auth-layout { grid-template-columns: 1fr; } .app-theme .page-stage .auth-story { min-height: 230px; padding: 28px; background-position: center 40% !important; } .page-stage .auth-card { padding: 28px; } }
 .page-stage .landing-page .landing-footer nav { background: transparent !important; }
 .page-stage .landing-page .landing-footer :is(span, p, small, a, svg) { color: #fff !important; }
-.landing-page .landing-footer__inner { display: grid; grid-template-columns: minmax(220px, 1.7fr) repeat(3, minmax(110px, 1fr)); gap: 32px; max-width: 1360px; margin: 0 auto; }
+.landing-page .landing-footer__inner { display: grid; grid-template-columns: repeat(3, minmax(110px, 1fr)); gap: 32px; max-width: 1360px; margin: 0 auto; }
 .landing-page .landing-footer__brand > span { font-family: 'Michroma', sans-serif; font-size: 18px; font-weight: 400; }
 .landing-page .landing-footer__brand p { margin-top: 24px; font-size: 13px; }
 .landing-page .landing-footer__group { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 13px; }
@@ -1765,3 +1765,254 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .page-stage .landing-page .landing-wrap > section.landing-how { margin-bottom: 20px; }
 .page-stage .landing-page .landing-wrap > section.landing-locations { margin-top: -140px; }
 @media (max-width: 760px) { .page-stage .landing-page .landing-wrap > section.landing-locations { margin-top: -75px; } }
+
+/* ------------------------------------------------------------------
+   Black landing canvas
+   The whole page sits on black. Pictures and the small white feature
+   cards keep their own surfaces so nothing is covered or dimmed.
+-------------------------------------------------------------------*/
+html:has(.landing-page),
+body:has(.landing-page),
+.landing-page,
+.page-stage:has(.landing-page),
+.page-stage .landing-page .landing-wrap {
+  background: #000 !important;
+  color: #f4f4f4 !important;
+}
+.landing-page .landing-wrap::before { display: none !important; }
+
+/* Navigation */
+.landing-page .landing-nav,
+.landing-page .landing-nav.landing-nav--scrolled {
+  background: #000 !important;
+  border-color: #ffffff14 !important;
+}
+.landing-page .landing-nav :is(.landing-menu-trigger, .landing-nav__signin, .landing-nav__support) { color: #f4f4f4 !important; }
+.landing-page .landing-nav .landing-nav__brand .atlas-wordmark,
+.landing-page .landing-nav .landing-nav__brand span { color: #fff !important; }
+.landing-page .landing-nav__join,
+.landing-page .landing-nav__join:hover { background: #fff !important; border-color: #fff !important; color: #111 !important; }
+.landing-page .landing-nav__join svg { color: #111 !important; }
+.landing-page .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #ffffff14 !important; }
+
+/* Immersive sections that already had a dark surface */
+.page-stage .landing-page .landing-wrap > section.immersive-intro,
+.page-stage .landing-page .immersive-intro__stage,
+.page-stage .landing-page .landing-wrap > section.service-story,
+.page-stage .landing-page .service-story__stage,
+.page-stage .landing-page .landing-wrap > section.landing-gallery-opening,
+.page-stage .landing-page .landing-wrap > section.landing-service-gallery::before,
+.page-stage .landing-page .landing-service-gallery__stage,
+.page-stage .landing-page .landing-wrap > section.landing-showcase,
+.page-stage .landing-page .landing-showcase__stage {
+  background: #000 !important;
+}
+
+/* Locations */
+.page-stage .landing-page .landing-wrap > section.landing-locations,
+.page-stage .landing-page .landing-locations__stage { background: #000 !important; }
+.page-stage .landing-page .landing-locations__headline span { color: #fff !important; }
+.page-stage .landing-page .landing-locations__place,
+.page-stage .landing-page .landing-locations__place > span { color: #d8e2df !important; }
+.page-stage .landing-page .landing-locations__caption { color: #b9c5c1 !important; }
+.landing-page .landing-locations__sphere ellipse { stroke: #ffffff2e !important; }
+.landing-page .landing-locations__connections { stroke: #ffffff2e !important; fill: #fff !important; }
+
+/* How it works */
+.page-stage .landing-page .landing-wrap > section.landing-how {
+  background: #1a1a1a !important;
+  border: 1px solid #ffffff1a !important;
+}
+.page-stage .landing-page .landing-how__content h2,
+.page-stage .landing-page .landing-how__list h3,
+.page-stage .landing-page .landing-how__intro { color: #f5f5f5 !important; }
+.page-stage .landing-page .landing-how__list p { color: #b9c4c1 !important; }
+.page-stage .landing-page .landing-how .landing-eyebrow { color: #8fd0c8 !important; }
+.page-stage .landing-page .landing-how__check {
+  background: #141414 !important;
+  border-color: #ffffff2e !important;
+  color: #9cc9ff !important;
+}
+.page-stage .landing-page .landing-how__cta,
+.page-stage .landing-page .landing-how__cta:hover { background: #fff !important; color: #111 !important; }
+.page-stage .landing-page .landing-how__cta svg { color: #111 !important; }
+.page-stage .landing-page .landing-how__switch {
+  background: #181818 !important;
+  box-shadow: 0 10px 24px #0008, inset 0 1px 0 #ffffff12 !important;
+}
+.page-stage .landing-page .landing-how__switch button { color: #cfd8d5 !important; }
+.page-stage .landing-page .landing-how__switch button[aria-pressed='true'] { background: #fff !important; color: #111 !important; }
+
+/* Statement and timeline */
+.page-stage .landing-page .landing-wrap > section.landing-statement {
+  background: #000 !important;
+  border: 1px solid #ffffff12 !important;
+}
+.page-stage .landing-page .landing-statement h2,
+.page-stage .landing-page .landing-statement .landing-end h2,
+.page-stage .landing-page .landing-statement .landing-end__timeline h3 { color: #fff !important; }
+.page-stage .landing-page .landing-statement p,
+.page-stage .landing-page .landing-statement .landing-end__timeline p { color: #b9c4c1 !important; }
+.page-stage .landing-page .landing-statement .landing-end { border-color: #ffffff1f !important; }
+.page-stage .landing-page .landing-statement .landing-end__timeline::before { background: #ffffff33 !important; }
+.page-stage .landing-page .landing-statement .landing-end__timeline li::before { background: #fff !important; }
+.page-stage .landing-page .landing-statement__action,
+.page-stage .landing-page .landing-statement__action:hover { background: #fff !important; color: #111 !important; }
+
+/* Footer */
+.landing-page .landing-footer { background: #000 !important; }
+
+/* Navbar blends into the opening section, then turns white on scroll. */
+.landing-page .landing-nav {
+  background: #000 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.landing-page .landing-nav.landing-nav--scrolled {
+  background: #fff !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e6eceb !important;
+  box-shadow: 0 8px 24px #142f2c0a !important;
+}
+.landing-page .landing-nav--scrolled :is(.landing-menu-trigger, .landing-nav__signin, .landing-nav__support) { color: #111 !important; }
+.landing-page .landing-nav--scrolled .landing-nav__brand .atlas-wordmark,
+.landing-page .landing-nav--scrolled .landing-nav__brand span { color: #111 !important; }
+.landing-page .landing-nav--scrolled .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #f2f4f4 !important; }
+.landing-page .landing-nav--scrolled .landing-nav__join,
+.landing-page .landing-nav--scrolled .landing-nav__join:hover {
+  background: #111 !important;
+  border-color: #111 !important;
+  color: #fff !important;
+}
+.landing-page .landing-nav--scrolled .landing-nav__join svg { color: #fff !important; }
+.landing-page .landing-nav--scrolled .landing-mobile-trigger svg { color: #111 !important; }
+
+/* Give the how-it-works panel breathing room beneath the CTA. */
+@media (min-width: 981px) {
+  .page-stage .landing-page .landing-how__media {
+    aspect-ratio: auto !important;
+    min-height: clamp(440px, 38vw, 570px);
+  }
+  .page-stage .landing-page .landing-how__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .page-stage .landing-page .landing-how__content {
+    padding-bottom: clamp(48px, 5vw, 72px);
+  }
+}
+
+/* Do not let the location scene overlap and crop the how-it-works panel. */
+.page-stage .landing-page .landing-wrap > section.landing-locations { margin-top: 0 !important; }
+.page-stage .landing-page .landing-wrap > section.landing-how { margin-bottom: clamp(40px, 5vw, 80px) !important; }
+
+/* Stronger dark-gray outline and divider on the statement/timeline panel. */
+.page-stage .landing-page .landing-wrap > section.landing-statement {
+  border: 3px solid #3d3d3d !important;
+}
+.page-stage .landing-page .landing-statement .landing-end {
+  border-top: 3px solid #3d3d3d !important;
+}
+
+/* Tighten the oversized "WE DO" opening and separate it from the how-it-works switch. */
+.page-stage .landing-page .landing-wrap > section.service-story-opening {
+  height: 46vh;
+  min-height: 320px;
+}
+.page-stage .landing-page .service-story-opening span {
+  font-size: clamp(72px, 11vw, 210px);
+}
+.page-stage .landing-page .landing-how__switch-row {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+@media (max-width: 760px) {
+  .page-stage .landing-page .landing-wrap > section.service-story-opening {
+    height: 38svh;
+    min-height: 240px;
+  }
+  .page-stage .landing-page .service-story-opening span { font-size: 18vw; }
+}
+
+/* Shorten the distance between the globe and the showcase. */
+.page-stage .landing-page .landing-wrap > section.landing-locations {
+  height: 150vh !important;
+}
+.page-stage .landing-page .landing-wrap > section.landing-showcase {
+  margin-top: 20px !important;
+}
+@media (max-width: 760px) {
+  .page-stage .landing-page .landing-wrap > section.landing-locations { height: 120svh !important; }
+}
+
+/* Smaller, black WE DO opening. */
+.page-stage .landing-page .landing-wrap > section.service-story-opening {
+  height: 32vh !important;
+  min-height: 220px !important;
+  background: #000 !important;
+}
+.page-stage .landing-page .service-story-opening span {
+  font-size: clamp(58px, 8vw, 155px) !important;
+}
+@media (max-width: 760px) {
+  .page-stage .landing-page .landing-wrap > section.service-story-opening {
+    height: 26svh !important;
+    min-height: 170px !important;
+  }
+  .page-stage .landing-page .service-story-opening span { font-size: 15vw !important; }
+}
+
+/* Pull the globe section closer to the timeline and lift its heading. */
+.page-stage .landing-page .landing-statement { margin-bottom: 20px !important; }
+@media (min-width: 761px) {
+  .page-stage .landing-page .landing-locations__headline {
+    align-items: flex-start !important;
+    padding-top: clamp(48px, 9vh, 100px);
+  }
+}
+
+/* Tighten the remaining section boundaries. */
+@media (min-width: 761px) {
+  .page-stage .landing-page .service-story__titles span { top: calc(24% - 1.35em); }
+  .page-stage .landing-page .service-story__description { top: 24%; }
+  .page-stage .landing-page .service-story__image-window { top: 24%; }
+}
+.page-stage .landing-page .landing-wrap > section.landing-locations {
+  height: 110vh !important;
+}
+.page-stage .landing-page .landing-wrap > section.landing-showcase {
+  margin-bottom: 20px !important;
+}
+@media (max-width: 760px) {
+  .page-stage .landing-page .landing-wrap > section.landing-locations { height: 105svh !important; }
+}
+
+/* Close the globe-to-showcase gap more aggressively. */
+.page-stage .landing-page .landing-wrap > section.landing-locations {
+  height: 105vh !important;
+}
+.page-stage .landing-page .landing-locations__globe {
+  top: 8vh;
+}
+.page-stage .landing-page .landing-wrap > section.landing-showcase {
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+}
+.page-stage .landing-page .landing-showcase__content {
+  padding-top: 24px !important;
+}
+@media (max-width: 760px) {
+  .page-stage .landing-page .landing-wrap > section.landing-locations { height: 102svh !important; }
+  .page-stage .landing-page .landing-locations__globe { top: 4vh; }
+  .page-stage .landing-page .landing-showcase__content { padding-top: 20px !important; }
+}
+
+/* Tighten the service-story bottom gap and give the butterfly a little breathing room. */
+.page-stage .landing-page .landing-how__switch-row { margin-top: 20px !important; }
+.page-stage .landing-page .landing-statement { margin-top: 200px !important; }
+@media (min-width: 761px) {
+  .page-stage .landing-page .service-story__titles span { top: calc(30% - 1.35em); }
+  .page-stage .landing-page .service-story__description { top: 30%; }
+  .page-stage .landing-page .service-story__image-window { top: 30%; height: 58%; }
+}

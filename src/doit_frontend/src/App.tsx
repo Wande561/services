@@ -9,6 +9,7 @@ import SiteNavbar from './components/SiteNavbar';
 import WorkspaceTopbar from './components/WorkspaceTopbar';
 import SupportAssistant from './components/SupportAssistant';
 import FormFeedback from './components/FormFeedback';
+import LoadingScreen from './components/LoadingScreen';
 import SignIn from './pages/SignIn';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
@@ -44,7 +45,7 @@ function RequireProfile({ role }: { role?: AccountRole }) {
   const { currentUser, isLoading } = useAuth();
   const location = useLocation();
   if (isLoading) {
-    return <p role="status" className="bg-gray-900 min-h-screen p-8 text-white">Loading your account…</p>;
+    return <LoadingScreen label="Loading your account…" />;
   }
   const listingId = location.pathname === '/book' ? new URLSearchParams(location.search).get('service') : null;
   const params = new URLSearchParams();

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
+import LoadingScreen from '../components/LoadingScreen';
 import { ServiceCategoryEnum, type AccountRole } from '../types';
 import { accountDestination } from '../utils/accountRoutes';
 import { serviceCategoryToString } from '../utils/serviceUtils';
@@ -155,7 +156,7 @@ export default function Onboarding() {
   const { currentUser, isLoading } = useAuth();
   const [params] = useSearchParams();
   if (isLoading) {
-    return <p role="status" className="bg-gray-900 min-h-screen p-8 text-white">Loading your account…</p>;
+    return <LoadingScreen label="Loading your account…" />;
   }
   if (!currentUser) return <Navigate to={params.size ? `/signin?${params}` : '/signin'} replace />;
   if (currentUser.profile && params.get('addRole') !== '1') return <Navigate to={accountDestination(currentUser.profile.role, params)} replace />;
