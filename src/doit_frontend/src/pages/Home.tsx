@@ -35,6 +35,7 @@ export default function Home() {
   const { currentUser, isLoading } = useAuth();
   const [openMenu, setOpenMenu] = useState<'services' | 'providers' | 'learn' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
   const [howAudience, setHowAudience] = useState<'hiring' | 'work'>('hiring');
   const [category, setCategory] = useState<ServiceCategoryEnum>(ServiceCategoryEnum.Plumbing);
   const [pendingQuote] = useState(() => sessionStorage.getItem('pendingQuote'));
@@ -43,6 +44,12 @@ export default function Home() {
   const photoContainer = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   useEffect(() => { if (currentUser && pendingQuote) sessionStorage.removeItem('pendingQuote'); }, [currentUser, pendingQuote]);
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -90,7 +97,7 @@ export default function Home() {
   }, [isLoading, currentUser]);
   if (isLoading) return <main className="landing-loading" role="status">Loading ATLASVELD…</main>;
   if (currentUser) return <Navigate to={currentUser.isVerificationAdmin && currentUser.profile ? '/admin' : pendingQuote ? accountDestination(currentUser.profile?.role, new URLSearchParams(pendingQuote)) : accountHome(currentUser.profile?.role)} replace />;
-  return <div className="landing-page"><header className="landing-nav"><nav aria-label="Welcome navigation" className="landing-nav__links" onKeyDown={event => { if (event.key === 'Escape') setOpenMenu(null); }}>
+  return <div className="landing-page"><header className={`landing-nav${scrolled ? ' landing-nav--scrolled' : ''}`}><nav aria-label="Welcome navigation" className="landing-nav__links" onKeyDown={event => { if (event.key === 'Escape') setOpenMenu(null); }}>
         <button ref={mobileTriggerRef} type="button" className="landing-mobile-trigger" aria-label="Open navigation" aria-expanded={mobileMenuOpen} aria-controls="landing-mobile-navigation" onClick={() => { setOpenMenu(null); setMobileMenuOpen(true); }}><Menu aria-hidden="true" /></button>
         <div className="landing-menu-buttons">{([{ id: 'services', label: 'Find services' }, { id: 'providers', label: 'Offer services' }, { id: 'learn', label: 'How it works' }] as const).map(item => <button ref={item.id === 'providers' ? offerButton : undefined} key={item.id} type="button" className="landing-menu-trigger" aria-expanded={openMenu === item.id} aria-controls={`landing-menu-${item.id}`} onClick={() => setOpenMenu(openMenu === item.id ? null : item.id)}>{item.label}<ChevronDown size={14} aria-hidden="true" /></button>)}</div>
         <Link to="/" className="landing-nav__brand"><span className="atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span></Link><div className="landing-nav__actions"><Link to="/signin" className="landing-nav__signin">Sign in</Link><Link ref={getStartedButton} to="/signin?role=client" className="landing-nav__join">Get started <ArrowRight size={15} aria-hidden="true" /></Link><Link to="/complaints" className="landing-nav__support">Help &amp; support</Link></div>

@@ -1240,3 +1240,13 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 @media (min-width: 761px) {
   .landing-page .landing-nav { max-width: none; width: 100%; padding-left: clamp(24px, 2.5vw, 48px); padding-right: clamp(24px, 2.5vw, 48px); }
 }
+
+/* Keep navigation available while scrolling. */
+.landing-page .landing-nav { position: sticky; top: 0; z-index: 40; background: #fff; transition: background-color .2s ease, border-color .2s ease; }
+.landing-page .landing-nav.landing-nav--scrolled { background: #171717; border-color: #333; }
+.landing-page .landing-nav--scrolled :is(.landing-menu-trigger, .landing-nav__signin, .landing-nav__support) { color: #fff !important; }
+.landing-page .landing-nav--scrolled .landing-nav__brand .atlas-wordmark { color: #fff !important; }
+.landing-page .landing-nav--scrolled .landing-menu-trigger:is(:hover, [aria-expanded='true']) { background: #333; }
+.landing-page .landing-nav--scrolled .landing-nav__join { background: #fff !important; border-color: #fff !important; color: #171717 !important; }
+.landing-page .landing-nav--scrolled .landing-nav__join svg { color: #171717 !important; }
+.landing-page .landing-nav--scrolled .landing-mobile-trigger svg { color: #fff !important; }
