@@ -1268,3 +1268,10 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .page-stage .landing-page .landing-how__switch button { color: #fff !important; }
 .page-stage .landing-page .landing-how__switch button[aria-pressed='true'] { color: #171717 !important; }
 .landing-page .landing-footer { background: #000 !important; }
+
+/* Deep blue call-to-action panel */
+.page-stage .landing-page .landing-wrap > section.landing-end { background: #02304a !important; }
+.landing-page .landing-end__visual-label { background: #02304ae6; }
+.landing-page .landing-end__visual-card > div.is-active :is(.landing-end__step, .landing-end__step svg, .landing-end__label),
+.landing-page .landing-end__step svg,
+.landing-page .landing-end__visual-card > div > svg { color: #02304a !important; }
