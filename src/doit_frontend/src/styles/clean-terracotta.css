@@ -1257,3 +1257,8 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .app-theme .page-stage .landing-page header.landing-nav.landing-nav--scrolled { background: #171717 !important; }
 .app-theme .page-stage .landing-page .landing-nav--scrolled .landing-nav__join,
 .app-theme .page-stage .landing-page .landing-nav--scrolled .landing-nav__join:hover { background: #fff !important; border-color: #fff !important; color: #171717 !important; }
+
+/* Match the service gallery backdrop to the footer. */
+.page-stage .landing-page .landing-wrap > section.landing-service-gallery { position: relative; isolation: isolate; padding-top: 40px; }
+.page-stage .landing-page .landing-wrap > section.landing-service-gallery::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: #171717; }
+.page-stage .landing-page .landing-service-gallery .landing-service-gallery__label { color: #fff !important; }
