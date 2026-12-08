@@ -1235,3 +1235,8 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
   .app-theme .page-stage .client-popular__price { margin-top: 8px; font-size: 15px; }
   .app-theme .page-stage .client-popular__empty { width: 100%; }
 }
+
+/* Let the desktop navigation span the screen while the wordmark stays centered. */
+@media (min-width: 761px) {
+  .landing-page .landing-nav { max-width: none; width: 100%; padding-left: clamp(24px, 2.5vw, 48px); padding-right: clamp(24px, 2.5vw, 48px); }
+}

@@ -35,7 +35,6 @@ export default function Home() {
   const { currentUser, isLoading } = useAuth();
   const [openMenu, setOpenMenu] = useState<'services' | 'providers' | 'learn' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [landingRole, setLandingRole] = useState<'client' | 'provider'>('client');
   const [howAudience, setHowAudience] = useState<'hiring' | 'work'>('hiring');
   const [category, setCategory] = useState<ServiceCategoryEnum>(ServiceCategoryEnum.Plumbing);
   const [pendingQuote] = useState(() => sessionStorage.getItem('pendingQuote'));
@@ -104,7 +103,7 @@ export default function Home() {
         <div className="landing-mobile-drawer__footer"><Link to="/signin?role=client" className="landing-mobile-drawer__join" onClick={() => setMobileMenuOpen(false)}>Get started</Link><Link to="/signin" className="landing-mobile-drawer__signin" onClick={() => setMobileMenuOpen(false)}><LogIn aria-hidden="true" />Sign in</Link></div>
       </div></div>}<main className="landing-wrap">
     <section className="landing-hero">
-      <div className="landing-hero__copy"><div className="landing-actions"><div className="landing-role-toggle" role="group" aria-label="Choose how to use ATLASVELD"><button type="button" aria-pressed={landingRole === 'client'} onClick={() => setLandingRole('client')}>Find a service</button><button type="button" aria-pressed={landingRole === 'provider'} onClick={() => setLandingRole('provider')}>Offer your services</button></div></div><h1 className="landing-hero__headline">The right person is<br />already nearby.</h1><p className="landing-lead">{landingRole === 'client' ? <><span className="landing-inline-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span> helps you find them before your weekend disappears.</> : <><span className="landing-inline-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span> puts your work in front of the people nearby who need it.</>}</p></div>
+      <div className="landing-hero__copy"><h1 className="landing-hero__headline">The right person is<br />already nearby.</h1><p className="landing-lead"><span className="landing-inline-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span> helps you find them before your weekend disappears.</p></div>
 
     </section>
     <div className="landing-photo" ref={photoContainer}><img src="/landing-handshake.jpg" alt="A handshake through a laptop" /></div>
