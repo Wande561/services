@@ -117,6 +117,12 @@ export default function Home() {
       <div className="landing-connections__middle" aria-hidden="true"><svg viewBox="0 0 200 400" preserveAspectRatio="none"><path d="M0 35 100 200 0 117M0 200h200M0 283 100 200 0 365M200 35 100 200 200 117M200 283 100 200 200 365" /></svg>{connectionDots.map(dot => <span key={dot.key} className={`landing-connections__dot ${dot.className}`} style={dot.style} data-motion={dot.motion} />)}<div className="landing-connections__mark"><img src="/atlasveld-mark-black.png" alt="" /></div></div>
       <div className="landing-connections__panel"><h2 className="landing-connections__panel-title"><span className="landing-connections__panel-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span><span className="landing-connections__panel-word">ECOSYSTEM</span></h2><div className="landing-connections__features">{[{ icon: MessagingIcon, title: 'Customer Support', text: 'Help when you need it.', tone: 'red' }, { icon: AccountsIcon, title: 'Community', text: 'Local clients and providers.', tone: 'terracotta' }, { icon: AiAgentIcon, title: 'AI Agent', text: 'Smarter assistance.', tone: 'lime' }, { icon: VerificationIcon, title: 'Verification', text: 'Trusted accounts and badges.', tone: 'plum' }].map(({ icon: Icon, title, tone }) => <div key={title} className={`landing-connections__feature landing-connections__feature--${tone}`}><Icon /><h3>{title}</h3></div>)}</div></div>
     </section>
+    <section className="landing-statement" aria-labelledby="landing-statement-title">
+      <div className="landing-statement__mark" aria-hidden="true"><img src="/atlasveld-mark-black.png" alt="" /></div>
+      <h2 id="landing-statement-title">GOOD PEOPLE.<br />GREAT WORK.</h2>
+      <p>Find local people with the skills you need, request a quote and get your next job done.</p>
+      <Link to="/signin?role=client" className="landing-statement__action">Find a service</Link>
+    </section>
     <section className="landing-end" aria-labelledby="booking-timeline-title">
       <h2 id="booking-timeline-title">Timeline</h2>
       <ol className="landing-end__timeline" aria-label="Booking a service">
