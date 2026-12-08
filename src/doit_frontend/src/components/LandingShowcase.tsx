@@ -25,8 +25,8 @@ export default function LandingShowcase() {
       <img className="landing-showcase__image" src="/landing-laptop-wide-ai.png" alt="Laptop on a dark pedestal" />
       <div className="landing-showcase__shade" aria-hidden="true" />
       <div className="landing-showcase__content">
-        <h2 id="landing-showcase-title">Local services, made simple.</h2>
-        <p>Find the right person for the work you need done.</p>
+        <h1 id="landing-showcase-title">The right person is<br />already nearby.</h1>
+        <p><span className="atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span> helps you find them before your weekend disappears.</p>
         <Link to="/signin?role=client">Explore services</Link>
       </div>
     </div>
