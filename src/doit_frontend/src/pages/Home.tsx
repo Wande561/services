@@ -117,19 +117,14 @@ export default function Home() {
       <div className="landing-connections__middle" aria-hidden="true"><svg viewBox="0 0 200 400" preserveAspectRatio="none"><path d="M0 35 100 200 0 117M0 200h200M0 283 100 200 0 365M200 35 100 200 200 117M200 283 100 200 200 365" /></svg>{connectionDots.map(dot => <span key={dot.key} className={`landing-connections__dot ${dot.className}`} style={dot.style} data-motion={dot.motion} />)}<div className="landing-connections__mark"><img src="/atlasveld-mark-black.png" alt="" /></div></div>
       <div className="landing-connections__panel"><h2 className="landing-connections__panel-title"><span className="landing-connections__panel-brand atlas-wordmark">ATLAS<span className="atlas-wordmark__v">V</span>ELD</span><span className="landing-connections__panel-word">ECOSYSTEM</span></h2><div className="landing-connections__features">{[{ icon: MessagingIcon, title: 'Customer Support', text: 'Help when you need it.', tone: 'red' }, { icon: AccountsIcon, title: 'Community', text: 'Local clients and providers.', tone: 'terracotta' }, { icon: AiAgentIcon, title: 'AI Agent', text: 'Smarter assistance.', tone: 'lime' }, { icon: VerificationIcon, title: 'Verification', text: 'Trusted accounts and badges.', tone: 'plum' }].map(({ icon: Icon, title, tone }) => <div key={title} className={`landing-connections__feature landing-connections__feature--${tone}`}><Icon /><h3>{title}</h3></div>)}</div></div>
     </section>
-    <section className="landing-end">
-      <div className="landing-end__content">
-        <h2>Find the service you need.</h2>
-        <div className="landing-end__actions"><Link className="landing-end__primary" to="/signin?role=client">Find Atlas <ArrowRight size={16} aria-hidden="true" /></Link></div>
-      </div>
-      <div className="landing-end__journey">
-        <img className="landing-end__journey-photo" src="/landing-find-atlas.jpg" alt="" />
-      <ol className="landing-end__timeline" aria-label="Finding a service">
-        <li><h3>Browse services</h3><p>Explore local services and find what you need.</p></li>
-        <li><h3>Compare your options</h3><p>Connect with an Atlas and request a quote.</p></li>
-        <li><h3>Book with confidence</h3><p>Choose the right service and arrange a time.</p></li>
+    <section className="landing-end" aria-labelledby="booking-timeline-title">
+      <h2 id="booking-timeline-title">Timeline</h2>
+      <ol className="landing-end__timeline" aria-label="Booking a service">
+        <li><h3>Find a service</h3><p>Browse local services and choose an Atlas that fits what you need.</p></li>
+        <li><h3>Request a quote</h3><p>Share the details of your request with the Atlas.</p></li>
+        <li><h3>Review and accept the quote</h3><p>Review the quotation and accept it when you are ready to proceed.</p></li>
+        <li><h3>Booking created</h3><p>Once the quote is accepted, your booking is created.</p></li>
       </ol>
-      </div>
     </section>
   </main><LandingFooter /></div>;
 }
