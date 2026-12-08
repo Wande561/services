@@ -1329,3 +1329,8 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 @keyframes booking-step-highlight { 0%, 21% { opacity: 1; } 25%, 96% { opacity: .7; } 100% { opacity: 1; } }
 @keyframes booking-step-weight { 0%, 21% { font-weight: 700; } 25%, 96% { font-weight: 400; } 100% { font-weight: 700; } }
 @media (prefers-reduced-motion: reduce) { .page-stage .landing-page .landing-end__timeline li, .page-stage .landing-page .landing-end__timeline h3 { animation: none; opacity: 1; } }
+
+/* Oversized footer wordmark */
+.landing-page .landing-footer { padding-bottom: 0; overflow: hidden; }
+.landing-page .landing-footer .landing-footer__wordmark-large { display: block; width: 100%; height: auto; margin: clamp(42px, 6vw, 90px) auto 0; overflow: visible; }
+.landing-page .landing-footer .landing-footer__wordmark-large text { fill: #fff; font-family: 'Michroma', sans-serif; font-size: 150px; font-weight: 700; }
