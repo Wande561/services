@@ -55,7 +55,7 @@
 .app-theme .services-card__heart button svg { width: 23px; height: 23px; color: #fff !important; filter: drop-shadow(0 1px 2px #000b); }
 .services-card__body { padding-top: 12px; }
 .services-card__seller { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.services-card__avatar { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #eaf2e6; color: #224f10 !important; font-size: 9px; font-weight: 700; }
+.services-card__avatar { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #eaf2e6; color: #171717 !important; font-size: 9px; font-weight: 700; }
 .services-card__name { overflow: hidden; color: #404145 !important; font-size: 15px; font-weight: 700; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .services-card__name:hover { text-decoration: underline; }
 .services-card__badge { display: inline-flex; align-items: center; gap: 3px; flex: none; margin-left: auto; padding: 4px 8px; border-radius: 4px; background: #f2f7ff; color: #2f6bdb !important; font-size: 12px; font-weight: 700; }

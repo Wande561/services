@@ -183,7 +183,7 @@ export default function Messages() {
             <div className="messages-empty-state__art" aria-hidden="true"><svg viewBox="0 0 250 160" fill="none">
               <circle cx="66" cy="101" r="36" fill="#f3f5f5" /><circle cx="66" cy="90" r="13" fill="#e1e4e4" /><path d="M44 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
               <circle cx="186" cy="101" r="36" fill="#f3f5f5" /><circle cx="186" cy="90" r="13" fill="#e1e4e4" /><path d="M164 136c0-13 10-23 22-23s22 10 22 23" fill="#e1e4e4" />
-              <circle cx="126" cy="94" r="39" fill="#224f10" /><circle cx="126" cy="82" r="14" fill="#fff" /><path d="M102 136c0-15 11-25 24-25s24 10 24 25" fill="#fff" />
+              <circle cx="126" cy="94" r="39" fill="#171717" /><circle cx="126" cy="82" r="14" fill="#fff" /><path d="M102 136c0-15 11-25 24-25s24 10 24 25" fill="#fff" />
               <rect x="145" y="46" width="50" height="28" rx="14" fill="#fff" stroke="#e9eceb" /><circle cx="161" cy="60" r="2.4" fill="#363b3d" /><circle cx="170" cy="60" r="2.4" fill="#363b3d" /><circle cx="179" cy="60" r="2.4" fill="#363b3d" />
             </svg></div>
             <p>Your inbox will appear here</p>

@@ -17,7 +17,7 @@ export default {
         },
         black: '#000000',
         emerald: { ...colors.emerald, 50: '#f0f6fc', 100: '#d5e2f0', 200: '#3e5165', 300: '#43576d', 400: '#5a7797', 500: '#587697', 600: '#3a5878', 700: '#223f5d', 800: '#1b334c', 900: '#19293a' },
-        green: { ...colors.green, 900: '#14202c' },
+        green: colors.neutral,
         home: {
           canvas: '#ffffff',
           surface: '#f7f9fc',

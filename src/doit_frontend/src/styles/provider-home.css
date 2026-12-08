@@ -190,7 +190,7 @@
 .provider-snapshot__range .filter-select__trigger { border-color: #cbd1d7; color: #4c5660; }
 .provider-snapshot__range .filter-select__trigger svg { color: #6f7e8e; }
 .provider-home__top .provider-home__mode summary { border-color: #cad0d6; background: #e5e9ed; color: #505b66; }
-.provider-home__top .provider-home__icon-link { color: #697a69; }
+.provider-home__top .provider-home__icon-link { color: #737373; }
 .provider-home__top .provider-home__icon-link:hover { background: #e4e8ec; color: #464f58; }
 .page-stage .provider-home .insights-redesign,.provider-more { border-color: #d3dae2; background: #f4f7fa; }
 .insights-redesign__range button[aria-pressed='true'],.insights-redesign__ai button { background: #5b6774; }
