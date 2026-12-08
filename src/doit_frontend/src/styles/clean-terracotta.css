@@ -1250,3 +1250,10 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .landing-page .landing-nav--scrolled .landing-nav__join { background: #fff !important; border-color: #fff !important; color: #171717 !important; }
 .landing-page .landing-nav--scrolled .landing-nav__join svg { color: #171717 !important; }
 .landing-page .landing-nav--scrolled .landing-mobile-trigger svg { color: #fff !important; }
+/* Override the shared white header and navigation surfaces when scrolled. */
+.page-stage .landing-page .landing-nav.landing-nav--scrolled,
+.page-stage .landing-page .landing-nav.landing-nav--scrolled > .landing-nav__links { background: #171717 !important; }
+.page-stage .landing-page .landing-nav--scrolled .landing-menu-trigger svg { color: #fff !important; }
+.app-theme .page-stage .landing-page header.landing-nav.landing-nav--scrolled { background: #171717 !important; }
+.app-theme .page-stage .landing-page .landing-nav--scrolled .landing-nav__join,
+.app-theme .page-stage .landing-page .landing-nav--scrolled .landing-nav__join:hover { background: #fff !important; border-color: #fff !important; color: #171717 !important; }
