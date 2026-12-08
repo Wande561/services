@@ -1,5 +1,5 @@
 import LandingFooter from '../components/LandingFooter';
-import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ChevronRight, MapPin, MessageCircle, Menu, X, Search, BriefcaseBusiness, CircleHelp, LogIn } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, MessageCircle, Menu, X, Search, BriefcaseBusiness, CircleHelp, LogIn } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AppContext';
@@ -17,11 +17,6 @@ const providerSteps = [
   { number: '01', title: 'Show what you do: your profile does the talking.' },
   { number: '02', title: 'Get requests that fit: jobs near you, in your skills.' },
   { number: '03', title: 'Do great work, collect reviews: your reputation grows with every job.' },
-];
-const endSlides = [
-  { image: '/landing-find-atlas.jpg', pill: 'Trending', title: ['Find local', 'services'], items: ['Browse services', 'Explore providers', 'Find an Atlas'], active: 0 },
-  { image: '/landing-atlas-portrait-two.jpg', pill: 'Popular', title: ['Compare', 'quotes'], items: ['Share your needs', 'Request a quote', 'Compare options'], active: 1 },
-  { image: '/landing-atlas-portrait-three.jpg', pill: 'Book now', title: ['Arrange a', 'booking'], items: ['Choose an Atlas', 'Agree on a time', 'Confirm a booking'], active: 2 },
 ];
 const connectionDots = [
   { key: 'upper-left', motion: 'up-left', className: 'landing-connections__dot--teal', style: { top: '21.1%', left: '15%' } },
@@ -127,16 +122,11 @@ export default function Home() {
         <h2>Find the service you need.</h2>
         <div className="landing-end__actions"><Link className="landing-end__primary" to="/signin?role=client">Find Atlas <ArrowRight size={16} aria-hidden="true" /></Link></div>
       </div>
-      <div className="landing-end__visual" aria-hidden="true">
-        {endSlides.map(({ image, pill, title, items, active }) => <div className="landing-end__slide" key={image}>
-          <img src={image} alt="" />
-          <div className="landing-end__visual-label">
-            <span className="landing-end__pill">{pill}</span>
-            <span className="landing-end__label-title">{title[0]}<br />{title[1]}</span>
-          </div>
-          <div className="landing-end__visual-card">{items.map((item, index) => { const Icon = [MapPin, MessageCircle, CalendarDays][index]; return <div key={item} className={index === active ? 'is-active' : ''}><span className="landing-end__step"><Icon size={14} aria-hidden="true" /></span><span className="landing-end__label">{item}</span>{index === active && <ArrowRight size={12} aria-hidden="true" />}</div>; })}</div>
-        </div>)}
-      </div>
+      <ol className="landing-end__timeline" aria-label="Finding a service">
+        <li><h3>Browse services</h3><p>Explore local services and find what you need.</p></li>
+        <li><h3>Compare your options</h3><p>Connect with an Atlas and request a quote.</p></li>
+        <li><h3>Book with confidence</h3><p>Choose the right service and arrange a time.</p></li>
+      </ol>
     </section>
   </main><LandingFooter /></div>;
 }
