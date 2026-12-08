@@ -1344,3 +1344,5 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .page-stage .landing-page .landing-statement__action { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 30px; padding: 0 24px; border-radius: 999px; background: #171717; color: #fff !important; font-size: 15px; font-weight: 700; text-decoration: none; }
 .page-stage .landing-page .landing-statement__action:hover { background: #353535; }
 @media (max-width: 600px) { .page-stage .landing-page .landing-wrap > section.landing-statement { margin: 100px auto 60px; padding: 90px 20px 55px; border-radius: 20px; } }
+
+.landing-page .landing-nav { border-bottom: 0; }
