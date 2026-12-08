@@ -6,7 +6,6 @@ import { useAuth } from '../contexts/AppContext';
 import { accountDestination, accountHome } from '../utils/accountRoutes';
 import { ServiceCategoryEnum } from '../types';
 import { categoryLabel } from '../utils/serviceUtils';
-import { ServiceCategoryIcon } from '../components/ServiceCategoryIcon';
 import { AccountsIcon, AiAgentIcon, BookingsIcon, ConnectionCheckIcon, MessagingIcon, PaymentsIcon, ProvidersIcon, VerificationIcon } from '../components/LandingIcons';
 
 const steps = [
@@ -32,11 +31,6 @@ const connectionDots = [
   { key: 'lower-right', motion: 'down-right', className: 'landing-connections__dot--green', style: { top: '64.5%', left: '85%' } },
 ];
 
-const landingCategoryReplacements: Partial<Record<ServiceCategoryEnum, string>> = {
-  [ServiceCategoryEnum.Tutoring]: 'Moving',
-  [ServiceCategoryEnum.Construction]: 'Painting',
-  [ServiceCategoryEnum.Other]: 'Barber',
-};
 export default function Home() {
   const { currentUser, isLoading } = useAuth();
   const [openMenu, setOpenMenu] = useState<'services' | 'providers' | 'learn' | null>(null);
@@ -114,7 +108,6 @@ export default function Home() {
 
     </section>
     <div className="landing-photo" ref={photoContainer}><img src="/landing-handshake.jpg" alt="A handshake through a laptop" /></div>
-    <section className="landing-categories" aria-label="Service categories">{[ServiceCategoryEnum.Plumbing, ServiceCategoryEnum.HairStyling, ServiceCategoryEnum.HouseCleaning, ServiceCategoryEnum.Electrical, ServiceCategoryEnum.Gardening, ServiceCategoryEnum.Tutoring, ServiceCategoryEnum.Construction].map(item => <div key={item} className="landing-category"><ServiceCategoryIcon category={item} /><span>{landingCategoryReplacements[item] ?? categoryLabel(item)}</span></div>)}</section>
     <section className="landing-service-gallery" aria-label="Explore services">{[{ title: 'Plumbing', category: ServiceCategoryEnum.Plumbing, image: 0 }, { title: 'Gardening', category: ServiceCategoryEnum.Gardening, image: 4 }, { title: 'Hair Styling', category: ServiceCategoryEnum.HairStyling, image: 1 }, { title: 'Pet Grooming', category: ServiceCategoryEnum.PetGrooming, image: 5 }, { title: 'House Cleaning', category: ServiceCategoryEnum.HouseCleaning, image: 2 }, { title: 'Moving', search: 'Moving', image: 6 }, { title: 'Electrical', category: ServiceCategoryEnum.Electrical, image: 3 }, { title: 'Painting', search: 'Painting', image: 7 }, { title: 'Personal Training', category: ServiceCategoryEnum.PersonalTraining, image: 8 }, { title: 'Barber', search: 'Barber', image: 9 }, { title: 'Handyman', search: 'Handyman', image: 10 }, { title: 'Pool Cleaning', search: 'Pool Cleaning', image: 11 }].map(({ title, category: serviceCategory, search, image }) => { const params = new URLSearchParams({ role: 'client' }); if (serviceCategory) params.set('category', serviceCategory); if (search) params.set('search', search); return <Link key={title} className={`landing-service-gallery__item landing-service-gallery__item--${image}`} to={`/signin?${params}`}><span className="landing-service-gallery__viewport"><span className="landing-service-gallery__image" aria-hidden="true">{image === 1 && <span className="landing-service-gallery__hair-backdrop" />}{image === 2 && <span className="landing-service-gallery__cleaning-panel"><span /><span /><span /><span /></span>}{image === 7 && <span className="landing-service-gallery__painting-backdrop" />}{image === 4 && <span className="landing-service-gallery__garden-details" />}{image === 10 && <span className="landing-service-gallery__handyman-graphics"><span /><span /></span>}{image === 8 && <span className="landing-service-gallery__training-chart"><span /><span /><span /><span /></span>}{image === 11 && <span className="landing-service-gallery__pool-preview"><span className="landing-service-gallery__pool-photo" /><span className="landing-service-gallery__pool-control">✦</span></span>}{image === 9 && <span className="landing-service-gallery__barber-preview"><span className="landing-service-gallery__barber-photo" /><span className="landing-service-gallery__barber-controls"><i /><i /><i /></span></span>}</span><span className="landing-service-gallery__zoom-trigger" aria-hidden="true" /></span><span className="landing-service-gallery__label">{title}</span></Link>; })}</section>
     <div className="landing-how__switch-row"><div className="landing-how__switch" role="group" aria-label="Choose how to use ATLASVELD"><button type="button" aria-pressed={howAudience === 'hiring'} onClick={() => setHowAudience('hiring')}>Become a Client</button><button type="button" aria-pressed={howAudience === 'work'} onClick={() => setHowAudience('work')}>Become an Atlas</button></div></div>
     <section className="landing-how" aria-labelledby="how-title"><div className="landing-how__content"><h2 id="how-title">How it works</h2><ul className="landing-how__list">{(howAudience === 'hiring' ? steps : providerSteps).map(({ number, title }) => <li key={number}><span className="landing-how__check" aria-hidden="true">{Number(number)}</span><div><h3>{title}</h3></div></li>)}</ul><Link className="landing-how__cta" to={`/signin?role=${howAudience === 'hiring' ? 'client' : 'provider'}`}>Get started for free <ArrowRight size={15} aria-hidden="true" /></Link></div><figure className="landing-how__media"><img src="/how-service-aurora.jpg" alt="" /><span className="landing-how__stars" aria-hidden="true">{Array.from({ length: 10 }, (_, index) => <i key={index} />)}</span></figure></section>

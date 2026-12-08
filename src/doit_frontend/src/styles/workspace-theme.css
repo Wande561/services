@@ -634,7 +634,7 @@ body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid,
 .app-theme[data-shell='client'] .page-stage main.client-activity .quote-progress__steps li.is-complete .quote-progress__marker { color: #fff !important; }
 
 /* Atlas dashboard */
-.app-theme .provider-sidebar__brand .provider-sidebar__wordmark { color: #224f10 !important; font-family: 'Michroma', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
+.app-theme .provider-sidebar__brand .provider-sidebar__wordmark { color: #171717 !important; font-family: 'Michroma', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
 .app-theme .provider-sidebar__brand .provider-sidebar__wordmark > span { display: inline-block; color: inherit !important; transform: scaleY(1.35); transform-origin: center; }
 .app-theme .provider-sidebar__brand::after { display: none; }
 .app-theme .provider-sidebar__account { border-color: #dce7d8 !important; background: #f2f7ef !important; }
@@ -692,11 +692,11 @@ body > :is(.date-picker__popover, .time-picker__popover) :is(.date-picker__grid,
 :is([data-shell='workspace'], [data-shell='client']) .page-stage main.listings-manage-page .listing-manage-edit { border: 2px solid #a8b6b3 !important; background: #fff !important; color: #171717 !important; }
 :is([data-shell='workspace'], [data-shell='client']) .page-stage main.listings-manage-page .listing-manage-publish { border: 1px solid #224f10 !important; background: #224f10 !important; color: #fff !important; }
 .app-theme .page-stage .listing-card__placeholder { background: #eef4ec !important; }
-.app-theme .page-stage .listing-card__placeholder-brand { color: #224f10; font-family: 'Michroma', sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap; }
+.app-theme .page-stage .listing-card__placeholder-brand { color: #171717; font-family: 'Michroma', sans-serif; font-size: 20px; font-weight: 700; white-space: nowrap; }
 .app-theme .page-stage .listing-card__placeholder-brand > span { display: inline-block; color: inherit; font: inherit; transform: scaleY(1.35); }
 
 .app-theme .page-stage .listing-photo-placeholder { display: flex; width: 100%; height: 100%; min-height: 150px; align-items: center; justify-content: center; background: #eef4ec !important; }
-.app-theme .page-stage .listing-photo-placeholder strong { color: #224f10 !important; font-family: 'Michroma', sans-serif; font-size: clamp(14px, 1.3vw, 20px); font-style: normal; font-weight: 700; white-space: nowrap; }
+.app-theme .page-stage .listing-photo-placeholder strong { color: #171717 !important; font-family: 'Michroma', sans-serif; font-size: clamp(14px, 1.3vw, 20px); font-style: normal; font-weight: 700; white-space: nowrap; }
 .app-theme .page-stage .listing-photo-placeholder strong > span { display: inline-block; color: inherit !important; font: inherit; transform: scaleY(1.35); }
 .app-theme .page-stage main.listings-manage-page .listing-card__provider { font-size: 16px; line-height: 1.4; }
 
@@ -843,7 +843,7 @@ textarea { resize: none !important; }
 .provider-profile__identity { display: flex; align-items: center; gap: 14px; }
 
 /* Consistent Atlasveld wordmark */
-:is(.app-theme, .landing-page) .atlas-wordmark { color: #224f10 !important; font-family: 'Michroma', sans-serif !important; font-style: normal; font-weight: 800 !important; letter-spacing: 0; white-space: nowrap; -webkit-text-stroke: .35px currentColor; }
+:is(.app-theme, .landing-page) .atlas-wordmark { color: #171717 !important; font-family: 'Michroma', sans-serif !important; font-style: normal; font-weight: 800 !important; letter-spacing: 0; white-space: nowrap; -webkit-text-stroke: .35px currentColor; }
 :is(.app-theme, .landing-page) .atlas-wordmark .atlas-wordmark__v { display: inline-block; color: inherit !important; font: inherit !important; vertical-align: baseline; transform: scaleY(1.35); transform-origin: center; }
 .landing-page .landing-footer__brand .atlas-wordmark { color: #fff !important; }
 .app-theme .page-stage main .client-welcome__brand.atlas-wordmark { font-size: .68em; }
@@ -900,7 +900,7 @@ textarea { resize: none !important; }
   .app-theme .mobile-nav-overlay { position: fixed; z-index: 100; inset: 0; display: block; background: #10181380; }
   .app-theme .mobile-nav-drawer { position: absolute; top: 0; bottom: 0; left: 0; display: flex; flex-direction: column; width: min(320px, 88vw); overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px max(20px, env(safe-area-inset-bottom)); background: #fff; box-shadow: 8px 0 32px #10181326; }
   .app-theme .mobile-nav-drawer__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 18px; border-bottom: 1px solid #e0e7e2; }
-  .app-theme .mobile-nav-drawer__brand { color: #224f10 !important; font-family: 'Michroma', sans-serif; font-size: 16px; font-weight: 800; text-decoration: none; white-space: nowrap; -webkit-text-stroke: .35px currentColor; }
+  .app-theme .mobile-nav-drawer__brand { color: #171717 !important; font-family: 'Michroma', sans-serif; font-size: 16px; font-weight: 800; text-decoration: none; white-space: nowrap; -webkit-text-stroke: .35px currentColor; }
   .app-theme .mobile-nav-drawer__brand span { display: inline-block; color: inherit !important; transform: scaleY(1.35); }
   .app-theme .mobile-nav-drawer__head button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: #f3f6f3; cursor: pointer; }
   .app-theme .mobile-nav-drawer__head button svg { width: 20px; height: 20px; }
