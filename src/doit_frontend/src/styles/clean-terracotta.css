@@ -1275,3 +1275,6 @@ html:has(.landing-page):not(:has(.client-navbar)), body:has(.landing-page):not(:
 .landing-page .landing-end__visual-card > div.is-active :is(.landing-end__step, .landing-end__step svg, .landing-end__label),
 .landing-page .landing-end__step svg,
 .landing-page .landing-end__visual-card > div > svg { color: #02304a !important; }
+
+/* Remove decorative background dots. */
+.landing-page .landing-wrap::before { display: none; }
