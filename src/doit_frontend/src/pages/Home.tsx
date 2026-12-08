@@ -122,11 +122,14 @@ export default function Home() {
         <h2>Find the service you need.</h2>
         <div className="landing-end__actions"><Link className="landing-end__primary" to="/signin?role=client">Find Atlas <ArrowRight size={16} aria-hidden="true" /></Link></div>
       </div>
+      <div className="landing-end__journey">
+        <img className="landing-end__journey-photo" src="/landing-find-atlas.jpg" alt="" />
       <ol className="landing-end__timeline" aria-label="Finding a service">
         <li><h3>Browse services</h3><p>Explore local services and find what you need.</p></li>
         <li><h3>Compare your options</h3><p>Connect with an Atlas and request a quote.</p></li>
         <li><h3>Book with confidence</h3><p>Choose the right service and arrange a time.</p></li>
       </ol>
+      </div>
     </section>
   </main><LandingFooter /></div>;
 }
