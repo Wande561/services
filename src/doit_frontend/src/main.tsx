@@ -22,3 +22,4 @@ import './styles/messages-page.css';
 import './styles/services-page.css';
 import './styles/loading-screen.css';
 import './pages/provider-dashboard.css';
+import './styles/black-blue-theme.css';

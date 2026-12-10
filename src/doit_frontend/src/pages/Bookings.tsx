@@ -117,7 +117,7 @@ export default function Bookings({ embedded = false }: { embedded?: boolean }) {
             {bookings.error.message} <button type="button" className="underline" onClick={() => bookings.refetch()}>Try again</button>
           </p>
         )}
-        {displayedBookings?.length === 0 && <p className="rounded-xl border border-gray-700 bg-gray-800 p-5 text-gray-300">
+        {displayedBookings?.length === 0 && <p className="bookings-empty rounded-xl border border-gray-700 bg-gray-800 p-5 text-gray-300">
           {selectedBooking ? 'Booking not found.' : 'No bookings yet.'}
         </p>}
         <div className="space-y-4">

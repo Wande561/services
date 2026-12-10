@@ -1,0 +1,769 @@
+/* ------------------------------------------------------------------
+   Black & blue theme for the signed-in workspace pages:
+   Activity, My Services, Workspace, Settings, Business Insights,
+   Help & support. Loaded last so it overrides the light workspace
+   theme on those pages only. Pure black canvas, deep panels,
+   #6fb1f5 accents — matching the provider dashboard (v2).
+-------------------------------------------------------------------*/
+
+/* Page canvas */
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .page-stage,
+#root .app-theme main.client-activity,
+#root .app-theme main.listings-manage-page,
+#root .app-theme main.workspace-page,
+#root .app-theme main.account-page,
+#root .app-theme main.provider-insights-page,
+#root .app-theme main.support-page {
+  background: #000 !important;
+  color: #e8eef5 !important;
+}
+
+/* Navbar on themed pages: black bar, white icons, blue unread dot */
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar {
+  background: #000 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #16202e !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar :is(.client-navbar__brand, .client-navbar__link, .client-navbar__icon, summary, svg) {
+  color: #fff !important;
+}
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__links a.is-active {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #6fb1f5 !important;
+  color: #fff !important;
+  font-weight: 700;
+  line-height: 1;
+}
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__links a.is-active:hover { background: #8fc0f2 !important; }
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__dot { background: #6fb1f5 !important; }
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__search {
+  border-color: #263650 !important;
+  background: #0b1017 !important;
+}
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__search input {
+  background: transparent !important;
+  color: #fff !important;
+}
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__search input::placeholder { color: #8494a8 !important; }
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__search button { background: #6fb1f5 !important; }
+#root .app-theme:has(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__search button svg { color: #0b1017 !important; }
+
+/* Shared surfaces inside the themed mains */
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .client-activity__card, .workspace-card, .workspace-metric, .workspace-activation,
+  .account-card, .account-sidebar, .hours-main, .hours-summary, .hours-day,
+  .support-form, .support-aside, .support-case, .support-history,
+  .insights-redesign, .insights-redesign__highlights > div, .insights-redesign__mini-grid > div,
+  .insights-redesign__comparison > div, .insights-redesign__sections > details,
+  .insights-redesign__list li, .listing-card, .quote-request-card, .quotation-card,
+  .booking-card, .history-card, .workspace-list__row
+) {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+  border-radius: 12px;
+  box-shadow: none !important;
+  color: #e8eef5 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(h1, h2, h3) {
+  color: #fff !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(p, span, small, label, li, dt, dd, strong) {
+  color: inherit;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  input:not([type='checkbox']):not([type='radio']):not([type='file']), select, textarea
+) {
+  border-color: #263650 !important;
+  border-radius: 8px;
+  background: #0b1017 !important;
+  color: #fff !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(input, textarea)::placeholder { color: #8494a8 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(input, select, textarea):focus {
+  border-color: #6fb1f5 !important;
+  box-shadow: 0 0 0 3px #6fb1f52e !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) a { color: #6fb1f5; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(button, a):focus-visible {
+  outline: 2px solid #6fb1f5;
+  outline-offset: 3px;
+}
+
+/* Buttons */
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .btn-primary, .workspace-primary, .account-save, .client-activity__button, .discovery-filter__button
+) {
+  border: 1px solid #6fb1f5 !important;
+  background: #6fb1f5 !important;
+  color: #fff !important;
+  font-weight: 700;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .btn-primary:hover, .workspace-primary:hover, .account-save:hover, .client-activity__button:hover
+) { background: #8fc0f2 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .btn-secondary, .workspace-secondary
+) {
+  border: 1px solid #2b3d55 !important;
+  background: transparent !important;
+  color: #e8eef5 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .btn-secondary:hover, .workspace-secondary:hover
+) { border-color: #6fb1f5 !important; color: #fff !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .btn-primary, .workspace-primary, .account-save, .client-activity__button, .btn-secondary, .workspace-secondary
+) svg { color: inherit !important; }
+
+/* Tailwind utility remap inside themed mains */
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.bg-gray-900, .bg-black) { background-color: #000 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.bg-gray-800, .bg-gray-800\/50, .bg-gray-800\/70, .bg-gray-800\/95, .bg-white\/10, .bg-white\/5) { background-color: #0b1017 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.bg-gray-700, .bg-gray-600) { background-color: #101a29 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.text-gray-300, .text-gray-400, .text-gray-500, .text-gray-600, .text-emerald-300\/70, .text-emerald-300\/80) { color: #8494a8 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.text-emerald-200, .text-emerald-300, .text-emerald-400, .text-orange-300, .text-orange-400) { color: #6fb1f5 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.text-red-300, .text-red-400) { color: #f08a80 !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(.border-gray-600, .border-gray-700, .border-gray-800, .border-white\/10, .border-white\/20, .border-home-line, .border-home-control) { border-color: #263650 !important; }
+
+/* Settings: account sidebar navigation */
+#root .app-theme main.account-page .account-nav button {
+  border-radius: 10px;
+  color: #aeb9c6 !important;
+}
+#root .app-theme main.account-page .account-nav button > svg:first-child,
+#root .app-theme main.account-page .account-nav small { color: #8494a8 !important; }
+#root .app-theme main.account-page .account-nav button:hover { background: #101a29 !important; color: #fff !important; }
+#root .app-theme main.account-page .account-nav button.is-active {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+  color: #6fb1f5 !important;
+}
+#root .app-theme main.account-page .account-nav button.is-active > svg:first-child { color: #6fb1f5 !important; }
+#root .app-theme main.account-page .hours-day.is-open { background: #0b1017 !important; border-color: #263650 !important; }
+#root .app-theme main.account-page .hours-day__number { color: #8494a8 !important; }
+#root .app-theme main.account-page .hours-switch__track { background: #2b3d55 !important; }
+#root .app-theme main.account-page .hours-switch input:checked + .hours-switch__track { background: #6fb1f5 !important; }
+#root .app-theme main.account-page .hours-switch input:checked + .hours-switch__track:after { background: #fff !important; }
+#root .app-theme main.account-page .hours-preset {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+  color: #c3cedd !important;
+}
+#root .app-theme main.account-page .hours-preset:hover { border-color: #6fb1f5 !important; color: #fff !important; }
+
+/* Workspace */
+#root .app-theme main.workspace-page .workspace-head { border-bottom-color: #263650 !important; }
+#root .app-theme main.workspace-page .workspace-tabs button { color: #8494a8 !important; }
+#root .app-theme main.workspace-page .workspace-tabs button:hover { background: #101a29 !important; color: #fff !important; }
+#root .app-theme main.workspace-page .workspace-tabs button.is-active {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+  color: #6fb1f5 !important;
+}
+#root .app-theme main.workspace-page .workspace-date {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+}
+#root .app-theme main.workspace-page .workspace-avatar {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+  color: #6fb1f5 !important;
+}
+#root .app-theme main.workspace-page .workspace-activity__dot { background: #6fb1f5 !important; box-shadow: 0 0 0 4px #6fb1f51f !important; }
+#root .app-theme main.workspace-page .workspace-check { border-color: #263650 !important; background: #101a29 !important; }
+#root .app-theme main.workspace-page .workspace-empty { border-color: #263650 !important; background: #0b1017 !important; }
+#root .app-theme main.workspace-page .workspace-invite__result { border-color: #263650 !important; background: #101a29 !important; }
+#root .app-theme main.workspace-page .workspace-danger { border-color: #5c2b2b !important; color: #f08a80 !important; }
+#root .app-theme main.workspace-page .workspace-danger:hover { background: #2a1215 !important; }
+
+/* Business insights */
+#root .app-theme main.provider-insights-page .insights-redesign__range {
+  border-color: #263650 !important;
+  background: #0b1017 !important;
+}
+#root .app-theme main.provider-insights-page .insights-redesign__range button { color: #8494a8 !important; }
+#root .app-theme main.provider-insights-page .insights-redesign__range button[aria-pressed='true'] {
+  background: #6fb1f5 !important;
+  color: #0b1017 !important;
+}
+#root .app-theme main.provider-insights-page .insights-redesign__sections > details { background: #0b1017 !important; }
+#root .app-theme main.provider-insights-page .insights-redesign__content { border-top-color: #263650 !important; }
+#root .app-theme main.provider-insights-page .insights-redesign__notice { background: #101a29 !important; color: #c3cedd !important; }
+
+/* Activity */
+#root .app-theme main.client-activity .client-activity__stats > div { border-color: #263650 !important; }
+#root .app-theme main.client-activity .client-activity__stats span { color: #8494a8 !important; }
+#root .app-theme main.client-activity .client-activity__stats strong { color: #fff !important; }
+
+/* Help & support */
+#root .app-theme main.support-page .support-aside {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+}
+#root .app-theme main.support-page .support-form a:not(.btn-primary) { color: #6fb1f5 !important; }
+
+/* My Services (listings) */
+#root .app-theme main.listings-manage-page .listing-card { background: #0b1017 !important; }
+#root .app-theme main.listings-manage-page .listing-filters button {
+  border-color: #263650 !important;
+  color: #8494a8 !important;
+}
+#root .app-theme main.listings-manage-page .listing-filters button:hover,
+#root .app-theme main.listings-manage-page .listing-filters button.is-active {
+  border-color: #6fb1f5 !important;
+  background: #101a29 !important;
+  color: #6fb1f5 !important;
+}
+
+/* Pickers/popovers used across these pages */
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .filter-select__popover, .date-picker__popover, .time-picker__popover, .withdraw-dialog
+) {
+  border-color: #263650 !important;
+  background: #0b1017 !important;
+  color: #e8eef5 !important;
+  box-shadow: 0 18px 46px #00000080 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .filter-select__options button { color: #c3cedd !important; }
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .filter-select__options button[aria-selected='true'] {
+  background: #6fb1f5 !important;
+  color: #0b1017 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .filter-select__trigger {
+  border-color: #263650 !important;
+  background: #0b1017 !important;
+  color: #fff !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .filter-select__trigger:hover,
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .filter-select__trigger[aria-expanded='true'] { border-color: #6fb1f5 !important; }
+
+/* Readable body text and transparent page headers on themed pages. */
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(p, small, li, dt, dd) {
+  color: #aeb9c6 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .polished-heading, .workspace-page-header, .account-heading, .hours-heading, .workspace-head
+) {
+  background: transparent !important;
+  border-color: #263650 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  a.btn-primary, .workspace-primary, .account-save, .client-activity__button, .discovery-filter__button
+) {
+  color: #0b1017 !important;
+}
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) :is(
+  .btn-primary, .workspace-primary, .account-save, .client-activity__button, .discovery-filter__button
+) svg { color: #0b1017 !important; }
+
+/* --- Fix pass: icon box, button glyph, insights/activity text, white slabs --- */
+
+/* Inbox (messages) icon: no light selected box on the black navbar. */
+#root .app-theme:has(main.provider-dash--v2, main.messages-page, main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-inbox > summary {
+  background: transparent !important;
+}
+#root .app-theme:has(main.provider-dash--v2, main.messages-page, main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-inbox[open] > summary {
+  background: #ffffff14 !important;
+}
+#root .app-theme:has(main.provider-dash--v2, main.messages-page, main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) .client-navbar__icon svg {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+/* New listing button: white “+” (and label) on blue. */
+#root .app-theme main.listings-manage-page .btn-primary { color: #fff !important; }
+#root .app-theme main.listings-manage-page .btn-primary svg { color: #fff !important; stroke: #fff !important; }
+
+/* Business insights: readable labels and numbers. */
+#root .app-theme main.provider-insights-page .insights-redesign :is(span, small, dt) { color: #aeb9c6 !important; }
+#root .app-theme main.provider-insights-page .insights-redesign :is(strong, dd) { color: #fff !important; }
+#root .app-theme main.provider-insights-page .insights-redesign__sections > details > summary :is(span, strong) { color: #fff !important; }
+
+/* Activity: no white structural backgrounds behind the cards. */
+#root .app-theme main.client-activity :is(section, aside, header, article, nav):not(.client-activity__card) {
+  background: transparent !important;
+}
+#root .app-theme main.client-activity .client-activity__profile {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+}
+#root .app-theme main.client-activity .client-activity__profile strong { color: #fff !important; }
+#root .app-theme main.client-activity .client-activity__profile > div > span { color: #8494a8 !important; }
+#root .app-theme main.client-activity .client-activity__empty {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+  color: #aeb9c6 !important;
+}
+#root .app-theme main.client-activity .client-activity__status {
+  background: #101a29 !important;
+  color: #9fc2ee !important;
+}
+#root .app-theme main.client-activity .client-activity__avatar { background: #101a29 !important; color: #6fb1f5 !important; }
+
+/* Listings: no white empty-state panel */
+#root .app-theme main.listings-manage-page .polished-empty,
+#root .app-theme main.listings-manage-page .listing-card__placeholder {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+}
+
+/* Messages page joins the black-blue theme */
+#root .app-theme:has(main.messages-page) .page-stage,
+#root .app-theme main.messages-page { background: #000 !important; color: #e8eef5 !important; }
+#root .app-theme:has(main.messages-page) .client-navbar {
+  background: #000 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #16202e !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#root .app-theme:has(main.messages-page) .client-navbar :is(.client-navbar__brand, .client-navbar__link, .client-navbar__icon, summary, svg) { color: #fff !important; }
+#root .app-theme:has(main.messages-page) .client-navbar__links a[href="/provider-dashboard/listings"] {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #6fb1f5 !important;
+  color: #fff !important;
+  font-weight: 700;
+  line-height: 1;
+}
+#root .app-theme:has(main.messages-page) .client-navbar__dot { background: #6fb1f5 !important; }
+#root .app-theme main.messages-page .messages-sidebar {
+  background: #0b1017 !important;
+  border-right-color: #263650 !important;
+}
+#root .app-theme main.messages-page .messages-sidebar__head { background: transparent !important; }
+#root .app-theme main.messages-page .messages-sidebar__head h1 { color: #fff !important; }
+#root .app-theme main.messages-page .messages-filters button {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+  color: #aeb9c6 !important;
+}
+#root .app-theme main.messages-page .messages-filters button.is-active {
+  border-color: #6fb1f5 !important;
+  background: #101a29 !important;
+  color: #6fb1f5 !important;
+}
+#root .app-theme main.messages-page .messages-thread__link:hover,
+#root .app-theme main.messages-page .messages-thread.is-active .messages-thread__link { background: #101a29 !important; }
+#root .app-theme main.messages-page .messages-thread__avatar { background: #101a29 !important; color: #6fb1f5 !important; }
+#root .app-theme main.messages-page .messages-thread__name strong { color: #fff !important; }
+#root .app-theme main.messages-page .messages-thread__preview { color: #aeb9c6 !important; }
+#root .app-theme main.messages-page .messages-thread__time { color: #8494a8 !important; }
+#root .app-theme main.messages-page .messages-thread__name i { background: #6fb1f5 !important; color: #0b1017 !important; }
+#root .app-theme main.messages-page .messages-sidebar__empty,
+#root .app-theme main.messages-page .messages-sidebar__status { color: #8494a8 !important; }
+#root .app-theme main.messages-page .messages-pane { background: #000 !important; }
+#root .app-theme main.messages-page .messages-empty-state p { color: #aeb9c6 !important; }
+#root .app-theme main.messages-page .messages-empty-state__art circle[fill="#171717"] { fill: #6fb1f5 !important; }
+#root .app-theme main.messages-page .messages-empty-state__art circle[fill="#f3f5f5"] { fill: #16202e !important; }
+#root .app-theme main.messages-page .messages-empty-state__art circle[fill="#e1e4e4"],
+#root .app-theme main.messages-page .messages-empty-state__art path[fill="#e1e4e4"] { fill: #2b3d55 !important; }
+#root .app-theme main.messages-page .message-panel { background: #000 !important; }
+#root .app-theme main.messages-page .message-panel > header { background: #0b1017 !important; border-bottom-color: #263650 !important; }
+#root .app-theme main.messages-page .message-panel > header h2 { color: #fff !important; }
+#root .app-theme main.messages-page .message-panel > div { background: #05080b !important; }
+#root .app-theme main.messages-page .message-bubble { background: #101a29 !important; border-color: #263650 !important; color: #e8eef5 !important; }
+#root .app-theme main.messages-page .message-bubble.is-mine { background: #16406e !important; border-color: #2b4a73 !important; color: #fff !important; }
+#root .app-theme main.messages-page .message-bubble p { color: inherit !important; }
+#root .app-theme main.messages-page .message-bubble p:last-child { color: #8494a8 !important; }
+#root .app-theme main.messages-page .message-event { background: #101a29 !important; color: #aeb9c6 !important; }
+#root .app-theme main.messages-page .message-panel form { background: #0b1017 !important; border-top-color: #263650 !important; }
+#root .app-theme main.messages-page .message-panel form textarea {
+  border-color: #263650 !important;
+  background: #05080b !important;
+  color: #fff !important;
+}
+#root .app-theme main.messages-page .message-panel form .btn-primary { color: #0b1017 !important; }
+#root .app-theme main.messages-page .messages-search input {
+  border-color: #263650 !important;
+  background: #05080b !important;
+  color: #fff !important;
+}
+
+/* --- Fix pass 2: labels, settings sidebar/photo/pills, support, insights, activity shell, messages gap --- */
+#root .app-theme :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) label {
+  color: #c3cedd !important;
+}
+#root .app-theme main.workspace-page .workspace-check :is(strong, span) { color: #c3cedd !important; }
+#root .app-theme main.workspace-page .workspace-check input { accent-color: #6fb1f5 !important; }
+
+#root .app-theme main.account-page .account-nav button { background: transparent !important; }
+#root .app-theme main.account-page .account-person__name strong { color: #fff !important; }
+#root .app-theme main.account-page .account-person__name span { color: #8494a8 !important; }
+#root .app-theme main.account-page .account-sidebar__footer,
+#root .app-theme main.account-page .account-sidebar__footer :is(span, svg) { color: #8494a8 !important; }
+#root .app-theme main.account-page .profile-photo-editor {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+  color: #e8eef5 !important;
+}
+#root .app-theme main.account-page .profile-photo-editor strong { color: #fff !important; }
+#root .app-theme main.account-page .profile-photo-editor strong span,
+#root .app-theme main.account-page .profile-photo-editor p { color: #8494a8 !important; }
+#root .app-theme main.account-page .profile-photo-editor__avatar { background: #101a29 !important; color: #6fb1f5 !important; }
+#root .app-theme main.account-page .profile-photo-editor__actions button {
+  border-color: #263650 !important;
+  background: #101a29 !important;
+  color: #fff !important;
+}
+#root .app-theme main.account-page .account-categories label {
+  background: #101a29 !important;
+  border-color: #263650 !important;
+  color: #c3cedd !important;
+}
+#root .app-theme main.account-page .account-categories label.is-selected {
+  background: #6fb1f5 !important;
+  border-color: #6fb1f5 !important;
+  color: #0b1017 !important;
+}
+#root .app-theme main.account-page .account-categories label.is-selected svg { color: #0b1017 !important; }
+
+#root .app-theme main.support-page .polished-empty {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+  color: #aeb9c6 !important;
+}
+#root .app-theme main.support-page .support-history { padding-left: 6px; }
+#root .app-theme main.support-page .support-case summary strong { color: #fff !important; }
+#root .app-theme main.support-page .support-case summary small { color: #8494a8 !important; }
+#root .app-theme main.support-page .polished-badge { background: #101a29 !important; color: #9fc2ee !important; }
+
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__highlights span,
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__mini-grid span,
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__mini-grid dt,
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__comparison span { color: #aeb9c6 !important; }
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__highlights strong,
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__mini-grid strong,
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__mini-grid dd,
+#root .app-theme .page-stage main.provider-insights-page .insights-redesign__comparison strong { color: #fff !important; }
+
+#root .app-theme main.client-activity .client-activity__shell,
+#root .app-theme main.client-activity .client-activity__layout { background: transparent !important; }
+
+#root .app-theme main.messages-page .messages-shell {
+  background: #000 !important;
+  border-color: #263650 !important;
+}
+
+/* Messages canvas: no white band above or around the inbox panel. */
+#root .app-theme:has(main.messages-page),
+#root .app-theme[data-shell]:has(main.messages-page) .page-stage,
+#root .app-theme[data-shell] .page-stage main.messages-page,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-shell {
+  background: #000 !important;
+}
+
+/* --- Fix pass 3: labels, settings nav/cards, notifications, verification, support --- */
+#root .app-theme[data-shell] .page-stage :is(main.client-activity, main.listings-manage-page, main.workspace-page, main.account-page, main.provider-insights-page, main.support-page) label {
+  color: #c3cedd !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .account-nav { background: transparent !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-nav button { background: transparent !important; color: #aeb9c6 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-nav button strong { color: #e8eef5 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-nav button.is-active { background: #101a29 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-nav button.is-active strong { color: #6fb1f5 !important; }
+
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-list { background: transparent !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row {
+  background: transparent !important;
+  border-bottom-color: #263650 !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row strong { color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row small { color: #8494a8 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row input { background: #2b3d55 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row input:checked { background: #6fb1f5 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row input::after { background: #fff !important; }
+
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification > section {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification .verification-status {
+  background: #101a29 !important;
+  border-color: #263650 !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification .verification-status small { color: #8494a8 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification .verification-status strong { color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification form input[type='file'] {
+  background: #05080b !important;
+  border-color: #263650 !important;
+  color: #c3cedd !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification form input[type='file']::file-selector-button {
+  background: #101a29 !important;
+  border-color: #263650 !important;
+  color: #fff !important;
+}
+
+#root .app-theme[data-shell] .page-stage main.support-page .support-history { padding-left: 10px; }
+#root .app-theme[data-shell] .page-stage main:is(.support-page, .reliability-page) .polished-empty {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+  color: #aeb9c6 !important;
+}
+#root .app-theme[data-shell] .page-stage main.support-page .support-form svg { color: #6fb1f5 !important; }
+
+/* Listings empty panel + messages divider line */
+#root .app-theme .page-stage main.listings-manage-page .listings-manage__empty {
+  background: #0b1017 !important;
+  border-color: #263650 !important;
+}
+#root .app-theme .page-stage main.listings-manage-page .listings-manage__empty h2 { color: #fff !important; }
+#root .app-theme .page-stage main.listings-manage-page .listings-manage__empty p { color: #aeb9c6 !important; }
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-sidebar { border-right-color: #263650 !important; }
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-pane { border-left: 0 !important; }
+
+/* Messages inset dividers follow the dark theme instead of light gray. */
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-sidebar::before,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-overview::before,
+#root .app-theme[data-shell] .page-stage main.messages-page .message-panel form::before,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-thread + .messages-thread::before,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-sidebar__head::after,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-filters::after,
+#root .app-theme[data-shell] .page-stage main.messages-page .message-panel > header::after,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-overview h2::after,
+#root .app-theme[data-shell] .page-stage main.messages-page .messages-overview__section:not(:last-child)::after {
+  background: #263650 !important;
+}
+
+/* Settings surfaces and controls in the dark workspace theme. */
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification form {
+  background: transparent !important;
+  color: #e8eef5 !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .account-business legend,
+#root .app-theme[data-shell] .page-stage main.account-page .account-categories label span,
+#root .app-theme[data-shell] .page-stage main.account-page .account-show,
+#root .app-theme[data-shell] .page-stage main.account-page .account-show svg,
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification .verification-status > span {
+  color: #c3cedd !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .account-categories label.is-selected :is(span, svg) { color: #0b1017 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-note {
+  background: #101a29 !important;
+  border-color: #6fb1f5 !important;
+  color: #c3cedd !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page .verification-account-note { color: #fff !important; }
+
+/* Let the insights section sit directly on the page canvas. */
+#root .app-theme[data-shell] .page-stage main.provider-insights-page .insights-redesign {
+  background: transparent !important;
+}
+
+/* Account settings: neutral surfaces with restrained blue accents. */
+#root .app-theme[data-shell] .page-stage main.account-page :is(.account-sidebar, .account-card, .account-verification > section) {
+  background: #101010 !important;
+  border-color: #383838 !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page :is(.account-input, .account-verification input, .account-verification select, .profile-photo-editor) {
+  background: #0c0c0c !important;
+  border-color: #404040 !important;
+  color: #fff !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page :is(.account-nav button.is-active, .account-nav button:hover, .verification-status, .account-note, .profile-photo-editor__actions button, .account-categories label) {
+  background: #1a1a1a !important;
+  border-color: #404040 !important;
+}
+#root .app-theme[data-shell] .page-stage main.account-page :is(.account-card__head, .account-business, .account-sidebar__footer, .preferences-row) { border-color: #404040 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page :is(.account-heading p, .account-card__head p, .account-nav small, .account-person__name span, .account-sidebar__footer, .account-sidebar__footer span, .account-sidebar__footer svg, .preferences-row small, .verification-status small, .profile-photo-editor p, .profile-photo-editor strong span) { color: #b0b0b0 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page :is(.account-fields label, .account-business > label, .account-business legend, .account-categories label span, .account-show, .account-show svg) { color: #e3e3e3 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .profile-photo-editor__avatar { background: #292929 !important; color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-categories label.is-selected { background: #ededed !important; border-color: #ededed !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-categories label.is-selected :is(span, svg) { color: #111 !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .account-verification form input[type='file']::file-selector-button { background: #292929 !important; border-color: #555 !important; color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.account-page .preferences-row input { background: #555 !important; }
+
+/* Neutral surfaces for provider workspace pages. */
+#root .app-theme[data-shell] .page-stage :is(main.workspace-page, main.support-page, main.listings-manage-page, main.provider-insights-page) :is(
+  .workspace-card, .workspace-metric, .workspace-activation, .workspace-list__row,
+  .workspace-empty, .support-form, .support-aside, .support-case, .support-history,
+  .polished-empty, .listings-manage__empty, .listing-card, .listing-card__placeholder,
+  .insights-redesign__highlights > div, .insights-redesign__mini-grid > div,
+  .insights-redesign__comparison > div, .insights-redesign__sections > details,
+  .insights-redesign__list li, .filter-select__popover, .date-picker__popover,
+  .time-picker__popover, .withdraw-dialog
+) { background: #101010 !important; border-color: #383838 !important; color: #ededed; }
+#root .app-theme[data-shell] .page-stage :is(main.workspace-page, main.support-page, main.listings-manage-page, main.provider-insights-page) :is(
+  input:not([type='checkbox']):not([type='radio']), select, textarea, .filter-select__trigger,
+  .workspace-check, .workspace-invite__result, .workspace-date, .workspace-avatar,
+  .insights-redesign__range, .insights-redesign__notice, .polished-badge
+) { background: #1a1a1a !important; border-color: #404040 !important; color: #ededed !important; }
+#root .app-theme[data-shell] .page-stage :is(main.workspace-page, main.support-page, main.listings-manage-page, main.provider-insights-page) :is(
+  .workspace-head, .workspace-card__head, .workspace-tabs, .workspace-table__row,
+  .insights-redesign__content, .insights-redesign__header, .listing-filters button
+) { border-color: #404040 !important; }
+#root .app-theme[data-shell] .page-stage :is(main.workspace-page, main.support-page, main.listings-manage-page, main.provider-insights-page) :is(small, label, dt, .insights-redesign__muted, .insights-redesign__highlights span, .insights-redesign__mini-grid span, .insights-redesign__comparison span) { color: #bdbdbd !important; }
+#root .app-theme[data-shell] .page-stage :is(main.workspace-page, main.listings-manage-page) :is(.workspace-tabs button:hover, .listing-filters button:hover, .listing-filters button.is-active) { background: #222 !important; }
+#root .app-theme[data-shell] .page-stage main.provider-insights-page .insights-redesign { background: transparent !important; }
+
+/* Dashboard panels and dividers use the same neutral palette. */
+#root .app-theme[data-shell] .page-stage main.provider-dash--v2 :is(.provider-dash__summary, .provider-dash__verification, .provider-dash__next-art, .provider-dash__preview) { background: #101010 !important; border-color: #383838 !important; }
+#root .app-theme[data-shell] .page-stage main.provider-dash--v2 :is(.provider-dash__metric-icon, .provider-dash__row-icon, .provider-dash__status) { background: #1a1a1a !important; border-color: #404040 !important; }
+#root .app-theme[data-shell] .page-stage main.provider-dash--v2 :is(.provider-dash__summary-metrics a, .provider-dash__tabs, .provider-dash__row, .provider-dash__next, .provider-dash__hero-link) { border-color: #404040 !important; }
+#root .app-theme[data-shell] .page-stage main.provider-dash--v2 :is(.provider-dash__hero-date, .provider-dash__summary-heading span, .provider-dash__metric-copy small, .provider-dash__row-main small, .provider-dash__aside-heading span, .provider-dash__next p) { color: #b0b0b0 !important; }
+#root .app-theme[data-shell] .page-stage main.provider-dash--v2 .provider-dash__row:hover { background: #1a1a1a !important; }
+
+/* Activity uses the same neutral palette as the other workspace pages. */
+#root .app-theme[data-shell] .page-stage main.client-activity :is(.client-activity__card, .client-activity__profile, .client-activity__empty, .filter-select__popover, .date-picker__popover, .time-picker__popover, .withdraw-dialog) { background: #101010 !important; border-color: #383838 !important; }
+#root .app-theme[data-shell] .page-stage main.client-activity :is(.client-activity__avatar, .client-activity__status, .filter-select__trigger, input:not([type='checkbox']):not([type='radio']), select, textarea) { background: #1a1a1a !important; border-color: #404040 !important; color: #ededed !important; }
+#root .app-theme[data-shell] .page-stage main.client-activity :is(.client-activity__stats > div, .client-activity__profile > a, .client-activity__list a) { border-color: #404040 !important; }
+#root .app-theme[data-shell] .page-stage main.client-activity :is(.client-activity__stats span, .client-activity__profile > div > span, .client-activity__list small) { color: #bdbdbd !important; }
+
+/* Account menu */
+#root .app-theme[data-shell] .client-navbar .client-navbar__dropdown {
+  padding: 8px;
+  border: 1px solid #383838 !important;
+  border-radius: 12px;
+  background: #111 !important;
+  box-shadow: 0 16px 40px #000b;
+}
+#root .app-theme[data-shell] .client-navbar .client-profile-menu__header { padding: 14px 12px 16px; }
+#root .app-theme[data-shell] .client-navbar .client-profile-menu__header strong { color: #fff !important; }
+#root .app-theme[data-shell] .client-navbar .client-profile-menu__header span { color: #b0b0b0 !important; }
+#root .app-theme[data-shell] .client-navbar .client-profile-menu__group,
+#root .app-theme[data-shell] .client-navbar .client-navbar__mobile-links { border-color: #383838 !important; }
+#root .app-theme[data-shell] .client-navbar .client-navbar__dropdown :is(a, button) { color: #ededed !important; }
+#root .app-theme[data-shell] .client-navbar .client-navbar__dropdown :is(a, button):hover { background: #252525 !important; color: #fff !important; }
+#root .app-theme[data-shell] .client-navbar .client-navbar__dropdown .client-profile-menu__switch {
+  background: #ededed !important;
+  border-color: #ededed !important;
+  color: #111 !important;
+}
+#root .app-theme[data-shell] .client-navbar .client-navbar__dropdown .client-profile-menu__switch:hover { background: #6fb1f5 !important; border-color: #6fb1f5 !important; }
+#root .app-theme[data-shell] .client-navbar .client-navbar__dropdown :is(a, button):focus-visible { outline: 2px solid #6fb1f5; outline-offset: 2px; }
+
+#root .app-theme[data-shell] .page-stage main.client-activity .activity-embedded-bookings .bookings-empty {
+  padding: 12px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #bdbdbd !important;
+}
+#root .app-theme[data-shell] .page-stage main.client-activity .quotes-empty { margin-top: 0; padding: 12px 0; color: #bdbdbd !important; }
+
+/* A restrained blue accent in the provider navigation. */
+#root .app-theme[data-shell] .client-navbar--provider .client-navbar__links a.is-active { border-bottom: 2px solid #6fb1f5 !important; }
+#root .app-theme[data-shell]:has(main.provider-dash--v2) .client-navbar--provider .client-navbar__links a[href='/provider-dashboard/listings'] { background: transparent !important; color: #6fb1f5 !important; }
+
+#root .app-theme[data-shell] .client-navbar--provider .client-navbar__activity:hover {
+  border-bottom: 2px solid #6fb1f5 !important;
+}
+
+/* Client dashboard and navigation */
+#root .app-theme[data-shell]:has(main.client-overview) .page-stage,
+#root .app-theme[data-shell] .page-stage main.client-overview { background: #000 !important; color: #ededed !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar { background: #000 !important; border: 0 !important; border-bottom: 1px solid #383838 !important; border-radius: 0 !important; box-shadow: none !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar :is(.client-navbar__brand, .client-navbar__link, .client-navbar__icon, .client-category-menu > summary, .mobile-nav-trigger) { color: #fff !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar :is(.client-navbar__icon svg, .client-category-menu > summary svg, .mobile-nav-trigger svg) { color: #fff !important; stroke: #fff !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar :is(.client-navbar__activity:hover, .client-navbar__activity.is-active, .client-category-menu > summary:hover) { border-bottom: 2px solid #6fb1f5 !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar__search { background: #151515 !important; border-color: #404040 !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar__search input { background: transparent !important; color: #fff !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar__search input::placeholder { color: #b0b0b0 !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar .client-navbar__search button { background: #292929 !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar .client-category-menu__panel { background: #111 !important; border-color: #383838 !important; color: #ededed !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar .client-category-menu__sections { border-color: #383838 !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar .client-category-menu__panel :is(button, a, svg) { color: #ededed !important; }
+#root .app-theme[data-shell]:has(main.client-overview) .client-navbar .client-category-menu__panel :is(button:hover, button.is-active, a:hover) { background: #292929 !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview :is(h1, h2, h3, .atlas-wordmark, .client-popular__title, .client-popular__price, .client-popular__provider, .client-popular__rating, .client-projects__list a) { color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview :is(.client-projects__empty p, .client-projects__list small, .client-popular__description, .client-popular__rating span, .client-popular__empty) { color: #bdbdbd !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt { background: #101010 !important; border: 1px solid #383838; box-shadow: none; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt::before { display: none; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__copy > a { background: #6fb1f5 !important; border-color: #6fb1f5 !important; color: #111 !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-projects__tabs { border-color: #404040; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-projects__tabs button { color: #bdbdbd !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-projects__tabs button.is-active { color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-projects__tabs button.is-active::after { background: #6fb1f5; box-shadow: none; animation: none; }
+#root .app-theme[data-shell] .page-stage main.client-overview :is(.client-projects__list a, .client-popular__empty) { background: #101010; border-color: #383838; }
+#root .app-theme[data-shell] .page-stage main.client-overview :is(.client-popular__categories button, .client-popular__controls button, .client-popular__controls a, .client-popular__empty a) { color: #ededed !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview :is(.client-popular__categories button:hover, .client-popular__categories button.is-active, .client-popular__controls button) { background: #222 !important; border-color: #404040 !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-popular__categories button.is-active { border-left: 2px solid #6fb1f5; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-popular__image { background: #242424; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-popular__provider span { background: #292929; color: #fff; }
+
+/* Client dashboard: clear light-theme section backgrounds and compact verification. */
+#root .app-theme[data-shell] .page-stage main.client-overview :is(.provider-home__inner, .provider-home__welcome, .client-projects, .client-projects__tabs, .client-projects__body, .client-projects__empty, .client-popular, .client-popular__heading, .client-popular__layout, .client-popular__rail, .client-popular__card) { background: transparent !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt { width: min(100%, 760px); min-height: 0; margin: 20px 0 0; padding: 24px 28px; gap: 18px; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__copy { min-width: 0; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__eyebrow { margin-bottom: 8px; font-size: 12px; color: #bdbdbd !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__copy h2 { font-size: 26px !important; line-height: 1.15; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__description,
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__description span { color: #c3c3c3 !important; font-size: 14px; line-height: 1.5; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__copy > a { margin-top: 16px; padding: 9px 18px; border-radius: 999px; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__portraits { flex: 0 0 230px; height: 140px; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-popular__controls button svg,
+#root .app-theme[data-shell] .page-stage main.client-overview .client-popular__placeholder svg { color: #ededed !important; stroke: #ededed !important; }
+@media (max-width: 600px) {
+  #root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt { padding: 22px; }
+  #root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__portraits { flex: none; width: 100%; max-width: 230px; height: 120px; }
+}
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__close {
+  position: absolute; top: 12px; right: 12px; display: grid; place-items: center;
+  width: 36px; height: 36px; border: 0; border-radius: 8px;
+  background: transparent; color: #ccc; cursor: pointer;
+}
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__close:hover { background: #292929; color: #fff; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__close:focus-visible { outline: 2px solid #6fb1f5; outline-offset: 2px; }
+
+/* Client navigation follows the provider workspace header. */
+#root .app-theme[data-shell='client'] .client-navbar { width: 100% !important; max-width: none !important; margin: 0 !important; border: 0 !important; border-bottom: 1px solid #383838 !important; border-radius: 0 !important; background: #000 !important; box-shadow: none !important; }
+#root .app-theme[data-shell='client'] .client-navbar__inner { max-width: none; }
+#root .app-theme[data-shell='client'] .client-navbar :is(.client-navbar__link, .client-category-menu > summary) { color: #fff !important; font-family: 'Atlas Condensed', Impact, sans-serif !important; font-size: 14px; font-weight: 700; }
+#root .app-theme[data-shell='client'] .client-navbar .client-navbar__brand { color: #fff !important; font-size: 21px; }
+#root .app-theme[data-shell='client'] .client-navbar :is(.client-navbar__icon, .client-navbar__icon svg, .client-category-menu > summary svg, .mobile-nav-trigger, .mobile-nav-trigger svg) { color: #fff !important; stroke: #fff !important; }
+#root .app-theme[data-shell='client'] .client-navbar__activity:hover { border-bottom: 2px solid #6fb1f5 !important; }
+#root .app-theme[data-shell='client'] .client-navbar__search { background: #151515 !important; border-color: #404040 !important; }
+#root .app-theme[data-shell='client'] .client-navbar__search input { background: transparent !important; color: #fff !important; }
+#root .app-theme[data-shell='client'] .client-navbar__search input::placeholder { color: #b0b0b0 !important; }
+#root .app-theme[data-shell='client'] .client-navbar .client-navbar__search button { background: #292929 !important; }
+#root .app-theme[data-shell='client'] .client-category-menu__panel { background: #111 !important; border-color: #383838 !important; }
+#root .app-theme[data-shell='client'] .client-category-menu__sections { border-color: #383838 !important; }
+#root .app-theme[data-shell='client'] .client-category-menu__panel :is(button, a, svg) { color: #ededed !important; }
+#root .app-theme[data-shell='client'] .client-category-menu__panel :is(button:hover, button.is-active, a:hover) { background: #292929 !important; }
+@media (max-width: 760px) { #root .app-theme[data-shell='client'] .client-navbar .client-navbar__brand { font-size: 16px; } }
+
+/* Client service discovery and favourites. */
+#root .app-theme[data-shell='client']:has(main:is(.services-page, .client-favourites)) .page-stage,
+#root .app-theme[data-shell='client'] .page-stage main:is(.services-page, .client-favourites) { background: #000 !important; color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main:is(.services-page, .client-favourites) :is(h1, h2) { color: #fff !important; font-family: 'Atlas Condensed', Impact, sans-serif !important; font-size: clamp(36px, 4vw, 52px) !important; line-height: 1.1 !important; transform: none; }
+#root .app-theme[data-shell='client'] .page-stage main:is(.services-page, .client-favourites) :is(p, small) { color: #bdbdbd; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-breadcrumb, .services-breadcrumb a, .services-breadcrumb svg, .services-head p, .services-head p a, .services-card__name, .services-card__title, .services-card__rating, .services-card__rating svg, .services-card__price strong) { color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-head p, .services-card__description, .services-card__price, .services-card__rating span, .services-results-head, .services-sort, .services-sort svg, .services-pagination) { color: #bdbdbd !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-cat, .services-cat-arrow, .services-pill, .services-state, .services-state button, .services-pagination button) { background: #151515 !important; border-color: #404040 !important; color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-cat.is-active, .services-pill.is-active) { border-color: #6fb1f5 !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-cat__icon, .services-card__cover, .services-card__avatar, .services-card__line) { background: #292929 !important; color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-pill select, .services-sort select, .services-cat-arrow svg) { color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page option { background: #1a1a1a; color: #fff; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-toolbar, .services-head__divider, .services-toolbar__divider) { border-color: #404040; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites :is(.client-favourites__empty, .client-favourites__providers a, .listing-card) { background: #101010 !important; border-color: #383838 !important; color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites :is(.listing-card h3, .listing-card h3 a, .listing-card__price strong, .client-favourites__providers a) { color: #fff !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites :is(.listing-card__meta, .listing-card__provider, .listing-card__description) { color: #bdbdbd !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites :is(.client-favourites__empty a, .listing-card__quote) { background: #6fb1f5 !important; color: #111 !important; border-color: #6fb1f5 !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .client-favourites__empty h2 { font-size: 26px !important; }
+
+/* Restore contrast where the light workspace styles target semantic elements. */
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-shell, .services-breadcrumb, .services-head, .services-card, .services-card__body, .services-pagination) { background: transparent !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-breadcrumb span, .services-results-head > span, .services-card__price, .services-card__price strong, .services-card__name, .services-card__title, .services-card__rating, .services-head h1, .services-head p) { color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-pill select, .services-sort select) { background: transparent !important; border: 0 !important; color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-cat-arrow svg, .services-cat__icon svg, .services-pill svg) { color: #ededed !important; stroke: #ededed !important; }
+#root .app-theme[data-shell='client'] .client-navbar .client-category-menu__list a :is(span, svg) { color: #ededed !important; stroke: currentColor; }
+
+/* Small blue accents for service discovery. */
+#root .app-theme[data-shell='client'] .page-stage main.services-page .services-breadcrumb a:hover,
+#root .app-theme[data-shell='client'] .page-stage main.services-page .services-card__title:hover { color: #6fb1f5 !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page .services-cat.is-active { background: #111c28 !important; border-color: #6fb1f5 !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page :is(.services-pill:hover, .services-cat-arrow:hover) { border-color: #6fb1f5 !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page .services-card__price span { color: #bdbdbd !important; }
+#root .app-theme[data-shell='client'] .page-stage main.services-page .services-card__price strong { color: #8fc0f2 !important; }
+
+/* Search focus and saved service cards. */
+#root .app-theme[data-shell='client'] .client-navbar__search input:focus-visible { outline: 2px solid #6fb1f5 !important; outline-offset: -2px; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__body { background: #101010 !important; color: #ededed !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card :is(.listing-card__meta span, .listing-card__provider, .listing-card__description, .presence-status, .listing-card__price span) { color: #bdbdbd !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card :is(.listing-card__title-row h3, .listing-card__title-row h3 a, .listing-card__provider a, .listing-card__price strong, .listing-card__reviews, .listing-card__arrow, .listing-card__arrow svg) { color: #fff !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__actions { border-color: #404040 !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__favorite button { background: #222 !important; border-color: #404040 !important; color: #fff !important; }
+#root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__favorite button svg { color: #fff !important; }
