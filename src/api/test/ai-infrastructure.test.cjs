@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { AiSessionGuard, AiRoleGuard } = require('../dist/ai/ai-auth.guard.js');
 const { AiRateLimitGuard } = require('../dist/ai/ai-rate-limit.guard.js');
 const { AiService } = require('../dist/ai/ai.service.js');
+const { AiProviderClient } = require('../dist/ai/providers/ai-provider.client.js');
 const { parseAiChatDto } = require('../dist/ai/ai-chat.dto.js');
 const { UnauthorizedException } = require('@nestjs/common');
 const { assertSecureFrontendOrigin } = require('../dist/production-config.js');
@@ -118,6 +119,33 @@ test('missing AI credentials produce a safe configuration error on demand', () =
       return true;
     });
   } finally {
+    for (const [key, value] of Object.entries(prior)) {
+      if (value === undefined) delete process.env[key]; else process.env[key] = value;
+    }
+  }
+});
+
+test('OpenRouter configuration and requests stay on the server', async () => {
+  const names = ['AI_PROVIDER', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL'];
+  const prior = Object.fromEntries(names.map(name => [name, process.env[name]]));
+  const originalFetch = global.fetch;
+  process.env.AI_PROVIDER = 'openrouter';
+  process.env.OPENROUTER_API_KEY = 'test-key';
+  process.env.OPENROUTER_MODEL = 'example/model';
+  try {
+    const config = new AiService().getProviderConfiguration();
+    global.fetch = async (url, options) => {
+      assert.equal(url, 'https://openrouter.ai/api/v1/responses');
+      assert.equal(options.headers.Authorization, 'Bearer test-key');
+      const body = JSON.parse(options.body);
+      assert.equal(body.model, 'example/model');
+      assert.equal(body.instructions, 'Help providers');
+      assert.equal(body.store, false);
+      return { ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: 'Your answer' }] }], usage: { input_tokens: 10, output_tokens: 5 } }) };
+    };
+    assert.deepEqual(await new AiProviderClient().complete(config, 'Help providers', [{ role: 'user', content: 'Hello' }], 100, 1000), { text: 'Your answer', tokenUsage: 15 });
+  } finally {
+    global.fetch = originalFetch;
     for (const [key, value] of Object.entries(prior)) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }

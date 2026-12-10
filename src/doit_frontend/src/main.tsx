@@ -21,3 +21,4 @@ import './styles/workspace-theme.css';
 import './styles/messages-page.css';
 import './styles/services-page.css';
 import './styles/loading-screen.css';
+import './pages/provider-dashboard.css';

@@ -22,7 +22,7 @@ export default function LandingShowcase() {
 
   return <section ref={section} className="landing-showcase" aria-labelledby="landing-showcase-title">
     <div className="landing-showcase__stage">
-      <img className="landing-showcase__image" src="/landing-laptop-wide-ai.png" alt="Laptop on a dark pedestal" />
+      <img className="landing-showcase__image" src="/landing-laptop-wide-ai.webp" alt="Laptop on a dark pedestal" loading="lazy" decoding="async" />
       <div className="landing-showcase__shade" aria-hidden="true" />
       <div className="landing-showcase__content">
         <h1 id="landing-showcase-title">The right person is<br />already nearby.</h1>

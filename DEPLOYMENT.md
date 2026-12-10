@@ -26,7 +26,8 @@ Set these in the API Vercel project's Production environment. Use Preview values
 Email registration requires a configured sender and the `email_registration` migration. New accounts are created only after the recipient opens a one-hour link and chooses a password. Existing accounts retain access and are not marked verified without proof; a successful password reset confirms the address. Registration and reset mail requests share a limit of 15 per hour for the initial launch, and each address is limited to five requests per flow per hour. Monitor delivery and move to a dedicated transactional provider before increasing volume.
 | `R2_ACCOUNT_ID`, `R2_BUCKET_NAME`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Required for file uploads and reads in the private Cloudflare R2 bucket. Create credentials limited to this bucket with object read/write access. |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Setup only, for `npm run storage:setup`. The token needs R2 admin permission. Do not add these to the runtime API environment. |
-| `AI_PROVIDER` | Set explicitly to `openai` or `anthropic` for the server-side AI provider. |
+| `AI_PROVIDER` | Set explicitly to `openrouter`, `openai`, or `anthropic` for the server-side AI provider. |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | Required when `AI_PROVIDER=openrouter`. Store the key only in the API project's server environment; use an OpenRouter model ID such as `provider/model`. |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Required when `AI_PROVIDER=openai`. Store only in the API project's server environment. |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Required when `AI_PROVIDER=anthropic`. Store only in the API project's server environment. |
 | `AI_RATE_LIMIT_MAX`, `AI_RATE_LIMIT_WINDOW_MS` | Per-user/per-endpoint request limit, default 10 requests per 60 seconds per API process. |

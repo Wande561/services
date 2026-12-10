@@ -26,10 +26,10 @@ export default function ImmersiveIntro() {
     <div className="immersive-intro__stage">
       <div className="immersive-intro__architecture" aria-hidden="true"><span /><span /><span /><span /><span /></div>
       <div className="immersive-intro__art" aria-hidden="true">
-        <img className="immersive-intro__object immersive-intro__object--drill" src="/immersive-ai-drill.png" alt="" />
-        <img className="immersive-intro__object immersive-intro__object--scissors" src="/immersive-ai-scissors.png" alt="" />
-        <img className="immersive-intro__object immersive-intro__object--plant" src="/immersive-ai-plant.png" alt="" />
-        <img className="immersive-intro__object immersive-intro__object--paint" src="/immersive-ai-paint.png" alt="" />
+        <img className="immersive-intro__object immersive-intro__object--drill" src="/immersive-ai-drill.webp" alt="" decoding="async" />
+        <img className="immersive-intro__object immersive-intro__object--scissors" src="/immersive-ai-scissors.webp" alt="" decoding="async" />
+        <img className="immersive-intro__object immersive-intro__object--plant" src="/immersive-ai-plant.webp" alt="" decoding="async" />
+        <img className="immersive-intro__object immersive-intro__object--paint" src="/immersive-ai-paint.webp" alt="" decoding="async" />
       </div>
       <div className="immersive-intro__copy"><h2 id="immersive-title">Feel at home.<br />Beautifully.</h2><p>YOUR WORLD OF LOCAL SERVICES</p></div>
       <span className="immersive-intro__hint" aria-hidden="true">SCROLL TO EXPLORE <span>↓</span></span>

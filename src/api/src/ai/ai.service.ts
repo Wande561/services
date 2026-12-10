@@ -1,13 +1,13 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 
-export type AiProviderName = 'openai' | 'anthropic';
+export type AiProviderName = 'openai' | 'anthropic' | 'openrouter';
 export interface AiProviderConfiguration { provider: AiProviderName; apiKey: string; model: string }
 
 @Injectable()
 export class AiService {
   selectedProvider(): AiProviderName | undefined {
     const provider = (process.env.AI_PROVIDER?.trim() || 'openai').toLowerCase();
-    return provider === 'openai' || provider === 'anthropic' ? provider : undefined;
+    return provider === 'openai' || provider === 'anthropic' || provider === 'openrouter' ? provider : undefined;
   }
 
   /** Resolve credentials only when an AI operation is requested, so the marketplace can run without them. */
@@ -19,7 +19,10 @@ export class AiService {
     if (provider === 'anthropic') {
       return this.requireConfiguration('anthropic', 'ANTHROPIC_API_KEY', 'ANTHROPIC_MODEL');
     }
-    throw new ServiceUnavailableException('AI provider configuration is invalid. Set AI_PROVIDER to openai or anthropic.');
+    if (provider === 'openrouter') {
+      return this.requireConfiguration('openrouter', 'OPENROUTER_API_KEY', 'OPENROUTER_MODEL');
+    }
+    throw new ServiceUnavailableException('AI provider configuration is invalid. Set AI_PROVIDER to openai, anthropic, or openrouter.');
   }
 
   private requireConfiguration(provider: AiProviderName, keyName: string, modelName: string): AiProviderConfiguration {

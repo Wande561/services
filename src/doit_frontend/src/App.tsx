@@ -26,6 +26,7 @@ import Notifications from './pages/Notifications';
 import Messages from './pages/Messages';
 import Settings from './pages/Settings';
 import ProviderDashboard from './pages/ProviderDashboard';
+import LocalProviderLogin from './pages/LocalProviderLogin';
 import Workspace, { WorkspaceAccept } from './pages/Workspace';
 import WorkspaceProfile from './pages/WorkspaceProfile';
 import ManageListings from './pages/ManageListings';
@@ -66,11 +67,13 @@ function AppRoutes() {
   const { pathname } = location;
   const { currentUser } = useAuth();
   const page = pathname === '/' ? 'home' : pathname === '/provider-dashboard/hours' ? 'hours' : pathname === '/settings' ? 'settings' : pathname.split('/').filter(Boolean)[0] || 'home';
-  const noSidebar = ['/', '/signin', '/forgot-password', '/reset-password', '/verify-email', '/onboarding'].includes(pathname) || (pathname === '/complaints' && !currentUser?.profile);
+  const noSidebar = ['/', '/signin', '/forgot-password', '/reset-password', '/verify-email', '/onboarding', ...(import.meta.env.DEV ? ['/provider-preview', '/local-provider-login'] : [])].includes(pathname) || (pathname === '/complaints' && !currentUser?.profile);
   const clientNavigation = currentUser?.profile?.role === 'client' && !(currentUser.isVerificationAdmin && (pathname.startsWith('/admin') || pathname.startsWith('/verification-review')));
   const topNavigation = (clientNavigation || currentUser?.profile?.role === 'provider') && !(currentUser?.isVerificationAdmin && (pathname.startsWith('/admin') || pathname.startsWith('/verification-review')));
   return <FormFeedback><div className={pathname === '/' ? undefined : 'app-theme'} data-shell={pathname === '/' ? undefined : clientNavigation ? 'client' : 'workspace'}>{!noSidebar && <SiteNavbar />}<div className={`page-stage min-w-0 ${noSidebar || topNavigation ? '' : 'md:pl-64'}`} data-page={page}>{!noSidebar && !topNavigation && currentUser?.profile?.role !== 'admin' && !['/dashboard', '/provider-dashboard', '/admin', '/admin/reliability', '/verification-review'].includes(pathname) && <WorkspaceTopbar />}<Routes>
             <Route path="/" element={<Home />} />
+            {import.meta.env.DEV && <Route path="/provider-preview" element={<ProviderDashboard preview />} />}
+            {import.meta.env.DEV && <Route path="/local-provider-login" element={<LocalProviderLogin />} />}
             <Route path="/signin" element={<SignIn />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />

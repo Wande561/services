@@ -10,8 +10,8 @@ export class AiProviderClient {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const response = config.provider === 'openai'
-        ? await fetch('https://api.openai.com/v1/responses', {
+      const response = config.provider !== 'anthropic'
+        ? await fetch(config.provider === 'openrouter' ? 'https://openrouter.ai/api/v1/responses' : 'https://api.openai.com/v1/responses', {
           method: 'POST', signal: controller.signal,
           headers: { Authorization: `Bearer ${config.apiKey}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({ model: config.model, instructions: system, input: messages, max_output_tokens: maxTokens, store: false }),
@@ -24,7 +24,7 @@ export class AiProviderClient {
 
       if (!response.ok) throw new Error('provider request failed');
       const payload: any = await response.json();
-      const text = config.provider === 'openai'
+      const text = config.provider !== 'anthropic'
         ? Array.isArray(payload?.output) ? payload.output.flatMap((item: any) => Array.isArray(item?.content) ? item.content : []).filter((part: any) => part?.type === 'output_text').map((part: any) => part.text).join('\n') : undefined
         : Array.isArray(payload?.content) ? payload.content.filter((part: any) => part?.type === 'text').map((part: any) => part.text).join('\n') : undefined;
       if (typeof text !== 'string' || !text.trim()) throw new Error('provider returned no answer');
