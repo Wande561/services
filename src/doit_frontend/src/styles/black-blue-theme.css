@@ -767,3 +767,10 @@
 #root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__actions { border-color: #404040 !important; }
 #root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__favorite button { background: #222 !important; border-color: #404040 !important; color: #fff !important; }
 #root .app-theme[data-shell='client'] .page-stage main.client-favourites .listing-card__favorite button svg { color: #fff !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview::before { display: none; }
+/* Keep the dashboard's top spacing inside its black canvas. */
+#root .app-theme[data-shell='client'] .page-stage:has(> main.client-overview) { display: flow-root; background: #000 !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__close,
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt__close svg { color: #ededed !important; stroke: #ededed !important; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt + .client-projects { margin-top: 64px; }
+#root .app-theme[data-shell] .page-stage main.client-overview .client-verification-prompt { margin-top: 48px; }
