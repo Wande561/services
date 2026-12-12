@@ -81,4 +81,16 @@ Before a controlled production release:
 7. Review database migration status and backup procedure against the intended production database. No AI-specific database migration was added.
 8. Against isolated test providers in PostgreSQL, validate the Business Insights period boundaries, status counts, latest quote-version expiry logic, acceptance denominator, and cross-provider isolation; smoke-check AI observations using aggregate data only.
 
-No dependency was added for the AI security work in this review. The workspace already contains unrelated uncommitted object-storage and marketplace changes; this review did not deploy, merge, or revert them.
+The original review added no AI dependency. The workspace already contains unrelated uncommitted object-storage and marketplace changes; this review did not deploy, merge, or revert them.
+
+## Update: optional Support Assistant runtime canary (2026-12-11)
+
+An optional canary now allows the read-only Support Assistant to use the published `@kasitek/runtime` package when `AI_SUPPORT_RUNTIME=on`. It is off by default and does not affect the Provider Assistant. The canary:
+
+- preloads the same role-filtered approved support knowledge into the existing `supportSystemPrompt`;
+- exposes **no tools**, no database access, and no write actions;
+- is bounded to one model turn and the existing output/timeout limits;
+- falls back to the existing provider client on a runtime failure, then to the existing offline guide;
+- logs `runtime: true` on successful canary requests and a generic warning when it falls back.
+
+The package is pinned to `@kasitek/runtime@0.1.0`, which requires Node.js 24. Under Node.js 24 the package loads from the CommonJS API, and the API test suite passes (84 tests). An authenticated Vercel preview on Node.js 24 served client and provider support requests through the runtime (`"runtime": true` in usage logs) and returned the approved fallback without a model call for an unsupported question. The preview also exposed a Vercel ESM-loading constraint: the function must use a real dynamic `import()` plus a static `require.resolve` reference so the package is traced and bundled. The canary still requires the provider/privacy review, authenticated preview checks, and the rollout/rollback steps in [docs/support-runtime-canary.md](docs/support-runtime-canary.md) before production enablement.

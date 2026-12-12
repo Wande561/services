@@ -4,7 +4,7 @@ ServiceConnect has two Vercel projects connected to this repository. Deploy the 
 
 | Vercel project | Root directory | Framework/build settings |
 | --- | --- | --- |
-| `serviceconnect-api` | `src/api` | NestJS; Node.js 20 or newer. The entrypoint is `src/main.ts`; `npm run build` generates Prisma Client and compiles TypeScript. Let Vercel use its NestJS function output. |
+| `serviceconnect-api` | `src/api` | NestJS; Node.js 24.x (pinned by the API package). The entrypoint is `src/main.ts`; `npm run build` generates Prisma Client and compiles TypeScript. Let Vercel use its NestJS function output. |
 | `serviceconnect-web` | `src/doit_frontend` | Vite; build command `npm run build`; output directory `dist`. `vercel.json` contains these settings and the `/api/*` rewrite. |
 
 The API entrypoint follows Vercel's NestJS entrypoint convention, so no custom API `vercel.json` or output directory is needed. Keep each project's root directory set as shown; a repository `vercel.json` cannot set that project-level value.
@@ -32,10 +32,11 @@ Email registration requires a configured sender and the `email_registration` mig
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Required when `AI_PROVIDER=anthropic`. Store only in the API project's server environment. |
 | `AI_RATE_LIMIT_MAX`, `AI_RATE_LIMIT_WINDOW_MS` | Per-user/per-endpoint request limit, default 10 requests per 60 seconds per API process. |
 | `AI_MAX_OUTPUT_TOKENS`, `AI_REQUEST_TIMEOUT_MS`, `AI_CONVERSATION_HISTORY_TURNS` | AI response cap, upstream timeout, and retained turn count. Defaults are 600 tokens, 20 seconds, and 6 turns. |
+| `AI_SUPPORT_RUNTIME` | Optional canary flag. Set to `on` to route only the read-only Support Assistant through `@kasitek/runtime`; leave unset or `off` for the legacy provider. The runtime path preloads approved support knowledge, exposes no tools, bounds the run to one turn, and falls back to the legacy provider on failure. Requires Node.js 24. |
 
 The frontend uses relative `/api` requests, so it needs no API URL environment variable. Its rewrite target is currently `https://serviceconnect-api.vercel.app` in `src/doit_frontend/vercel.json`. If the API domain changes, update that target and the API project's `FRONTEND_URL` together.
 
-AI requests and provider credentials stay on the API. Do not add AI credentials to Vite or any `VITE_*` variable. Before enabling the assistants in production, verify the selected provider's data-processing terms, data region, retention and billing controls, and complete the privacy review documented in `AI_SECURITY_REVIEW.md`. Current rate limits, usage logging, and conversations are process-local: they are not shared across API instances. Use one API instance for a controlled release or add a shared rate-limit/conversation store before scaling horizontally. Application logs record token usage when available, but daily/monthly cost reports and spend alerts must be configured in the provider account and production monitoring system.
+AI requests and provider credentials stay on the API. Do not add AI credentials to Vite or any `VITE_*` variable. Before enabling the assistants in production, verify the selected provider's data-processing terms, data region, retention and billing controls, and complete the privacy review documented in `AI_SECURITY_REVIEW.md`. Current rate limits, usage logging, and conversations are process-local: they are not shared across API instances. Use one API instance for a controlled release or add a shared rate-limit/conversation store before scaling horizontally. Application logs record token usage when available, but daily/monthly cost reports and spend alerts must be configured in the provider account and production monitoring system. For the optional read-only Support Assistant canary, see [docs/support-runtime-canary.md](docs/support-runtime-canary.md).
 
 ## Safe production release order
 
@@ -46,6 +47,8 @@ AI requests and provider credentials stay on the API. Do not add AI credentials 
 5. With the backup verified and the API serving traffic, run `npm run storage:migrate -- --apply` from `src/api` to copy legacy PostgreSQL files to R2 and clear their database byte columns. The command without `--apply` only reports the number of legacy files. Keep R2 credentials and `DATABASE_URL` configured for this operation. If interrupted, rerun the command; uploads use deterministic keys.
 6. Deploy the frontend project from the same intended Git commit so its file upload flows match the API.
 7. Smoke-check uploads and downloads for listing photos, quote photos, and verification documents. Also test notification preferences, password reset email, and Google sign-in if enabled. An unauthenticated `GET /notifications/preferences` returning `401` only confirms that the route is reachable; it does not validate authenticated database or object-storage access.
+
+The Support Assistant runtime canary is off unless `AI_SUPPORT_RUNTIME` is explicitly set. Deploy with it unset or `off`, confirm the API is healthy, then follow [docs/support-runtime-canary.md](docs/support-runtime-canary.md) for a controlled enablement and rollback. Enabling it does not require a database migration.
 
 The latest object-storage migration adds nullable object keys while retaining legacy byte columns for a safe backfill. The backfill script uploads each legacy file to a deterministic R2 key before clearing its database bytes, so it can be rerun after interruption. Production migration status is intentionally not checked from this workspace because its local database URL is not evidence of the intended production target.
 

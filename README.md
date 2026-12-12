@@ -4,7 +4,7 @@ The application uses React and TypeScript for the frontend, with a NestJS API an
 
 ## Run locally
 
-Install frontend dependencies with `pnpm install` at the repository root. Install API dependencies with `npm ci --prefix src/api`. Use Node.js 20 or newer and a running PostgreSQL database.
+Install frontend dependencies with `pnpm install` at the repository root. Install API dependencies with `npm ci --prefix src/api`. Use Node.js 24 and a running PostgreSQL database. With nvm, run `nvm use` from the repository root to select the version in `.nvmrc`.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the Vercel project settings, production environment variables, and safe migration/deployment order.
 

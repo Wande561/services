@@ -7,6 +7,8 @@ export interface AiUsageEvent {
   provider?: AiProviderName;
   success: boolean;
   tokenUsage?: number;
+  /** True when the feature-flagged support runtime served the request. */
+  runtime?: boolean;
   timestamp?: Date;
 }
 
@@ -21,6 +23,7 @@ export class AiUsageMonitor {
       timestamp: (event.timestamp ?? new Date()).toISOString(),
       ...(event.provider ? { provider: event.provider } : {}),
       success: event.success,
+      ...(event.runtime ? { runtime: true } : {}),
       ...(Number.isSafeInteger(event.tokenUsage) && event.tokenUsage! >= 0 ? { tokenUsage: event.tokenUsage } : {}),
     });
   }
